@@ -22,7 +22,8 @@ typedef struct {
   QActive super;
   bool evt;                      /* `evt on|off`: друкувати рядки EVT */
   bool sd_ok;
-  uint8_t mode;                  /* копія режиму (публікація MODE) — для `stats` */
+  uint8_t mode;                  /* копія режиму (подія MODE) — для `stats` */
+  uint8_t st_wait;               /* П-46: `status`, що чекають одного SNAPSHOT */
   uint8_t oled_mode;
   uint16_t telem_ms, dir_blocks;
   uint32_t busy_us;
@@ -94,6 +95,9 @@ static void command(Console *me, char *line)
   long v = parse_long(arg, NULL);
 
   if (!strcmp(line, "status")) {                     /* знімок — у Sensor; друк — SNAPSHOT */
+    /* П-46: поки запит у дорозі, наступні `status` не створюють нових SNAPSHOT (пул 3): пачка з трьох
+       команд у S3 тримала до 10 знімків у черзі Console — пул 3 мав 0 вільних блоків з 10 */
+    if (me->st_wait++) return;
     QueryEvt *q = Q_NEW(QueryEvt, QUERY_SIG);
     q->reply = &me->super;
     q->kind = Q_STATUS;
@@ -199,8 +203,8 @@ static QState Console_serving(Console *me, QEvt const *e)
       meas_done(B_UART_LINE, t0);
       return Q_HANDLED();
     }
-    case SNAPSHOT_SIG:
-      print_status(me, Q_EVT_CAST(SnapEvt));
+    case SNAPSHOT_SIG:                             /* одна відповідь на кожен `status` з пачки */
+      do print_status(me, Q_EVT_CAST(SnapEvt)); while (me->st_wait && --me->st_wait);
       return Q_HANDLED();
     case READY_SIG:   /* П-37: початковий перехід QP виконує ще в QActive_start (до планувальника) — рано */
       plat_log("READY (type 'help')\r\n");
