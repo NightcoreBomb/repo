@@ -77,7 +77,6 @@ static void arm_tick(Sensor *me)
 static QState Sensor_initial(Sensor *me, void const *par)
 {
   Q_UNUSED_PAR(par);
-  QActive_subscribe(&me->super, MODE_SIG);
   arm_tick(me);
   return s_imu_ok ? Q_TRAN(&Sensor_tracking) : Q_TRAN(&Sensor_noimu);
 }

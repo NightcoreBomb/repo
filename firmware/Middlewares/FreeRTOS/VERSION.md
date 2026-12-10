@@ -7,7 +7,7 @@
 | Коміт | `dbf70559b27d39c1fdb68dfb9a32140b6a6777a0` (2024-04-22) |
 | Ліцензія | MIT (`LICENSE.md`) |
 | Порт | `portable/GCC/ARM_CM0` (Cortex-M0/M0+, ARMv6-M; без FPU і без BASEPRI) |
-| Heap | `portable/MemMang/heap_4.c` (first-fit з об'єднанням вільних блоків) |
+| Heap | ЛР4: `portable/MemMang/heap_4.c`. **ЛР5: не використовується** — лише статичне виділення (`configSUPPORT_DYNAMIC_ALLOCATION 0`; задачі й черги AO створює порт QP через `xTaskCreateStatic`/`xQueueCreateStatic`) |
 
 Скопійовано лише файли, що компілюються: `tasks.c`, `queue.c`, `list.c`, `include/*.h`,
 порт (`port.c`, `portasm.c`, `portasm.h`, `portmacro.h`) і `heap_4.c`. Таймери (`timers.c`),

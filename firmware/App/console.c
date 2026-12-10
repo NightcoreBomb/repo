@@ -48,7 +48,6 @@ void Console_ctor(bool sd_ok, uint16_t dir_blocks)
 static QState Console_initial(Console *me, void const *par)
 {
   Q_UNUSED_PAR(par);
-  QActive_subscribe(&me->super, MODE_SIG);
   return Q_TRAN(&Console_serving);
 }
 

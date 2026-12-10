@@ -57,7 +57,9 @@ void ao_arm_next(QTimeEvt *te, uint32_t *next_ms, uint32_t period_ms);
 #define MS(ms_)  ((uint32_t)((((uint32_t)(ms_)) * BSP_TICKS_PER_SEC + 999u) / 1000u))
 
 /* Пріоритети AO (1..QF_MAX_ACTIVE, більше — вищий; = пріоритет задачі FreeRTOS) */
-enum { PRIO_CAPTURE = 1, PRIO_DISPLAY, PRIO_TELEM, PRIO_CONSOLE, PRIO_LOGGER, PRIO_SENSOR,
+/* П-43: Display (FR-10 ≥ 5 Гц) вище за Console і Telem: кожен шматок OLED вимагає кроку Display
+   між обмінами Bus, а на пріоритеті 2 при CPU 93–99 % він отримував 1–1.6 кадр/с */
+enum { PRIO_CAPTURE = 1, PRIO_TELEM, PRIO_CONSOLE, PRIO_DISPLAY, PRIO_LOGGER, PRIO_SENSOR,
        PRIO_CONTROLLER, PRIO_BUS };
 
 typedef enum { MODE_LIVE = 0, MODE_REC, MODE_PLAY } app_mode_t;

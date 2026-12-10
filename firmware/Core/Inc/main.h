@@ -18,6 +18,7 @@ extern "C" {
 /* USER CODE END Includes */
 
 void Error_Handler(void);
+void hal_tick_init(void);            /* Core/Src/hal_tick.c (ЛР5: замість HAL_Init/HAL_InitTick) */
 
 #ifdef __cplusplus
 }

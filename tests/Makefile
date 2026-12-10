@@ -44,9 +44,12 @@ $(BUILD)/test_%: test_%.c $$(SRC_$$*) $(UNITY)/unity.c $(wildcard $(FW)/*/*.h do
 	@rm -f $(BUILD)/test_$*-*.gcda
 	$(CC) $(CFLAGS) $(COVFLAGS) -o $@ $< $(SRC_$*) $(UNITY)/unity.c -lm
 
-# vectors з реальних записів — перегенеровуються, якщо змінились .vcd
-vectors/capture_vectors.h: $(wildcard ../docs/captures/*.vcd) ../tools/vcd2vectors.py ../tools/vcdtool.py
-	python3 ../tools/vcd2vectors.py $(wildcard ../docs/captures/*.vcd) > $@
+# vectors з реальних записів I²C (ЛР1–ЛР2) — перегенеровуються, якщо змінились ці .vcd.
+# ЛР5: лише lr1_/lr2_*: записи хронології задач/AO (lr4_*, lr5_*) не містять обміну з MPU-6050,
+# а новий lr5_*.vcd ламав генератор (і `> $@` лишав порожній файл)
+CAPTURES := $(wildcard ../docs/captures/lr1_*.vcd ../docs/captures/lr2_*.vcd)
+vectors/capture_vectors.h: $(CAPTURES) ../tools/vcd2vectors.py ../tools/vcdtool.py
+	python3 ../tools/vcd2vectors.py $(CAPTURES) > $@.tmp && mv $@.tmp $@
 
 $(BUILD)/test_mpu6050: vectors/capture_vectors.h
 

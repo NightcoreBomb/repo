@@ -61,9 +61,14 @@ static QState Controller_initial(Controller *me, void const *par)
 /* Спільна entry-дія підстанів: оголосити режим і завершити реакцію на кнопку */
 static void enter_mode(Controller *me, app_mode_t m, const char *evt_name)
 {
-  U32Evt *e = Q_NEW(U32Evt, MODE_SIG);
-  e->v = (uint32_t)m;
-  QACTIVE_PUBLISH(&e->super, &me->super);
+  /* П-44: MODE — три прямі події замість публікації. Підписників завжди троє й вони відомі на етапі
+     компіляції, а qf_ps.c (публікація/підписка) коштував ≈ 0.6 КБ Flash, якої не вистачило на П-43 */
+  QActive * const to[] = { AO_Sensor, AO_Logger, AO_Console };
+  for (unsigned i = 0; i < Q_DIM(to); i++) {
+    U32Evt *e = Q_NEW(U32Evt, MODE_SIG);
+    e->v = (uint32_t)m;
+    QACTIVE_POST(to[i], &e->super, &me->super);
+  }
   ao_log(&me->super, "EVT t_us=%lu name=%s\r\n", (unsigned long)plat_us(), evt_name);
   ao_log(&me->super, "MODE %s\r\n", app_mode_str(m));
   if (me->btn) {                          /* реакція на кнопку завершена */

@@ -18,7 +18,6 @@
 #include "plat.h"
 #include "os.h"
 
-#define LINE_POOL_RESERVE 6U   /* П-40: блоків пулу 3, які рядок з ISR не може забрати */
 
 #ifdef LR5_MUTEX
 static StaticSemaphore_t s_bus_mtx_sto;
@@ -81,16 +80,13 @@ static void line_post(const char *s, uint8_t len, uint32_t t_eol, BaseType_t *wo
 #ifdef LR5_QPTEST
   uint_fast16_t const margin = g_qpt.nomargin ? QF_NO_MARGIN : 1U;   /* §9.3.4: без запасу → Q_onError qf_port */
 #else
-  uint_fast16_t const margin = LINE_POOL_RESERVE;
+  uint_fast16_t const margin = 1U;                  /* запас 1 блок пулу 4 (П-40: окремо від подій AO) */
 #endif
-  /* П-40: рядки й події AO (BusReq/BusDone/Snap/DumpData) ділять пул 3. З запасом 1 потік команд
-     (uart_flood) забирав пул і Q_NEW у Bus падав (Q_onError qf_dyn 630). Запас LINE_POOL_RESERVE
-     блоків лишається AO; надлишкові рядки ISR відкидає з лічильником (LOST lines_isr) */
-  Q_NEW_X_FROM_ISR(e, LineEvt, margin == QF_NO_MARGIN ? QF_NO_MARGIN : LINE_POOL_RESERVE, LINE_SIG);
+  Q_NEW_X_FROM_ISR(e, LineEvt, margin, LINE_SIG);
   if (!e) { g_meas.rx_dropped += len + 1u; g_meas.lost_lines_isr++; return; }
   memcpy(e->s, s, len + 1u);
   e->t_eol_cyc = t_eol;
-  if (!QACTIVE_POST_X_FROM_ISR(AO_Console, &e->super, margin == QF_NO_MARGIN ? QF_NO_MARGIN : 1U, woken, (void *)0)) {
+  if (!QACTIVE_POST_X_FROM_ISR(AO_Console, &e->super, margin, woken, (void *)0)) {
     g_meas.rx_dropped += len + 1u;                  /* черга Console заповнена: рядок втрачено */
     g_meas.lost_lines_isr++;
   }

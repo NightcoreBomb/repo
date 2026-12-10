@@ -32,14 +32,16 @@ static sdcard_t  s_sd;
 /* Пули подій (у порядку зростання блоку, методичка §5.10): розміри — за `qstat` після S3 */
 static QF_MPOOL_EL(RecEvt)  s_pool1[16];     /* 16 Б: U32, Btn, Rec, Pos, Query, DumpReq */
 static QF_MPOOL_EL(CfgEvt)  s_pool2[4];      /* 24 Б: Cfg, Bias */
-static QF_MPOOL_EL(LineEvt) s_pool3[10];     /* 52 Б: BusReq, BusDone, Snap, DumpData, Line */
-static QF_MPOOL_EL(LogEvt)  s_pool4[6];      /* 96 Б: рядок для консолі */
-static QSubscrList s_subscr[MAX_PUB_SIG];
+/* П-40: рядки команд з RX ISR (LineEvt, 52 Б) — у пулі 4 разом з LogEvt, а не в пулі 3 подій
+   AO: потік команд (uart_flood) забирав пул 3 і Q_NEW(BusDone) у Bus падав (Q_onError qf_dyn 630) */
+static QF_MPOOL_EL(BusReqEvt) s_pool3[10];   /* 48 Б: BusReq, BusDone, Snap, DumpData */
+static QF_MPOOL_EL(LogEvt)  s_pool4[7];      /* 96 Б: рядок для консолі (LogEvt) і рядок команди (LineEvt) */
 _Static_assert(sizeof(U32Evt) <= 16 && sizeof(BtnEvt) <= 16 && sizeof(PosEvt) <= 16 &&
                sizeof(QueryEvt) <= 16 && sizeof(DumpReqEvt) <= 16, "pool1");
 _Static_assert(sizeof(CfgEvt) <= 24 && sizeof(BiasEvt) <= 24, "pool2");
-_Static_assert(sizeof(BusReqEvt) <= 52 && sizeof(BusDoneEvt) <= 52 && sizeof(SnapEvt) <= 52 &&
-               sizeof(DumpDataEvt) <= 52, "pool3");
+_Static_assert(sizeof(BusDoneEvt) <= sizeof(BusReqEvt) && sizeof(SnapEvt) <= sizeof(BusReqEvt) &&
+               sizeof(DumpDataEvt) <= sizeof(BusReqEvt), "pool3");
+_Static_assert(sizeof(LineEvt) > sizeof(BusReqEvt) && sizeof(LineEvt) <= sizeof(LogEvt), "pool4: LineEvt");
 
 /* Черги (вказівники на події) і стеки задач AO — статично; розміри — за `qstat`/`tasks` після S3 */
 #define AO_DEF(n_, q_, w_) static QEvtPtr n_##_q[q_]; static StackType_t n_##_stk[w_]
@@ -115,7 +117,8 @@ int main(void)
   /* USER CODE BEGIN 1 */
   plat_stack_paint();             /* до будь-яких викликів: шаблон для виміру глибини стека */
   /* USER CODE END 1 */
-  HAL_Init();
+  __HAL_RCC_SYSCFG_CLK_ENABLE();  /* було HAL_Init → HAL_MspInit (ЛР5 П-33: без stm32c0xx_hal.c) */
+  __HAL_RCC_PWR_CLK_ENABLE();
   SystemClock_Config();
   MX_GPIO_Init();
   MX_USART2_UART_Init();          /* UART перший — щоб бачити решту */
@@ -173,7 +176,6 @@ int main(void)
   QF_poolInit(s_pool3, sizeof s_pool3, sizeof s_pool3[0]);
   QF_poolInit(s_pool4, sizeof s_pool4, sizeof s_pool4[0]);
   bsp_pool_sizes(Q_DIM(s_pool1), Q_DIM(s_pool2), Q_DIM(s_pool3), Q_DIM(s_pool4));
-  QActive_psInit(s_subscr, Q_DIM(s_subscr));
 
   Bus_ctor(&s_imu, &s_oled, oled_ok);
   Controller_ctor(sd_ok);
@@ -212,7 +214,7 @@ void SystemClock_Config(void)
   while (RCC->CFGR & RCC_CFGR_SWS) { }
   RCC->CR &= ~RCC_CR_HSIDIV;                                             /* HSISYS = HSI48/1 */
   SystemCoreClock = 48000000u;
-  if (HAL_InitTick(uwTickPrio) != HAL_OK) Error_Handler();               /* SysTick на новій частоті */
+  hal_tick_init();                                                       /* SysTick на новій частоті */
 }
 
 /* USART2 → VCP, 115200 8N1: BRR = 417 (−0.08 %), переривання на прийом (консоль) */
@@ -222,8 +224,8 @@ static void MX_USART2_UART_Init(void)
   gpio_af(BOARD_VCP_TX_Port, BOARD_VCP_TX_Pin | BOARD_VCP_RX_Pin, 0, 0, 0, BOARD_VCP_AF);
   BOARD_UART->BRR = BOARD_UART_BRR;
   BOARD_UART->CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_RXNEIE_RXFNEIE | USART_CR1_UE;
-  HAL_NVIC_SetPriority(USART2_IRQn, 3, 0);   /* П-29: як SysTick/PendSV — без вкладення ISR */
-  HAL_NVIC_EnableIRQ(USART2_IRQn);
+  NVIC_SetPriority(USART2_IRQn, 3);   /* П-29: як SysTick/PendSV — без вкладення ISR */
+  NVIC_EnableIRQ(USART2_IRQn);
 }
 
 /* I2C1 100 кГц (TIMINGR — board.h), open-drain + pull-up (UM10204 §3.1.1) */
@@ -312,8 +314,8 @@ static void MX_GPIO_Init(void)
   EXTI->FTSR1 |= BOARD_BTN_Pin;
   EXTI->IMR1  |= BOARD_BTN_Pin;
 
-  HAL_NVIC_SetPriority(BOARD_BTN_IRQn, 3, 0);
-  HAL_NVIC_EnableIRQ(BOARD_BTN_IRQn);
+  NVIC_SetPriority(BOARD_BTN_IRQn, 3);
+  NVIC_EnableIRQ(BOARD_BTN_IRQn);
 }
 
 void Error_Handler(void)

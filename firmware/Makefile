@@ -31,10 +31,6 @@ HAL = Drivers/STM32C0xx_HAL_Driver/Src
 # Лише модулі, увімкнені в stm32c0xx_hal_conf.h (обґрунтування — там само).
 # ЛР3: I2C/SPI/ADC/TIM/UART — регістри напряму (журнал ЛР3, П-13)
 VENDOR_SOURCES = \
-  $(HAL)/stm32c0xx_hal.c \
-  $(HAL)/stm32c0xx_hal_cortex.c \
-  $(HAL)/stm32c0xx_hal_rcc.c \
-  $(HAL)/stm32c0xx_hal_gpio.c \
   Core/Src/system_stm32c0xx.c \
   Core/Src/syscalls.c \
   Core/Src/sysmem.c
@@ -50,12 +46,12 @@ VENDOR_SOURCES += $(RTOS_SOURCES)
 # qf_actq.c не потрібен: черги AO в цьому порті — черги FreeRTOS; QV/QK/QXK — не використовуються;
 # qep_msm.c і qf_qmact.c — лише для QMsm (генерований QM код), тут — QHsm
 QPC = Middlewares/qpc
-QP_SOURCES = $(addprefix $(QPC)/src/qf/,qep_hsm.c qf_act.c qf_defer.c qf_dyn.c qf_mem.c qf_ps.c \
+QP_SOURCES = $(addprefix $(QPC)/src/qf/,qep_hsm.c qf_act.c qf_defer.c qf_dyn.c qf_mem.c \
              qf_qact.c qf_qeq.c qf_time.c) $(QPC)/ports/freertos/qf_port.c
 VENDOR_SOURCES += $(QP_SOURCES)
 
 # ---------- власний код ----------
-CORE_SOURCES     = Core/Src/main.c Core/Src/stm32c0xx_it.c Core/Src/stm32c0xx_hal_msp.c Core/Src/os_simfix.c
+CORE_SOURCES     = Core/Src/main.c Core/Src/stm32c0xx_it.c Core/Src/hal_tick.c Core/Src/os_simfix.c
 PLATFORM_SOURCES = $(wildcard Platform/*.c)
 # w25qxx.c — драйвер для Форми A; у Wokwi чипа немає, тож у прошивку не лінкується
 # (тестується на хості, tests/test_w25qxx.c)
@@ -110,7 +106,7 @@ BASE_CFLAGS += '-ffile-prefix-map=$(CURDIR)=.'   # лапки: шлях репо
 
 # Власний код: усі попередження, і вони — помилки (WERROR=0 щоб тимчасово вимкнути)
 WERROR     ?= 1
-OWN_WARN    = -Wall -Wextra -Wshadow -Wundef -Wstrict-prototypes -Wstack-usage=256
+OWN_WARN    = -fno-jump-tables -Wall -Wextra -Wshadow -Wundef -Wstrict-prototypes -Wstack-usage=256
 # ЛР5: макроси QP/C без QS (QP Spy) відкидають аргумент sender (кома-вираз), а
 # Q_DEFINE_THIS_MODULE не використовується у файлах без перевірок — це не наші помилки
 OWN_WARN   += -Wno-unused-value -Wno-unused-const-variable

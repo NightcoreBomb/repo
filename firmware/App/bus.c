@@ -164,7 +164,7 @@ void bus_direct(BusReqEvt *r)
   static bool oled_held;                               /* Display уже тримає м'ютекс (рядок не дописано) */
   bool oled = r->op != BUS_IMU_READ;
   /* Команда `oled N` посеред рядка починає новий рядок з BUS_OLED_WIN, поки м'ютекс ще в Display:
-     повторний xSemaphoreTake того самого власника = самоблокування (перший прогін S3 на м'ютексі:
+     повторне взяття м'ютекса тим самим власником = самоблокування (перший прогін S3 на м'ютексі:
      Sensor і Display зупинились назавжди, П-42) */
   if (!oled || !oled_held) bsp_bus_lock();
   if (oled) oled_held = true;

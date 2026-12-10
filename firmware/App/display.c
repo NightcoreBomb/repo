@@ -35,6 +35,8 @@ typedef struct {
   uint32_t t0, next;
   SnapEvt snap;                          /* копія знімка (подія дійсна лише до кінця кроку) */
   uint8_t buf[SSD1306_LINE_BYTES];
+  uint16_t hash[OLED_LINES];             /* П-43: що вже показано в рядку (рядок без змін не шлемо) */
+  uint8_t valid;
 } Display;
 
 static Display l_display;
@@ -98,30 +100,55 @@ static void line_text(Display *me, unsigned line, char *s, size_t n)
   }
 }
 
-/* Наступна транзакція кадру → Bus. Частина 0 рядка — вікно (рендер тексту тут же). */
-static void next_txn(Display *me)
+static uint16_t text_hash(const char *s)
 {
-  unsigned line = me->step / OLED_PARTS, part = me->step % OLED_PARTS;
-  BusReqEvt *r = Q_NEW(BusReqEvt, BUS_REQ_SIG);
-  r->reply = &me->super;
-  if (part == 0) {
+  uint16_t h = 0x9DC5u;
+  while (*s) h = (uint16_t)((h ^ (uint8_t)*s++) * 0x0193u);
+  return h;
+}
+
+/* Наступна транзакція кадру → Bus. Частина 0 рядка — вікно (рендер тексту тут же).
+   П-43: рядок, текст якого не змінився з минулого показу, пропускається без обміну (у PLAY/LIVE
+   змінюються 1–2 рядки з 4). false — до кінця кроків кадру обмінів більше немає. */
+static bool next_txn(Display *me)
+{
+  for (;;) {
+    unsigned line = me->step / OLED_PARTS, part = me->step % OLED_PARTS;
     char s[24];
-    line_text(me, line, s, sizeof s);
-    ssd1306_render_line(s, me->buf);
-    r->op = BUS_OLED_WIN;
-    r->d[0] = (uint8_t)line;
-  } else {
-    size_t off = (part - 1u) * OLED_CHUNK, k = SSD1306_LINE_BYTES - off < OLED_CHUNK ? SSD1306_LINE_BYTES - off : OLED_CHUNK;
-    r->op = BUS_OLED_DATA;
-    r->n = (uint8_t)k;
-    memcpy(r->d, me->buf + off, k);
-  }
+    if (part == 0) {
+      line_text(me, line, s, sizeof s);
+      uint16_t h = text_hash(s);
+      if ((me->valid & (1u << line)) && me->hash[line] == h) {
+        unsigned k = me->left < OLED_PARTS ? me->left : OLED_PARTS;
+        me->step = (uint8_t)((me->step + OLED_PARTS) % (OLED_LINES * OLED_PARTS));
+        if (me->step == 0) g_meas.oled_frames++;
+        me->left = (uint8_t)(me->left - k);
+        if (me->left == 0) return false;
+        continue;
+      }
+      me->hash[line] = h;
+      me->valid |= (uint8_t)(1u << line);
+      ssd1306_render_line(s, me->buf);
+    }
+    BusReqEvt *r = Q_NEW(BusReqEvt, BUS_REQ_SIG);
+    r->reply = &me->super;
+    if (part == 0) {
+      r->op = BUS_OLED_WIN;
+      r->d[0] = (uint8_t)line;
+    } else {
+      size_t off = (part - 1u) * OLED_CHUNK, k = SSD1306_LINE_BYTES - off < OLED_CHUNK ? SSD1306_LINE_BYTES - off : OLED_CHUNK;
+      r->op = BUS_OLED_DATA;
+      r->n = (uint8_t)k;
+      memcpy(r->d, me->buf + off, k);
+    }
 #ifdef LR5_MUTEX
-  if (part == OLED_PARTS - 1u) r->op |= 0x80u;    /* останній шматок рядка — звільнити м'ютекс */
-  bus_direct(r);                                  /* §9.3.1: м'ютекс тримається весь рядок */
+    if (part == OLED_PARTS - 1u) r->op |= 0x80u;    /* останній шматок рядка — звільнити м'ютекс */
+    bus_direct(r);                                  /* §9.3.1: м'ютекс тримається весь рядок */
 #else
-  QACTIVE_POST(AO_Bus, &r->super, &me->super);
+    QACTIVE_POST(AO_Bus, &r->super, &me->super);
 #endif
+    return true;
+  }
 }
 
 static QState Display_active(Display *me, QEvt const *e)
@@ -166,13 +193,14 @@ static QState Display_drawing(Display *me, QEvt const *e)
       return Q_HANDLED();
     case SNAPSHOT_SIG:
       me->snap = *Q_EVT_CAST(SnapEvt);
-      next_txn(me);
+      if (!next_txn(me)) return Q_TRAN(&Display_idle);
       return Q_HANDLED();
     case BUS_DONE_SIG:                             /* помилку I²C рахує Bus; кадр продовжуємо */
+      if (Q_EVT_CAST(BusDoneEvt)->st != ST_OK) me->valid = 0;   /* рядок міг не дійти — перемалювати */
       me->step = (uint8_t)((me->step + 1u) % (OLED_LINES * OLED_PARTS));
       if (me->step == 0) g_meas.oled_frames++;
       if (--me->left == 0) return Q_TRAN(&Display_idle);
-      next_txn(me);
+      if (!next_txn(me)) return Q_TRAN(&Display_idle);
       return Q_HANDLED();
     case OLED_TICK_SIG:                            /* кадр ще малюється — період пропущено */
       ao_arm_next(&me->tick, &me->next, period_ms(me));

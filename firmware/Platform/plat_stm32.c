@@ -197,11 +197,27 @@ uint32_t plat_stack_size(void) { return (uint32_t)&_Min_Stack_Size; }
 uint32_t plat_ram_static(void) { return (uint32_t)&_ebss - (uint32_t)&_sdata; }
 
 /* ================= система ================= */
-void plat_reset(void)
+/* П-41 (гіпотеза): `reset` з задачі (потік на PSP) → після SYSRESETREQ Wokwi зависав на першому
+   рядку завантаження, а скид із Q_onError (уже на MSP, CONTROL = 0) — ні. Тому скид — так само:
+   переривання вимкнено, потік переведено на MSP з вершини RAM. Не переміряно (квота Wokwi). */
+__attribute__((used, noreturn)) void plat_reset_msp(void)
 {
-  __disable_irq();                                /* П-41: як у Q_onError — без витіснення до скиду */
   while (!(BOARD_UART->ISR & USART_ISR_TC)) { }   /* договорити рядок */
   NVIC_SystemReset();
+}
+
+__attribute__((naked)) void plat_reset(void)
+{
+  __asm volatile(
+    "cpsid i               \n"
+    "ldr   r0, =_estack    \n"
+    "msr   msp, r0         \n"
+    "movs  r0, #0          \n"
+    "msr   control, r0     \n"
+    "isb                   \n"
+    "ldr   r0, =plat_reset_msp \n"
+    "bx    r0              \n"
+    ".ltorg                \n");
 }
 
 const char *plat_board_name(void) { return BOARD_NAME; }

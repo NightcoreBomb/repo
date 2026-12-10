@@ -83,7 +83,6 @@ void Logger_ctor(void)
 static QState Logger_initial(Logger *me, void const *par)
 {
   Q_UNUSED_PAR(par);
-  QActive_subscribe(&me->super, MODE_SIG);
   return s_sd_ok ? Q_TRAN(&Logger_idle) : Q_TRAN(&Logger_nosd);
 }
 
@@ -123,7 +122,7 @@ static void rec_flush(Logger *me)
   else ao_log(&me->super, "ERR sd_write blk=%u\r\n", g_meas.rec_blocks);
   me->enc.n = 0;
 #ifdef LR5_QPTEST
-  for (uint32_t k = 0; k < g_qpt.log_block_ms; k++) qpt_block_ms(1);   /* §9.3.2: «while (busy) vTaskDelay(1)» */
+  for (uint32_t k = 0; k < g_qpt.log_block_ms; k++) qpt_block_ms(1);   /* §9.3.2: «поки SD зайнята — затримка задачі 1 мс» */
 #endif
 }
 
