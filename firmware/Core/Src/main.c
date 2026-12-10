@@ -160,8 +160,8 @@ int main(void)
   int raw = plat_pot_read_raw();                  /* dead-zone — до першого періоду IMU (П-15) */
   int32_t dz = raw >= 0 ? pot_raw_to_deadzone_cdeg((uint32_t)raw) : 0;
   meas_reset();
-  /* READY друкує Console у першому кроці (вже після старту планувальника): до QF_run переривання
-     вимкнені (П-22), і команда, надіслана одразу після READY, губилася (П-37) */
+  /* READY друкує Console першою подією після старту планувальника: до QF_run RX ISR ще не
+     приймає рядків (s_started), і команда, надіслана одразу після READY, губилася (П-37) */
   /* далі HAL-час веде хук тіку FreeRTOS: HAL_IncTick додає uwTickFreq мс на тік ядра */
   uwTickFreq = (HAL_TickFreqTypeDef)(1000u / configTICK_RATE_HZ);
 
@@ -194,6 +194,8 @@ int main(void)
   START(AO_Controller, PRIO_CONTROLLER, "Controller", ctrl,    PROBE_MARK);
   START(AO_Bus,        PRIO_BUS,        "Bus",        bus,     -1);
   bsp_start();                    /* RX і кнопка починають надсилати події */
+  static QEvt const ready = QEVT_INITIALIZER(READY_SIG);
+  QACTIVE_POST(AO_Console, &ready, (void *)0);   /* П-37: READY — першим кроком Console після старту */
   return QF_run();                /* QF_onStartup(), vTaskStartScheduler(); не повертається */
   /* USER CODE END 2 */
 }

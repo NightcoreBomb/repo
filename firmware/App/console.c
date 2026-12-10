@@ -49,7 +49,6 @@ static QState Console_initial(Console *me, void const *par)
 {
   Q_UNUSED_PAR(par);
   QActive_subscribe(&me->super, MODE_SIG);
-  plat_log("READY (type 'help')\r\n");          /* П-37: лише тепер RX ISR приймає команди */
   return Q_TRAN(&Console_serving);
 }
 
@@ -205,6 +204,9 @@ static QState Console_serving(Console *me, QEvt const *e)
     }
     case SNAPSHOT_SIG:
       print_status(me, Q_EVT_CAST(SnapEvt));
+      return Q_HANDLED();
+    case READY_SIG:   /* П-37: початковий перехід QP виконує ще в QActive_start (до планувальника) — рано */
+      plat_log("READY (type 'help')\r\n");
       return Q_HANDLED();
     case DIR_INFO_SIG:
       me->dir_blocks = (uint16_t)Q_EVT_CAST(U32Evt)->v;

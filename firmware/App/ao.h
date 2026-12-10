@@ -89,6 +89,7 @@ enum Signals {
   CAPTURE_REQ_SIG,        /* Console → Capture: довга операція (U32Evt: CAP_DUMP/CAP_CALIB) */
   CAPTURE_TICK_SIG,       /* часова подія Capture: крок calib 5 мс / повтор рядка dump */
   LOAD_TICK_SIG,          /* часова подія Capture: штучне навантаження `load N` раз на тік */
+  READY_SIG,              /* main → Console (статична): перша подія після старту планувальника */
 #ifdef LR5_QPTEST
   QPT_TICK_SIG,           /* стенд §9.3 (make QPTEST=1): часова подія Controller/Logger/Capture */
   QPT_STARVE_SIG,         /* стенд §9.2 «голодування»: Controller надсилає собі */
