@@ -1,0 +1,9 @@
+digraph console {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=TB compound=true nodesep=0.45 ranksep=0.5
+         label=<<b>Console (4) — власник UART TX, CLI</b><br/><font point-size="9">один стан: кожна подія — один RTC-крок; ігнорує: невідомі сигнали</font>> labelloc=t];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#f5f7fb" color="#44546a"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#44546a"];
+  init  [shape=point width=0.12 fillcolor=black label=""];
+  serving [label=<<b>serving</b><br align="left"/><font point-size="8">READY / друк READY (перша подія після старту, П-37)</font><br align="left"/><font point-size="8">LINE / розбір команди; L_CMD; OK …</font><br align="left"/><font point-size="8">LINE(status) [st_wait = 0] / QUERY → Sensor; st_wait++ (П-46)</font><br align="left"/><font point-size="8">LOG / рядок іншого AO → UART</font><br align="left"/><font point-size="8">SNAPSHOT / рядок STATUS × st_wait; st_wait = 0</font><br align="left"/><font point-size="8">DIR_INFO / блоків у журналі</font><br align="left"/><font point-size="8">MODE / режим для status і stats</font><br align="left"/>>];
+  init -> serving [label=<>];
+}

@@ -1,0 +1,18 @@
+digraph seq {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=TB nodesep=0.05 ranksep=0.18 splines=false
+         label=<<b>S3: один період IMU під час dump — діаграма послідовності</b><br/><font point-size="9">порядок підтверджено записом аналізатора docs/captures/lr5_aos.vcd (рис. «s3_sequence_vcd»): крок Capture (1) — лише коли Sensor (6), Logger (5) і Bus (8) вільні</font>> labelloc=t];
+  node [fontname="DejaVu Sans" fontsize=9 shape=plaintext];
+  edge [fontname="DejaVu Sans" fontsize=8];
+  t [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#dce8fa"><b>tick ISR</b></td><td bgcolor="#dce8fa"><b>Bus (8)</b></td><td bgcolor="#dce8fa"><b>Sensor (6)</b></td><td bgcolor="#dce8fa"><b>Logger (5)</b></td><td bgcolor="#dce8fa"><b>Console (4)</b></td><td bgcolor="#dce8fa"><b>Capture (1)</b></td></tr>
+   <tr><td></td><td></td><td></td><td></td><td></td><td bgcolor="#efe6f7">DUMP_DATA: формує рядок D … (RTC-крок)</td></tr>
+   <tr><td>QTimeEvt_tick → SENSOR_TICK</td><td></td><td bgcolor="#e2f0d9">▶ SENSOR_TICK (раніше за крок Capture)</td><td></td><td></td><td>⏸ готовий, чекає</td></tr>
+   <tr><td></td><td></td><td bgcolor="#e2f0d9">tick_begin; BUS_REQ(IMU) →</td><td></td><td></td><td></td></tr>
+   <tr><td></td><td bgcolor="#dce8fa">▶ BUS_REQ: читання 14 Б (прийом — у крит. секції, П-36)</td><td>чекає BUS_DONE</td><td></td><td></td><td></td></tr>
+   <tr><td></td><td bgcolor="#dce8fa">BUS_DONE → Sensor</td><td></td><td></td><td></td><td></td></tr>
+   <tr><td></td><td></td><td bgcolor="#e2f0d9">▶ фільтр, серво; REC_SAMPLE → Logger</td><td></td><td></td><td></td></tr>
+   <tr><td></td><td></td><td></td><td bgcolor="#fbe5d6">▶ rec_add; блок готовий → SD 10 мс</td><td></td><td></td></tr>
+   <tr><td></td><td></td><td></td><td></td><td bgcolor="#fff2cc">LOG рядки (коли вільно)</td><td></td></tr>
+   <tr><td></td><td></td><td></td><td></td><td></td><td bgcolor="#efe6f7">▶ крок dump (≈ 1.3 мс); DUMP_REQ → Logger</td></tr>
+  </table>>];
+}

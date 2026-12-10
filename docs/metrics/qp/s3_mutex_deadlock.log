@@ -1,0 +1,146 @@
+EVT t_us=2090 name=boot
+
+==== LR5 QP/C 8.1.6 + FreeRTOS | fw=aaadcf03-f9db5de | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
+DIR NONE blocks=0 records=0 duration_ms=0
+READY (type 'help')
+OK evt
+OK mode
+EVT t_us=210599 name=rec_start
+MODE REC308,0,0,1500,1500,REC
+409,0,0,1500,1500,REC
+OK mode
+EVT t_us=15230933 name=live
+MODE LIVEREC stop records=10 blocks=1 duration_ms=200 gaps=0 max_int_ms=20
+EVT t_us=15251452 name=rec_stop
+OK oled
+OK telem
+STATS reset
+EVT t_us=15907669 name=rec_start
+MODE REC
+EVT t_us=15908449 name=btn lat_db_us=186 lat_edge_us=53046
+EVT t_us=16889636 name=play_start
+MODE PLAY
+EVT t_us=16890430 name=btn lat_db_us=186 lat_edge_us=53033
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=16896811 name=rec_stop
+EVT t_us=17539668 name=live
+MODE LIVE
+EVT t_us=17540427 name=btn lat_db_us=187 lat_edge_us=52214
+EVT t_us=18563665 name=rec_start
+MODE REC
+EVT t_us=18564446 name=btn lat_db_us=186 lat_edge_us=51235
+EVT t_us=19730637 name=play_start
+MODE PLAY
+EVT t_us=19731432 name=btn lat_db_us=186 lat_edge_us=53224
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=19737835 name=rec_stop
+EVT t_us=20619665 name=live
+MODE LIVE
+EVT t_us=20620428 name=btn lat_db_us=187 lat_edge_us=52233
+EVT t_us=21571667 name=rec_start
+MODE REC
+EVT t_us=21572453 name=btn lat_db_us=187 lat_edge_us=52900
+EVT t_us=22338692 name=play_start
+MODE PLAY
+EVT t_us=22339486 name=btn lat_db_us=241 lat_edge_us=51919
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=22345808 name=rec_stop
+EVT t_us=23079665 name=live
+MODE LIVE
+EVT t_us=23080429 name=btn lat_db_us=186 lat_edge_us=51211
+EVT t_us=24071664 name=rec_start
+MODE REC
+EVT t_us=24072455 name=btn lat_db_us=186 lat_edge_us=51233
+EVT t_us=25101635 name=play_start
+MODE PLAY
+EVT t_us=25102435 name=btn lat_db_us=187 lat_edge_us=50755
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=25108841 name=rec_stop
+EVT t_us=26254667 name=live
+MODE LIVE
+EVT t_us=26255433 name=btn lat_db_us=186 lat_edge_us=50286
+EVT t_us=27147665 name=rec_start
+MODE REC
+EVT t_us=27148457 name=btn lat_db_us=186 lat_edge_us=52228
+EVT t_us=27828635 name=play_start
+MODE PLAY
+EVT t_us=27829496 name=btn lat_db_us=186 lat_edge_us=50825
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=27835832 name=rec_stop
+EVT t_us=28716721 name=live
+MODE LIVE
+EVT t_us=28717486 name=btn lat_db_us=242 lat_edge_us=50292
+EVT t_us=29818669 name=rec_start
+MODE REC
+EVT t_us=29819466 name=btn lat_db_us=186 lat_edge_us=53230
+EVT t_us=30935637 name=play_start
+MODE PLAY
+EVT t_us=30936497 name=btn lat_db_us=186 lat_edge_us=53192
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=30942825 name=rec_stop
+EVT t_us=31805667 name=live
+MODE LIVE
+EVT t_us=31806437 name=btn lat_db_us=186 lat_edge_us=52575
+EVT t_us=32363720 name=rec_start
+MODE REC
+EVT t_us=32364505 name=btn lat_db_us=240 lat_edge_us=52685
+EVT t_us=33025636 name=play_start
+MODE PLAY
+EVT t_us=33026435 name=btn lat_db_us=186 lat_edge_us=50196
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=33032792 name=rec_stop
+EVT t_us=34364667 name=live
+MODE LIVE
+EVT t_us=34365440 name=btn lat_db_us=187 lat_edge_us=51678
+EVT t_us=35229664 name=rec_start
+MODE REC
+EVT t_us=35230455 name=btn lat_db_us=186 lat_edge_us=51216
+EVT t_us=36266637 name=play_start
+MODE PLAY
+EVT t_us=36267444 name=btn lat_db_us=187 lat_edge_us=50600
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=36273810 name=rec_stop
+EVT t_us=37145668 name=live
+MODE LIVE
+EVT t_us=37146434 name=btn lat_db_us=186 lat_edge_us=53222
+EVT t_us=38046665 name=rec_start
+MODE REC
+EVT t_us=38047464 name=btn lat_db_us=186 lat_edge_us=53577
+EVT t_us=38914635 name=play_start
+MODE PLAY
+EVT t_us=38915439 name=btn lat_db_us=186 lat_edge_us=51228
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=38921797 name=rec_stop
+EVT t_us=39522666 name=live
+MODE LIVE
+EVT t_us=39523489 name=btn lat_db_us=187 lat_edge_us=52519
+EVT t_us=40559669 name=rec_start
+MODE REC
+EVT t_us=40560466 name=btn lat_db_us=186 lat_edge_us=51190
+EVT t_us=41490636 name=play_start
+MODE PLAY
+EVT t_us=41491448 name=btn lat_db_us=186 lat_edge_us=52171
+REC stop records=0 blocks=0 duration_ms=0 gaps=0 max_int_ms=0
+EVT t_us=41497811 name=rec_stop
+EVT t_us=42259664 name=live
+MODE LIVE
+EVT t_us=42260437 name=btn lat_db_us=186 lat_edge_us=52229
+OK telem
+NOTE S3;STAT BEGIN fw=aaadcf03-f9db5de t_ms=42510 mode=LIVE oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
+STAT name=cmd n=100 min_us=183 avg_us=248 max_us=1619
+STAT name=btn n=30 min_us=2059 avg_us=2089 max_us=2153
+STAT name=sd_write n=10 min_us=4097 avg_us=4159 max_us=4221
+STAT name=uart_line n=110 min_us=899 avg_us=3537 max_us=6561
+LAT name=btn_db n=30 min_us=186 avg_us=191 max_us=242
+LAT name=btn_edge n=30 min_us=50196 avg_us=51938 max_us=53577
+LAT name=cmd n=100 min_us=178 avg_us=554 max_us=11583
+JIT name=imu period_us=5000 n=0 min_us=0 max_us=0 p99_us=0 missed=0
+LOAD last_pct=0 min_pct=0 max_pct=0 windows=0
+RX bytes=759 dropped=19 ore=0
+I2C recov=0 timeouts=0 imu_err=0 imu_samples=42 last_to=0x0
+REC records=0 blocks=0 gaps=0 max_int_ms=0
+OLED frames=0 fps_x10=0
+MEM stack_used=592 stack_size=704 ram_static=11276 heap=0 first_imu_us=213919
+QREC drops=0
+STAT ENDERR unknown 'hist'

@@ -1,0 +1,16 @@
+digraph display {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=TB compound=true nodesep=0.45 ranksep=0.5
+         label=<<b>Display (3) — OLED FR-10</b><br/><font point-size="9">ігнорує: SNAPSHOT/BUS_DONE в idle (запізнілі); у absent — усе</font>> labelloc=t];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#f5f7fb" color="#44546a"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#44546a"];
+  init  [shape=point width=0.12 fillcolor=black label=""];
+  absent [label=<<b>absent</b><br align="left"/><font point-size="8">(OLED не знайдено)</font><br align="left"/>>];
+  subgraph cluster_active { label=<<b>active</b><br/><font point-size="8">CFG(oled N) / режим, arm</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  idle [label=<<b>idle</b><br align="left"/><font point-size="8">OLED_TICK / перевзвести; QUERY → Sensor</font><br align="left"/>>];
+  drawing [label=<<b>drawing</b><br align="left"/><font point-size="8">entry / t0; left = кроків кадру</font><br align="left"/><font point-size="8">exit / T_OLED</font><br align="left"/><font point-size="8">SNAPSHOT / перший обмін (рядок без змін — пропустити, П-43)</font><br align="left"/><font point-size="8">BUS_DONE [left &gt; 1] / наступні 8 Б (П-39); [помилка] / valid = 0</font><br align="left"/><font point-size="8">OLED_TICK / перевзвести (кадр ще малюється)</font><br align="left"/>>];
+  }
+  init -> idle [label=<[oled_ok]>];
+  init -> absent [label=<[!oled_ok]>];
+  idle -> drawing [label=<OLED_TICK>];
+  drawing -> idle [label=<BUS_DONE [left = 0]>];
+}

@@ -1,0 +1,32 @@
+digraph interaction {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=LR nodesep=0.35 ranksep=0.9
+         label=<<b>Взаємодія AO ЛР5</b><br/><font point-size="9">лише прямі події (QACTIVE_POST, MODE — три прямі події, П-44), ресурси та їхні власники</font>> labelloc=t];
+  node [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#eef3fb" color="#44546a"];
+  edge [fontname="DejaVu Sans" fontsize=8 color="#44546a"];
+  isr  [label="USART2 ISR\ntick hook\nEXTI" shape=box style="filled" fillcolor="#fde9e7"];
+  subgraph cluster_res { label="ресурси"; style=dashed; color="#99aaaa";
+    i2c [label="I²C: MPU-6050 + SSD1306" shape=cylinder fillcolor="#ffffff"];
+    sd  [label="SPI: microSD" shape=cylinder fillcolor="#ffffff"];
+    uart [label="UART TX" shape=cylinder fillcolor="#ffffff"];
+    hw [label="TIM3 PWM серво, ADC" shape=cylinder fillcolor="#ffffff"]; }
+  Bus [label="Bus (8)" fillcolor="#dce8fa"]; Controller [label="Controller (7)"]; Sensor [label="Sensor (6)"];
+  Logger [label="Logger (5)"]; Console [label="Console (4)"]; Telem [label="Telem (2)"];
+  Display [label="Display (3)"]; Capture [label="Capture (1)"];
+  isr -> Console [label="LINE (FROM_ISR, запас 1)"]; isr -> Controller [label="BUTTON"];
+  isr -> Sensor [label="SENSOR_TICK (QTimeEvt)" style=dotted];
+  Console -> Controller [label="MODE_REQ"]; Console -> Capture [label="CAPTURE_REQ"];
+  Console -> Sensor [label="QUERY, CFG rate/angle"]; Console -> Telem [label="CFG"]; Console -> Display [label="CFG"];
+  Console -> Bus [label="CFG fault"];
+  Controller -> Sensor [label="MODE" color="#c0504d"]; Controller -> Logger [label="MODE" color="#c0504d"];
+  Controller -> Console [label="MODE" color="#c0504d"];
+  Sensor -> Bus [label="BUS_REQ(IMU)"]; Bus -> Sensor [label="BUS_DONE"]; Display -> Bus [label="BUS_REQ(OLED 8 Б)"];
+  Bus -> Display [label="BUS_DONE"]; Capture -> Bus [label="BUS_REQ (calib)"]; Bus -> Capture [label="BUS_DONE"];
+  Sensor -> Logger [label="REC_SAMPLE (POST_X)"]; Logger -> Sensor [label="PLAY_POS"];
+  Telem -> Sensor [label="QUERY"]; Display -> Sensor [label="QUERY"]; Sensor -> Telem [label="SNAPSHOT"];
+  Sensor -> Display [label="SNAPSHOT"]; Sensor -> Console [label="SNAPSHOT"];
+  Capture -> Logger [label="DUMP_REQ"]; Logger -> Capture [label="DUMP_DATA"]; Capture -> Sensor [label="BIAS"];
+  Logger -> Console [label="DIR_INFO"];
+  {Controller Sensor Logger Telem Display Capture Bus} -> Console [label="LOG (ao_log, POST_X)" style=dashed color="#7f7f7f"];
+  Bus -> i2c [dir=both style=bold color="#1f4e79"]; Logger -> sd [dir=both style=bold color="#1f4e79"];
+  Console -> uart [style=bold color="#1f4e79"]; Sensor -> hw [style=bold color="#1f4e79"];
+}

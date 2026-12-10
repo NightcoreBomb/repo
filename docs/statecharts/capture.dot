@@ -1,0 +1,19 @@
+digraph capture {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=TB compound=true nodesep=0.45 ranksep=0.5
+         label=<<b>Capture (1) — довгі операції dump, calib; load N</b><br/><font point-size="9">ігнорує: DUMP_DATA/BUS_DONE в idle (запізнілі)</font>> labelloc=t];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#f5f7fb" color="#44546a"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#44546a"];
+  init  [shape=point width=0.12 fillcolor=black label=""];
+  subgraph cluster_top { label=<<b>capture</b><br/><font point-size="8">CFG(load) / arm LOAD_TICK</font><br/><font point-size="8">LOAD_TICK / N мкс роботи; arm 1 тік</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  idle [label=<<b>idle</b><br align="left"/><font point-size="8">entry / recall (відкладений запит)</font><br align="left"/><font point-size="8">CAPTURE_REQ(calib) [!imu_ok] / CALIB n=0</font><br align="left"/>>];
+  subgraph cluster_busy { label=<<b>busy</b><br/><font point-size="8">exit / disarm tick</font><br/><font point-size="8">CAPTURE_REQ / defer (deferQ 4+1)</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  dumping [label=<<b>dumping</b><br align="left"/><font point-size="8">entry / DUMP_REQ(каталог) → Logger</font><br align="left"/><font point-size="8">DUMP_DATA / рядок D … → Console; наступні 32 Б</font><br align="left"/><font point-size="8">CAPTURE_TICK / повтор рядка</font><br align="left"/>>];
+  calibrating [label=<<b>calibrating</b><br align="left"/><font point-size="8">entry / arm CAPTURE_TICK 5 мс</font><br align="left"/><font point-size="8">CAPTURE_TICK / BUS_REQ → Bus</font><br align="left"/><font point-size="8">BUS_DONE [i &lt; 200] / сума; arm 5 мс</font><br align="left"/>>];
+  }
+  }
+  init -> idle [label=<>];
+  idle -> dumping [label=<CAPTURE_REQ(dump)>];
+  idle -> calibrating [label=<CAPTURE_REQ(calib) [imu_ok]>];
+  dumping -> idle [label=<DUMP_DATA [кінець | помилка] / DUMP end>];
+  calibrating -> idle [label=<BUS_DONE [i = 200] / BIAS → Sensor; OK calib>];
+}

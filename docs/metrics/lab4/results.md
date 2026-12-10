@@ -5,11 +5,11 @@
 
 ## boot_power.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
-#### `BOOT` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `BOOT` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -32,11 +32,11 @@ OLED: 0 кадрів, 0.0 кадр/с
 
 ## breakpoint.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
-#### `RATE_200` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `RATE_200` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ I²C: скидів 0, таймаутів 0, помилок IMU 0, відлікі
 OLED: 15 кадрів, 4.9 кадр/с
 Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
 
-#### `RATE_300` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 333 Гц, load 0 мкс
+#### `RATE_300` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 333 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -85,69 +85,69 @@ OLED: 8 кадрів, 2.6 кадр/с
 
 ## event_longop.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
-#### `EVENT_LONGOP` — fw `fd9e8eb3-827d8d5`, mode REC, OLED-режим 0, телеметрія 0 мс, IMU 200 Гц, load 0 мкс
+#### `EVENT_LONGOP` — fw `a4dda2c7-a9fc0f4`, mode REC, OLED-режим 0, телеметрія 0 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
-| cmd | 42 | 119 мкс | 2130.8 мс | 89477.6 мс |
-| btn | 40 | 10.4 мс | 27.7 мс | 60.4 мс |
-| imu | 14957 | 1.13 мс | 3.32 мс | 65.4 мс |
+| cmd | 42 | 123 мкс | 4261.3 мс | 89477.6 мс |
+| btn | 40 | 10.3 мс | 27.5 мс | 60.9 мс |
+| imu | 14966 | 1.12 мс | 3.32 мс | 63.5 мс |
 | pot | 1457 | 22 мкс | 22 мкс | 80 мкс |
-| rec | 1326 | 19 мкс | 58 мкс | 2.53 мс |
-| play | 1113 | 71 мкс | 162 мкс | 26.4 мс |
-| oled | 392 | 85.8 мс | 139.1 мс | 243.7 мс |
+| rec | 1327 | 19 мкс | 79 мкс | 2.58 мс |
+| play | 1113 | 71 мкс | 198 мкс | 35.7 мс |
+| oled | 392 | 87.2 мс | 140.7 мс | 246.4 мс |
 | telem | 1 | 96.4 мс | 96.4 мс | 96.4 мс |
-| i2c_burst | 14972 | 717 мкс | 2.81 мс | 62.0 мс |
-| ctrl | 10197 | 24 мкс | 25 мкс | 182 мкс |
-| sd_write | 26 | 4.08 мс | 4.10 мс | 4.12 мс |
-| sd_read | 58 | 3.88 мс | 7.16 мс | 28.3 мс |
-| oled_txn | 7842 | 1.54 мс | 6.84 мс | 110.4 мс |
+| i2c_burst | 14980 | 716 мкс | 2.80 мс | 60.0 мс |
+| ctrl | 10102 | 24 мкс | 25 мкс | 183 мкс |
+| sd_write | 26 | 4.08 мс | 4.10 мс | 4.13 мс |
+| sd_read | 58 | 3.83 мс | 6.75 мс | 9.27 мс |
+| oled_txn | 7842 | 1.54 мс | 6.93 мс | 115.3 мс |
 | uart_line | 1 | 96.3 мс | 96.3 мс | 96.3 мс |
-| long_op | 40 | 824.9 мс | 1203.6 мс | 6596.0 мс |
-| bus_wait | 14990 | 36 мкс | 156.2 мс | 89478.4 мс |
-| **LAT btn_db** | 40 | 107 мкс | 110 мкс | 192 мкс |
-| **LAT btn_edge** | 40 | 50.1 мс | 51.8 мс | 54.1 мс |
-| **LAT cmd** | 42 | 145 мкс | 3.62 мс | 37.8 мс |
-| **LAT imu2pwm** | 21 | 2.24 мс | 6.95 мс | 23.1 мс |
+| long_op | 40 | 823.3 мс | 1250.4 мс | 6593.6 мс |
+| bus_wait | 14999 | 36 мкс | 215.8 мс | 89478.4 мс |
+| **LAT btn_db** | 40 | 107 мкс | 112 мкс | 243 мкс |
+| **LAT btn_edge** | 40 | 49.1 мс | 51.6 мс | 53.2 мс |
+| **LAT cmd** | 42 | 145 мкс | 2.34 мс | 7.42 мс |
+| **LAT imu2pwm** | 21 | 1.23 мс | 6.27 мс | 18.2 мс |
 
-Джитер IMU (період 5.00 мс): n=15002, min -3.73 мс, max 115.0 мс, p99 ≤ 5.00 мс, пропущено (>2 періодів) 72
-CPU: останнє вікно 93 %, мін 83 %, макс 100 % (78 вікон по 1 с)
+Джитер IMU (період 5.00 мс): n=15011, min -3.73 мс, max 113.0 мс, p99 ≤ 5.00 мс, пропущено (>2 періодів) 76
+CPU: останнє вікно 92 %, мін 83 %, макс 100 % (78 вікон по 1 с)
 UART RX: 271 байтів, відкинуто 0, ORE 0
-I²C: скидів 50, таймаутів 47, помилок IMU 46, відліків 20840
+I²C: скидів 50, таймаутів 49, помилок IMU 46, відліків 20849
 Журнал: 88 записів, 0 блоків, пропусків > 25 мс: 0, макс. інтервал 24 мс
 OLED: 392 кадрів, 5.0 кадр/с
 Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
 
-Кнопка (EVT): debounce→реакція n=40, min 107 мкс, median 109 мкс, p99 192 мкс, max 192 мкс
+Кнопка (EVT): debounce→реакція n=40, min 107 мкс, median 109 мкс, p99 243 мкс, max 243 мкс
 
-Кнопка (EVT): перший фронт→реакція n=40, min 50.1 мс, median 52.1 мс, p99 54.1 мс, max 54.1 мс
+Кнопка (EVT): перший фронт→реакція n=40, min 49.1 мс, median 51.3 мс, p99 53.2 мс, max 53.2 мс
 
-Довга операція `dump` (EVT dur_us): n=40, min 825.0 мс, median 1033.9 мс, p99 6596.0 мс, max 6596.0 мс
+Довга операція `dump` (EVT dur_us): n=40, min 823.4 мс, median 1029.9 мс, p99 6593.7 мс, max 6593.7 мс
 
     REC stop records=1465 blocks=6 duration_ms=29300 gaps=13 max_int_ms=112
-    REC stop records=100 blocks=1 duration_ms=2000 gaps=2 max_int_ms=72
-    REC stop records=80 blocks=1 duration_ms=1600 gaps=0 max_int_ms=24
-    REC stop records=100 blocks=1 duration_ms=2000 gaps=1 max_int_ms=108
+    REC stop records=105 blocks=1 duration_ms=2100 gaps=0 max_int_ms=24
+    REC stop records=74 blocks=1 duration_ms=1480 gaps=4 max_int_ms=73
+    REC stop records=98 blocks=1 duration_ms=1960 gaps=2 max_int_ms=75
     REC stop records=109 blocks=1 duration_ms=2180 gaps=0 max_int_ms=24
-    REC stop records=89 blocks=1 duration_ms=1780 gaps=0 max_int_ms=23
-    REC stop records=78 blocks=1 duration_ms=1560 gaps=0 max_int_ms=23
-    REC stop records=84 blocks=1 duration_ms=1680 gaps=4 max_int_ms=73
-    PLAY done records=80 duration_ms=1701 rec_ms=1600
-    PLAY done records=78 duration_ms=1608 rec_ms=1560
-    PLAY done records=84 duration_ms=1729 rec_ms=1680
-    PLAY done records=87 duration_ms=1832 rec_ms=1740
+    REC stop records=85 blocks=1 duration_ms=1700 gaps=2 max_int_ms=72
+    REC stop records=79 blocks=1 duration_ms=1580 gaps=0 max_int_ms=24
+    REC stop records=89 blocks=1 duration_ms=1780 gaps=1 max_int_ms=104
+    PLAY done records=74 duration_ms=1576 rec_ms=1480
+    PLAY done records=79 duration_ms=1677 rec_ms=1580
+    PLAY done records=89 duration_ms=1873 rec_ms=1780
+    PLAY done records=89 duration_ms=1828 rec_ms=1780
 
 ## fault.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
-#### `FAULT` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `FAULT` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -173,7 +173,7 @@ OLED: 26 кадрів, 4.3 кадр/с
 
 ## fr02_static.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
@@ -184,12 +184,12 @@ OLED: 26 кадрів, 4.3 кадр/с
 
 ## fr12_noimu.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=NACK who=0x00 oled=
     DIR NONE blocks=0 records=0 duration_ms=0
     ERR IMU not found: servo centered, LIVE disabled
 
-#### `NOIMU` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `NOIMU` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -211,13 +211,102 @@ OLED: 9 кадрів, 4.4 кадр/с
 
     STATUS mode=LIVE pitch_cd=0 roll_cd=0 pan_us=1500 tilt_us=1500 dz_cd=0 imu=NACK sd=1 dir=0 t=2212
 
-## longop.log
+## long_run.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
-#### `LONGOP` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `LONG_35s` — fw `a4dda2c7-a9fc0f4`, mode REC, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+
+| Задача / виклик | n | min | avg | max |
+|---|---:|---:|---:|---:|
+| cmd | 3 | 1.57 мс | 5.58 мс | 10.1 мс |
+| imu | 6993 | 1.19 мс | 3.43 мс | 39.4 мс |
+| pot | 670 | 22 мкс | 22 мкс | 61 мкс |
+| rec | 1749 | 19 мкс | 164 мкс | 30.1 мс |
+| oled | 174 | 125.0 мс | 159.6 мс | 195.1 мс |
+| telem | 350 | 4.98 мс | 23.1 мс | 67.1 мс |
+| i2c_burst | 7005 | 717 мкс | 2.83 мс | 36.0 мс |
+| ctrl | 7007 | 24 мкс | 95 мкс | 202 мкс |
+| sd_write | 7 | 6.55 мс | 7.35 мс | 9.36 мс |
+| oled_txn | 3481 | 880 мкс | 7.84 мс | 41.2 мс |
+| uart_line | 350 | 4.95 мс | 23.0 мс | 67.0 мс |
+| bus_wait | 7018 | 37 мкс | 64.9 мс | 89478.4 мс |
+| **LAT cmd** | 3 | 134 мкс | 2.70 мс | 4.92 мс |
+| **LAT imu2pwm** | 4164 | 1.22 мс | 3.42 мс | 6.09 мс |
+
+Джитер IMU (період 5.00 мс): n=7025, min -2.57 мс, max 89.0 мс, p99 ≤ 2.00 мс, пропущено (>2 періодів) 1
+CPU: останнє вікно 91 %, мін 80 %, макс 92 % (35 вікон по 1 с)
+UART RX: 49 байтів, відкинуто 0, ORE 0
+I²C: скидів 1, таймаутів 1, помилок IMU 1, відліків 7032
+Журнал: 1758 записів, 7 блоків, пропусків > 25 мс: 2, макс. інтервал 72 мс
+OLED: 174 кадрів, 4.9 кадр/с
+Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
+
+#### `LONG_70s` — fw `a4dda2c7-a9fc0f4`, mode REC, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+
+| Задача / виклик | n | min | avg | max |
+|---|---:|---:|---:|---:|
+| cmd | 5 | 1.57 мс | 60.1 мс | 279.5 мс |
+| imu | 13981 | 1.18 мс | 3.44 мс | 39.4 мс |
+| pot | 1341 | 22 мкс | 22 мкс | 62 мкс |
+| rec | 3496 | 19 мкс | 158 мкс | 30.4 мс |
+| oled | 350 | 98.8 мс | 161.1 мс | 466.8 мс |
+| telem | 702 | 4.98 мс | 23.1 мс | 67.1 мс |
+| i2c_burst | 13993 | 716 мкс | 2.84 мс | 36.0 мс |
+| ctrl | 13991 | 24 мкс | 97 мкс | 202 мкс |
+| sd_write | 14 | 6.55 мс | 7.35 мс | 9.36 мс |
+| oled_txn | 7014 | 879 мкс | 7.91 мс | 295.8 мс |
+| uart_line | 702 | 4.95 мс | 23.0 мс | 67.0 мс |
+| bus_wait | 14006 | 37 мкс | 167.2 мс | 89478.4 мс |
+| **LAT cmd** | 5 | 134 мкс | 2.44 мс | 4.92 мс |
+| **LAT imu2pwm** | 8649 | 1.22 мс | 3.40 мс | 6.09 мс |
+
+Джитер IMU (період 5.00 мс): n=14013, min -2.57 мс, max 89.0 мс, p99 ≤ 2.00 мс, пропущено (>2 періодів) 5
+CPU: останнє вікно 92 %, мін 80 %, макс 100 % (70 вікон по 1 с)
+UART RX: 70 байтів, відкинуто 0, ORE 0
+I²C: скидів 5, таймаутів 5, помилок IMU 5, відліків 14016
+Журнал: 3505 записів, 14 блоків, пропусків > 25 мс: 9, макс. інтервал 108 мс
+OLED: 350 кадрів, 4.9 кадр/с
+Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
+
+#### `LONG_105s` — fw `a4dda2c7-a9fc0f4`, mode REC, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+
+| Задача / виклик | n | min | avg | max |
+|---|---:|---:|---:|---:|
+| cmd | 7 | 1.57 мс | 85.5 мс | 289.6 мс |
+| imu | 20898 | 1.17 мс | 3.45 мс | 39.5 мс |
+| pot | 2007 | 22 мкс | 22 мкс | 64 мкс |
+| rec | 5225 | 19 мкс | 156 мкс | 30.4 мс |
+| oled | 527 | 98.8 мс | 161.5 мс | 466.8 мс |
+| telem | 1056 | 4.98 мс | 23.5 мс | 67.1 мс |
+| i2c_burst | 20911 | 716 мкс | 2.85 мс | 36.0 мс |
+| ctrl | 20900 | 24 мкс | 98 мкс | 218 мкс |
+| sd_write | 21 | 6.55 мс | 7.62 мс | 9.36 мс |
+| oled_txn | 10540 | 879 мкс | 7.93 мс | 295.8 мс |
+| uart_line | 1056 | 4.95 мс | 23.4 мс | 67.0 мс |
+| bus_wait | 20930 | 37 мкс | 146.5 мс | 89478.4 мс |
+| **LAT cmd** | 7 | 134 мкс | 1.80 мс | 4.92 мс |
+| **LAT imu2pwm** | 13089 | 1.22 мс | 3.41 мс | 8.19 мс |
+
+Джитер IMU (період 5.00 мс): n=20937, min -2.65 мс, max 89.0 мс, p99 ≤ 2.00 мс, пропущено (>2 періодів) 13
+CPU: останнє вікно 90 %, мін 80 %, макс 100 % (105 вікон по 1 с)
+UART RX: 92 байтів, відкинуто 0, ORE 0
+I²C: скидів 13, таймаутів 13, помилок IMU 13, відліків 20932
+Журнал: 5236 записів, 21 блоків, пропусків > 25 мс: 22, макс. інтервал 114 мс
+OLED: 527 кадрів, 4.9 кадр/с
+Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
+
+    REC stop records=5238 blocks=22 duration_ms=104760 gaps=22 max_int_ms=114
+
+## longop.log
+
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    CHK imu=
+    DIR NONE blocks=0 records=0 duration_ms=0
+
+#### `LONGOP` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -251,102 +340,13 @@ OLED: 294 кадрів, 5.0 кадр/с
     REC stop records=1465 blocks=6 duration_ms=29300 gaps=13 max_int_ms=112
     CALIB n=90 bias_mdps=0,0,0
 
-## long_run.log
-
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
-    CHK imu=
-    DIR NONE blocks=0 records=0 duration_ms=0
-
-#### `LONG_35s` — fw `fd9e8eb3-827d8d5`, mode REC, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
-
-| Задача / виклик | n | min | avg | max |
-|---|---:|---:|---:|---:|
-| cmd | 3 | 1.57 мс | 5.58 мс | 10.1 мс |
-| imu | 6993 | 1.19 мс | 3.43 мс | 39.4 мс |
-| pot | 670 | 22 мкс | 22 мкс | 61 мкс |
-| rec | 1749 | 19 мкс | 164 мкс | 30.1 мс |
-| oled | 174 | 125.0 мс | 159.6 мс | 195.1 мс |
-| telem | 350 | 4.98 мс | 23.1 мс | 67.1 мс |
-| i2c_burst | 7005 | 717 мкс | 2.83 мс | 36.0 мс |
-| ctrl | 7007 | 24 мкс | 95 мкс | 202 мкс |
-| sd_write | 7 | 6.55 мс | 7.35 мс | 9.36 мс |
-| oled_txn | 3481 | 880 мкс | 7.84 мс | 41.2 мс |
-| uart_line | 350 | 4.95 мс | 23.0 мс | 67.0 мс |
-| bus_wait | 7018 | 37 мкс | 64.9 мс | 89478.4 мс |
-| **LAT cmd** | 3 | 134 мкс | 2.70 мс | 4.92 мс |
-| **LAT imu2pwm** | 4164 | 1.22 мс | 3.42 мс | 6.09 мс |
-
-Джитер IMU (період 5.00 мс): n=7025, min -2.57 мс, max 89.0 мс, p99 ≤ 2.00 мс, пропущено (>2 періодів) 1
-CPU: останнє вікно 91 %, мін 80 %, макс 92 % (35 вікон по 1 с)
-UART RX: 49 байтів, відкинуто 0, ORE 0
-I²C: скидів 1, таймаутів 1, помилок IMU 1, відліків 7032
-Журнал: 1758 записів, 7 блоків, пропусків > 25 мс: 2, макс. інтервал 72 мс
-OLED: 174 кадрів, 4.9 кадр/с
-Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
-
-#### `LONG_70s` — fw `fd9e8eb3-827d8d5`, mode REC, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
-
-| Задача / виклик | n | min | avg | max |
-|---|---:|---:|---:|---:|
-| cmd | 5 | 1.57 мс | 60.1 мс | 279.5 мс |
-| imu | 13981 | 1.18 мс | 3.44 мс | 39.4 мс |
-| pot | 1341 | 22 мкс | 22 мкс | 62 мкс |
-| rec | 3496 | 19 мкс | 158 мкс | 30.4 мс |
-| oled | 350 | 98.8 мс | 161.1 мс | 466.8 мс |
-| telem | 702 | 4.98 мс | 23.1 мс | 67.1 мс |
-| i2c_burst | 13993 | 716 мкс | 2.84 мс | 36.0 мс |
-| ctrl | 13991 | 24 мкс | 97 мкс | 202 мкс |
-| sd_write | 14 | 6.55 мс | 7.35 мс | 9.36 мс |
-| oled_txn | 7014 | 879 мкс | 7.91 мс | 295.8 мс |
-| uart_line | 702 | 4.95 мс | 23.0 мс | 67.0 мс |
-| bus_wait | 14006 | 37 мкс | 167.2 мс | 89478.4 мс |
-| **LAT cmd** | 5 | 134 мкс | 2.44 мс | 4.92 мс |
-| **LAT imu2pwm** | 8649 | 1.22 мс | 3.40 мс | 6.09 мс |
-
-Джитер IMU (період 5.00 мс): n=14013, min -2.57 мс, max 89.0 мс, p99 ≤ 2.00 мс, пропущено (>2 періодів) 5
-CPU: останнє вікно 92 %, мін 80 %, макс 100 % (70 вікон по 1 с)
-UART RX: 70 байтів, відкинуто 0, ORE 0
-I²C: скидів 5, таймаутів 5, помилок IMU 5, відліків 14016
-Журнал: 3505 записів, 14 блоків, пропусків > 25 мс: 9, макс. інтервал 108 мс
-OLED: 350 кадрів, 4.9 кадр/с
-Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
-
-#### `LONG_105s` — fw `fd9e8eb3-827d8d5`, mode REC, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
-
-| Задача / виклик | n | min | avg | max |
-|---|---:|---:|---:|---:|
-| cmd | 7 | 1.57 мс | 85.5 мс | 289.6 мс |
-| imu | 20898 | 1.17 мс | 3.45 мс | 39.5 мс |
-| pot | 2007 | 22 мкс | 22 мкс | 64 мкс |
-| rec | 5225 | 19 мкс | 156 мкс | 30.4 мс |
-| oled | 527 | 98.8 мс | 161.5 мс | 466.8 мс |
-| telem | 1056 | 4.98 мс | 23.5 мс | 67.1 мс |
-| i2c_burst | 20911 | 716 мкс | 2.85 мс | 36.0 мс |
-| ctrl | 20900 | 24 мкс | 98 мкс | 218 мкс |
-| sd_write | 21 | 6.55 мс | 7.62 мс | 9.36 мс |
-| oled_txn | 10540 | 879 мкс | 7.93 мс | 295.8 мс |
-| uart_line | 1056 | 4.95 мс | 23.4 мс | 67.0 мс |
-| bus_wait | 20930 | 37 мкс | 146.5 мс | 89478.4 мс |
-| **LAT cmd** | 7 | 134 мкс | 1.80 мс | 4.92 мс |
-| **LAT imu2pwm** | 13089 | 1.22 мс | 3.41 мс | 8.19 мс |
-
-Джитер IMU (період 5.00 мс): n=20937, min -2.65 мс, max 89.0 мс, p99 ≤ 2.00 мс, пропущено (>2 періодів) 13
-CPU: останнє вікно 90 %, мін 80 %, макс 100 % (105 вікон по 1 с)
-UART RX: 92 байтів, відкинуто 0, ORE 0
-I²C: скидів 13, таймаутів 13, помилок IMU 13, відліків 20932
-Журнал: 5236 записів, 21 блоків, пропусків > 25 мс: 22, макс. інтервал 114 мс
-OLED: 527 кадрів, 4.9 кадр/с
-Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
-
-    REC stop records=5238 blocks=22 duration_ms=104760 gaps=22 max_int_ms=114
-
 ## s1_idle.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
-#### `S1` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `S1` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -372,158 +372,157 @@ OLED: 50 кадрів, 4.9 кадр/с
 
 ## s2_nominal.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
-#### `S2_rec` — fw `fd9e8eb3-827d8d5`, mode REC, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `S2_rec` — fw `a4dda2c7-a9fc0f4`, mode REC, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
-| cmd | 6 | 1.47 мс | 14.0 мс | 24.1 мс |
+| cmd | 6 | 1.49 мс | 15.3 мс | 23.6 мс |
 | btn | 1 | 10.5 мс | 10.5 мс | 10.5 мс |
-| imu | 4015 | 1.20 мс | 3.49 мс | 39.4 мс |
-| pot | 385 | 22 мкс | 22 мкс | 61 мкс |
-| rec | 1002 | 19 мкс | 168 мкс | 29.5 мс |
-| oled | 101 | 148.8 мс | 162.1 мс | 190.0 мс |
-| telem | 203 | 6.04 мс | 25.2 мс | 51.1 мс |
-| i2c_burst | 4027 | 717 мкс | 2.87 мс | 36.0 мс |
-| ctrl | 4027 | 24 мкс | 116 мкс | 202 мкс |
-| sd_write | 4 | 6.56 мс | 7.25 мс | 9.20 мс |
-| oled_txn | 2027 | 1.57 мс | 7.98 мс | 54.0 мс |
-| uart_line | 203 | 6.00 мс | 25.1 мс | 51.1 мс |
-| bus_wait | 4040 | 37 мкс | 754.2 мс | 89478.4 мс |
+| imu | 3976 | 1.20 мс | 3.48 мс | 41.3 мс |
+| pot | 382 | 22 мкс | 22 мкс | 61 мкс |
+| rec | 993 | 19 мкс | 140 мкс | 29.8 мс |
+| oled | 101 | 118.9 мс | 161.0 мс | 194.8 мс |
+| telem | 203 | 4.58 мс | 23.7 мс | 65.0 мс |
+| i2c_burst | 3989 | 717 мкс | 2.85 мс | 38.0 мс |
+| ctrl | 3986 | 24 мкс | 117 мкс | 203 мкс |
+| sd_write | 4 | 6.56 мс | 7.27 мс | 9.30 мс |
+| oled_txn | 2030 | 1.55 мс | 7.91 мс | 45.1 мс |
+| uart_line | 203 | 4.54 мс | 23.6 мс | 54.9 мс |
+| bus_wait | 4008 | 36 мкс | 693.2 мс | 89478.4 мс |
 | **LAT btn_db** | 1 | 109 мкс | 109 мкс | 109 мкс |
-| **LAT btn_edge** | 1 | 51.8 мс | 51.8 мс | 51.8 мс |
-| **LAT cmd** | 6 | 620 мкс | 7.57 мс | 20.9 мс |
-| **LAT imu2pwm** | 3124 | 1.22 мс | 3.41 мс | 6.45 мс |
+| **LAT btn_edge** | 1 | 53.2 мс | 53.2 мс | 53.2 мс |
+| **LAT cmd** | 6 | 142 мкс | 3.42 мс | 6.44 мс |
+| **LAT imu2pwm** | 3111 | 1.23 мс | 3.38 мс | 6.08 мс |
 
-Джитер IMU (період 5.00 мс): n=4052, min -2.75 мс, max 89.0 мс, p99 ≤ 2.00 мс, пропущено (>2 періодів) 4
-CPU: останнє вікно 91 %, мін 88 %, макс 92 % (20 вікон по 1 с)
+Джитер IMU (період 5.00 мс): n=4019, min -2.56 мс, max 91.0 мс, p99 ≤ 2.00 мс, пропущено (>2 періодів) 5
+CPU: останнє вікно 92 %, мін 86 %, макс 93 % (20 вікон по 1 с)
 UART RX: 66 байтів, відкинуто 0, ORE 0
-I²C: скидів 3, таймаутів 3, помилок IMU 3, відліків 4256
-Журнал: 1013 записів, 4 блоків, пропусків > 25 мс: 6, макс. інтервал 75 мс
+I²C: скидів 5, таймаутів 5, помилок IMU 5, відліків 4221
+Журнал: 1005 записів, 4 блоків, пропусків > 25 мс: 7, макс. інтервал 109 мс
 OLED: 101 кадрів, 4.9 кадр/с
 Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
 
-#### `S2_play` — fw `fd9e8eb3-827d8d5`, mode PLAY, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `S2_play` — fw `a4dda2c7-a9fc0f4`, mode PLAY, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
-| cmd | 2 | 1.60 мс | 3.06 мс | 4.52 мс |
-| btn | 1 | 56.7 мс | 56.7 мс | 56.7 мс |
-| imu | 4087 | 2.13 мс | 3.27 мс | 64.3 мс |
-| pot | 395 | 22 мкс | 24 мкс | 61 мкс |
+| cmd | 2 | 4.00 мс | 4.23 мс | 4.45 мс |
+| btn | 1 | 55.5 мс | 55.5 мс | 55.5 мс |
+| imu | 4055 | 1.13 мс | 3.28 мс | 60.2 мс |
+| pot | 386 | 22 мкс | 22 мкс | 22 мкс |
 | rec | 2 | 27 мкс | 27 мкс | 27 мкс |
-| play | 1018 | 70 мкс | 194 мкс | 28.5 мс |
-| oled | 104 | 126.8 мс | 150.9 мс | 561.8 мс |
-| telem | 208 | 6.24 мс | 22.4 мс | 65.9 мс |
-| i2c_burst | 4101 | 1.71 мс | 2.83 мс | 61.0 мс |
-| ctrl | 10 | 25 мкс | 36 мкс | 140 мкс |
+| play | 1010 | 70 мкс | 245 мкс | 28.5 мс |
+| oled | 104 | 118.8 мс | 153.6 мс | 566.5 мс |
+| telem | 207 | 6.25 мс | 23.7 мс | 72.9 мс |
+| i2c_burst | 4068 | 717 мкс | 2.84 мс | 56.8 мс |
+| ctrl | 9 | 25 мкс | 25 мкс | 25 мкс |
 | sd_write | 2 | 4.09 мс | 4.09 мс | 4.09 мс |
-| sd_read | 5 | 3.88 мс | 6.78 мс | 8.73 мс |
-| oled_txn | 2085 | 1.61 мс | 7.33 мс | 67.5 мс |
-| uart_line | 208 | 6.21 мс | 22.4 мс | 65.8 мс |
-| bus_wait | 4115 | 37 мкс | 88.1 мс | 89478.4 мс |
+| sd_read | 5 | 3.87 мс | 6.30 мс | 8.73 мс |
+| oled_txn | 2070 | 1.65 мс | 7.59 мс | 364.9 мс |
+| uart_line | 207 | 6.21 мс | 23.7 мс | 72.8 мс |
+| bus_wait | 4082 | 36 мкс | 242.3 мс | 89478.4 мс |
 | **LAT btn_db** | 1 | 109 мкс | 109 мкс | 109 мкс |
 | **LAT btn_edge** | 1 | 52.1 мс | 52.1 мс | 52.1 мс |
-| **LAT cmd** | 2 | 152 мкс | 7.05 мс | 13.9 мс |
-| **LAT imu2pwm** | 1 | 2.24 мс | 2.24 мс | 2.24 мс |
+| **LAT cmd** | 2 | 3.41 мс | 8.71 мс | 14.0 мс |
 
-Джитер IMU (період 5.00 мс): n=4126, min -2.71 мс, max 114.0 мс, p99 ≤ 1.00 мс, пропущено (>2 періодів) 1
+Джитер IMU (період 5.00 мс): n=4091, min -1.33 мс, max 110.0 мс, p99 ≤ 1.00 мс, пропущено (>2 періодів) 1
 CPU: останнє вікно 86 %, мін 86 %, макс 100 % (20 вікон по 1 с)
 UART RX: 98 байтів, відкинуто 0, ORE 0
-I²C: скидів 5, таймаутів 4, помилок IMU 4, відліків 8398
-Журнал: 1017 записів, 5 блоків, пропусків > 25 мс: 0, макс. інтервал 22 мс
-OLED: 104 кадрів, 5.0 кадр/с
+I²C: скидів 6, таймаутів 6, помилок IMU 6, відліків 8329
+Журнал: 1009 записів, 5 блоків, пропусків > 25 мс: 0, макс. інтервал 21 мс
+OLED: 104 кадрів, 5.1 кадр/с
 Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
 
 Кнопка (EVT): debounce→реакція n=3, min 109 мкс, median 109 мкс, p99 109 мкс, max 109 мкс
 
-Кнопка (EVT): перший фронт→реакція n=3, min 51.8 мс, median 52.1 мс, p99 53.1 мс, max 53.1 мс
+Кнопка (EVT): перший фронт→реакція n=3, min 52.1 мс, median 53.2 мс, p99 53.3 мс, max 53.3 мс
 
-    REC stop records=1017 blocks=5 duration_ms=20340 gaps=0 max_int_ms=22
-    PLAY done records=1017 duration_ms=20394 rec_ms=20340
+    REC stop records=1009 blocks=5 duration_ms=20180 gaps=0 max_int_ms=21
+    PLAY done records=1009 duration_ms=20237 rec_ms=20180
     STATUS mode=REC pitch_cd=2769 roll_cd=0 pan_us=1500 tilt_us=1808 dz_cd=0 imu=
-    STATUS mode=REC pitch_cd=-161 roll_cd=0 pan_us=1500 tilt_us=1482 dz_cd=0 imu=
-    STATUS mode=REC pitch_cd=-2622 roll_cd=0 pan_us=1500 tilt_us=1209 dz_cd=0 imu=
-    STATUS mode=REC pitch_cd=2353 roll_cd=0 pan_us=1500 tilt_us=1761 dz_cd=0 imu=TIMEOUT sd=1 dir=0 t=20509
+    STATUS mode=REC pitch_cd=-199 roll_cd=0 pan_us=1500 tilt_us=1478 dz_cd=0 imu=
+    STATUS mode=REC pitch_cd=-2607 roll_cd=0 pan_us=1500 tilt_us=1210 dz_cd=0 imu=
+    STATUS mode=REC pitch_cd=2357 roll_cd=0 pan_us=1500 tilt_us=1762 dz_cd=0 imu=
 
 ## s3_worst.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
     ERR busy: long_op queue full
     ERR busy: long_op queue full
     ERR busy: long_op queue full
 
-#### `S3` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
+#### `S3` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 100 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
-| cmd | 103 | 100 мкс | 20.2 мс | 35.0 мс |
-| btn | 30 | 10.3 мс | 26.1 мс | 57.3 мс |
-| imu | 5136 | 1.13 мс | 3.64 мс | 61.7 мс |
-| pot | 493 | 22 мкс | 22 мкс | 61 мкс |
-| rec | 435 | 19 мкс | 39 мкс | 2.66 мс |
-| play | 348 | 70 мкс | 298 мкс | 20.7 мс |
-| oled | 128 | 170.9 мс | 211.2 мс | 358.5 мс |
-| telem | 848 | 4.86 мс | 26.4 мс | 165.6 мс |
-| i2c_burst | 5151 | 716 мкс | 3.03 мс | 59.6 мс |
-| ctrl | 3514 | 24 мкс | 147 мкс | 57.7 мс |
-| sd_write | 20 | 4.08 мс | 4.14 мс | 5.05 мс |
-| sd_read | 10 | 3.84 мс | 3.93 мс | 4.48 мс |
-| oled_txn | 2563 | 1.74 мс | 10.4 мс | 160.3 мс |
-| uart_line | 848 | 4.82 мс | 26.2 мс | 165.5 мс |
-| bus_wait | 5167 | 36 мкс | 53.2 мс | 89478.4 мс |
+| cmd | 103 | 100 мкс | 20.1 мс | 33.6 мс |
+| btn | 30 | 10.8 мс | 26.6 мс | 57.5 мс |
+| imu | 5084 | 1.13 мс | 3.69 мс | 64.6 мс |
+| pot | 494 | 21 мкс | 22 мкс | 61 мкс |
+| rec | 436 | 19 мкс | 39 мкс | 2.70 мс |
+| play | 364 | 70 мкс | 312 мкс | 25.4 мс |
+| oled | 129 | 170.1 мс | 209.4 мс | 334.3 мс |
+| telem | 877 | 4.86 мс | 26.2 мс | 165.6 мс |
+| i2c_burst | 5099 | 716 мкс | 3.09 мс | 61.5 мс |
+| ctrl | 3515 | 24 мкс | 129 мкс | 525 мкс |
+| sd_write | 20 | 4.08 мс | 4.15 мс | 5.15 мс |
+| sd_read | 10 | 3.87 мс | 4.05 мс | 5.65 мс |
+| oled_txn | 2595 | 1.55 мс | 10.3 мс | 160.3 мс |
+| uart_line | 877 | 4.82 мс | 26.1 мс | 165.5 мс |
+| bus_wait | 5115 | 36 мкс | 736.0 мс | 89478.4 мс |
 | **LAT btn_db** | 30 | 107 мкс | 108 мкс | 109 мкс |
-| **LAT btn_edge** | 30 | 50.1 мс | 51.8 мс | 54.1 мс |
-| **LAT cmd** | 95 | 152 мкс | 27.6 мс | 77.9 мс |
-| **LAT imu2pwm** | 3161 | 1.22 мс | 3.48 мс | 17.5 мс |
+| **LAT btn_edge** | 30 | 50.1 мс | 51.9 мс | 54.1 мс |
+| **LAT cmd** | 94 | 147 мкс | 26.8 мс | 73.1 мс |
+| **LAT imu2pwm** | 3127 | 1.23 мс | 3.49 мс | 18.6 мс |
 
-Джитер IMU (період 5.00 мс): n=5179, min -3.73 мс, max 111.0 мс, p99 ≤ 5.00 мс, пропущено (>2 періодів) 36
+Джитер IMU (період 5.00 мс): n=5127, min -3.70 мс, max 114.0 мс, p99 ≤ 5.00 мс, пропущено (>2 періодів) 33
 CPU: останнє вікно 100 %, мін 100 %, макс 100 % (27 вікон по 1 с)
 UART RX: 759 байтів, відкинуто 0, ORE 0
-I²C: скидів 26, таймаутів 24, помилок IMU 20, відліків 8132
+I²C: скидів 27, таймаутів 23, помилок IMU 22, відліків 8078
 Журнал: 42 записів, 1 блоків, пропусків > 25 мс: 0, макс. інтервал 23 мс
-OLED: 128 кадрів, 4.6 кадр/с
+OLED: 129 кадрів, 4.7 кадр/с
 Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
 
 Кнопка (EVT): debounce→реакція n=30, min 107 мкс, median 109 мкс, p99 109 мкс, max 109 мкс
 
-Кнопка (EVT): перший фронт→реакція n=30, min 50.1 мс, median 51.8 мс, p99 54.1 мс, max 54.1 мс
+Кнопка (EVT): перший фронт→реакція n=30, min 50.1 мс, median 52.0 мс, p99 54.1 мс, max 54.1 мс
 
     REC stop records=737 blocks=3 duration_ms=14740 gaps=5 max_int_ms=112
     REC stop records=49 blocks=1 duration_ms=980 gaps=0 max_int_ms=23
     REC stop records=58 blocks=1 duration_ms=1160 gaps=0 max_int_ms=24
+    REC stop records=34 blocks=1 duration_ms=680 gaps=1 max_int_ms=109
+    REC stop records=51 blocks=1 duration_ms=1020 gaps=0 max_int_ms=23
     REC stop records=34 blocks=1 duration_ms=680 gaps=0 max_int_ms=23
-    REC stop records=49 blocks=1 duration_ms=980 gaps=0 max_int_ms=23
-    REC stop records=27 blocks=1 duration_ms=540 gaps=1 max_int_ms=108
-    REC stop records=53 blocks=1 duration_ms=1060 gaps=0 max_int_ms=24
+    REC stop records=51 blocks=1 duration_ms=1020 gaps=0 max_int_ms=23
     REC stop records=33 blocks=1 duration_ms=660 gaps=0 max_int_ms=23
-    PLAY done records=49 duration_ms=1031 rec_ms=980
-    PLAY done records=27 duration_ms=593 rec_ms=540
-    PLAY done records=33 duration_ms=751 rec_ms=660
+    PLAY done records=51 duration_ms=1075 rec_ms=1020
+    PLAY done records=34 duration_ms=774 rec_ms=680
+    PLAY done records=33 duration_ms=759 rec_ms=660
     STATUS mode=LIVE pitch_cd=-2440 roll_cd=0 pan_us=1500 tilt_us=1229 dz_cd=0 imu=
     STATUS mode=LIVE pitch_cd=-2393 roll_cd=0 pan_us=1500 tilt_us=1234 dz_cd=0 imu=
     STATUS mode=LIVE pitch_cd=-2350 roll_cd=0 pan_us=1500 tilt_us=1239 dz_cd=0 imu=
-    STATUS mode=REC pitch_cd=-1847 roll_cd=0 pan_us=1500 tilt_us=1295 dz_cd=0 imu=
-    STATUS mode=REC pitch_cd=-1391 roll_cd=0 pan_us=1500 tilt_us=1345 dz_cd=0 imu=
-    STATUS mode=REC pitch_cd=-979 roll_cd=0 pan_us=1500 tilt_us=1391 dz_cd=0 imu=
-    STATUS mode=PLAY pitch_cd=2692 roll_cd=0 pan_us=1500 tilt_us=1432 dz_cd=0 imu=
-    STATUS mode=PLAY pitch_cd=2249 roll_cd=0 pan_us=1500 tilt_us=1462 dz_cd=0 imu=
+    STATUS mode=REC pitch_cd=-1659 roll_cd=0 pan_us=1500 tilt_us=1316 dz_cd=0 imu=
+    STATUS mode=REC pitch_cd=-1222 roll_cd=0 pan_us=1500 tilt_us=1364 dz_cd=0 imu=
+    STATUS mode=REC pitch_cd=-826 roll_cd=0 pan_us=1500 tilt_us=1408 dz_cd=0 imu=
+    STATUS mode=PLAY pitch_cd=2811 roll_cd=0 pan_us=1500 tilt_us=1440 dz_cd=0 imu=
+    STATUS mode=PLAY pitch_cd=2250 roll_cd=0 pan_us=1500 tilt_us=1469 dz_cd=0 imu=
 
 ## uart_flood.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
     ERR unknown 's'
     ERR unknown 's'
     ERR unknown 's'
 
-#### `FLOOD_idle` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 0 мс, IMU 200 Гц, load 0 мкс
+#### `FLOOD_idle` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 0 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -546,7 +545,7 @@ I²C: скидів 1, таймаутів 1, помилок IMU 1, відлікі
 OLED: 0 кадрів, 0.0 кадр/с
 Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
 
-#### `FLOOD_longop` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 0 мс, IMU 200 Гц, load 0 мкс
+#### `FLOOD_longop` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 0 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
@@ -584,46 +583,46 @@ OLED: 73 кадрів, 5.3 кадр/с
 
 ## vcd_btn.log
 
-    ==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+    ==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
     CHK imu=
     DIR NONE blocks=0 records=0 duration_ms=0
 
-#### `VCD` — fw `fd9e8eb3-827d8d5`, mode LIVE, OLED-режим 0, телеметрія 0 мс, IMU 200 Гц, load 0 мкс
+#### `VCD` — fw `a4dda2c7-a9fc0f4`, mode LIVE, OLED-режим 0, телеметрія 0 мс, IMU 200 Гц, load 0 мкс
 
 | Задача / виклик | n | min | avg | max |
 |---|---:|---:|---:|---:|
-| cmd | 8 | 124 мкс | 10.4 мс | 69.8 мс |
-| btn | 6 | 10.1 мс | 24.8 мс | 53.6 мс |
-| imu | 2349 | 1.13 мс | 3.65 мс | 57.9 мс |
-| pot | 223 | 22 мкс | 22 мкс | 61 мкс |
-| rec | 269 | 19 мкс | 37 мкс | 2.58 мс |
-| play | 107 | 71 мкс | 216 мкс | 15.5 мс |
-| oled | 60 | 87.6 мс | 144.6 мс | 241.4 мс |
-| i2c_burst | 2360 | 717 мкс | 3.10 мс | 38.0 мс |
-| ctrl | 1881 | 24 мкс | 47 мкс | 182 мкс |
+| cmd | 8 | 117 мкс | 10.4 мс | 69.8 мс |
+| btn | 6 | 10.1 мс | 25.1 мс | 54.5 мс |
+| imu | 2422 | 1.13 мс | 3.59 мс | 56.7 мс |
+| pot | 231 | 22 мкс | 22 мкс | 61 мкс |
+| rec | 272 | 19 мкс | 27 мкс | 69 мкс |
+| play | 103 | 71 мкс | 221 мкс | 15.5 мс |
+| oled | 60 | 95.6 мс | 142.9 мс | 242.8 мс |
+| i2c_burst | 2433 | 717 мкс | 3.04 мс | 36.0 мс |
+| ctrl | 1960 | 24 мкс | 46 мкс | 211 мкс |
 | sd_write | 6 | 4.09 мс | 5.79 мс | 9.19 мс |
-| sd_read | 2 | 3.90 мс | 3.91 мс | 3.93 мс |
-| oled_txn | 1200 | 1.54 мс | 7.11 мс | 106.5 мс |
-| bus_wait | 2373 | 37 мкс | 1057.1 мс | 89478.4 мс |
+| sd_read | 2 | 4.50 мс | 4.94 мс | 5.38 мс |
+| oled_txn | 1200 | 1.55 мс | 7.02 мс | 109.4 мс |
+| bus_wait | 2446 | 37 мкс | 1208.5 мс | 89478.4 мс |
 | **LAT btn_db** | 6 | 108 мкс | 108 мкс | 109 мкс |
-| **LAT btn_edge** | 6 | 50.1 мс | 52.1 мс | 54.1 мс |
-| **LAT cmd** | 9 | 147 мкс | 6.92 мс | 38.6 мс |
-| **LAT imu2pwm** | 357 | 1.23 мс | 3.31 мс | 7.28 мс |
+| **LAT btn_edge** | 6 | 50.1 мс | 52.3 мс | 54.1 мс |
+| **LAT cmd** | 9 | 147 мкс | 7.21 мс | 44.6 мс |
+| **LAT imu2pwm** | 357 | 1.23 мс | 3.39 мс | 36.3 мс |
 
-Джитер IMU (період 5.00 мс): n=2384, min -3.73 мс, max 91.0 мс, p99 ≤ 50.0 мс, пропущено (>2 періодів) 33
-CPU: останнє вікно 97 %, мін 77 %, макс 99 % (12 вікон по 1 с)
+Джитер IMU (період 5.00 мс): n=2457, min -3.73 мс, max 89.0 мс, p99 ≤ 50.0 мс, пропущено (>2 періодів) 29
+CPU: останнє вікно 99 %, мін 77 %, макс 99 % (12 вікон по 1 с)
 UART RX: 68 байтів, відкинуто 0, ORE 0
-I²C: скидів 29, таймаутів 29, помилок IMU 6, відліків 2386
-Журнал: 89 записів, 1 блоків, пропусків > 25 мс: 9, макс. інтервал 108 мс
+I²C: скидів 26, таймаутів 26, помилок IMU 2, відліків 2463
+Журнал: 96 записів, 1 блоків, пропусків > 25 мс: 6, макс. інтервал 51 мс
 OLED: 60 кадрів, 4.8 кадр/с
 Стек: виміряно 576 Б із 768 Б; статична RAM 10748 Б; heap 0; перший відлік IMU через 218.1 мс після скиду
 
-Кнопка (EVT): debounce→реакція n=6, min 108 мкс, median 109 мкс, p99 109 мкс, max 109 мкс
+Кнопка (EVT): debounce→реакція n=6, min 108 мкс, median 108 мкс, p99 109 мкс, max 109 мкс
 
 Кнопка (EVT): перший фронт→реакція n=6, min 50.1 мс, median 52.1 мс, p99 54.1 мс, max 54.1 мс
 
     REC stop records=150 blocks=1 duration_ms=3000 gaps=0 max_int_ms=24
-    REC stop records=30 blocks=1 duration_ms=600 gaps=0 max_int_ms=23
-    REC stop records=89 blocks=1 duration_ms=1780 gaps=9 max_int_ms=108
-    PLAY done records=30 duration_ms=691 rec_ms=600
+    REC stop records=26 blocks=1 duration_ms=520 gaps=0 max_int_ms=23
+    REC stop records=96 blocks=1 duration_ms=1920 gaps=6 max_int_ms=51
+    PLAY done records=26 duration_ms=617 rec_ms=520
 

@@ -1,0 +1,20 @@
+digraph logger {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=TB compound=true nodesep=0.45 ranksep=0.5
+         label=<<b>Logger (5) — власник microSD</b><br/><font point-size="9">ігнорує: REC_SAMPLE поза recording, PLAY_TICK поза playing (запізнілі)</font>> labelloc=t];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#f5f7fb" color="#44546a"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#44546a"];
+  init  [shape=point width=0.12 fillcolor=black label=""];
+  nosd [label=<<b>nosd</b><br align="left"/><font point-size="8">DUMP_REQ / DUMP_DATA(помилка)</font><br align="left"/>>];
+  subgraph cluster_ready { label=<<b>ready</b><br/><font point-size="8">DUMP_REQ / читання блоку → DUMP_DATA</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  idle [label=<<b>idle</b><br align="left"/><font point-size="8">entry / —</font><br align="left"/>>];
+  recording [label=<<b>recording</b><br align="left"/><font point-size="8">entry / новий журнал</font><br align="left"/><font point-size="8">exit / rec_flush, DIR_INFO → Console; REC stop</font><br align="left"/><font point-size="8">REC_SAMPLE / rec_add (блок 512 Б → SD)</font><br align="left"/>>];
+  playing [label=<<b>playing</b><br align="left"/><font point-size="8">entry / play_load; arm PLAY_TICK 20 мс</font><br align="left"/><font point-size="8">exit / disarm</font><br align="left"/><font point-size="8">PLAY_TICK / PLAY_POS → Sensor; кінець → PLAY done</font><br align="left"/>>];
+  }
+  init -> idle [label=<[sd_ok]>];
+  init -> nosd [label=<[!sd_ok]>];
+  idle -> recording [label=<MODE(REC)>];
+  idle -> playing [label=<MODE(PLAY)>];
+  recording -> playing [label=<MODE(PLAY)>];
+  playing -> idle [label=<MODE(LIVE)>];
+  recording -> idle [label=<MODE(LIVE)>];
+}

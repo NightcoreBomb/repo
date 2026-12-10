@@ -1,0 +1,18 @@
+digraph sensor {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=TB compound=true nodesep=0.45 ranksep=0.5
+         label=<<b>Sensor (6) — IMU, фільтр, серво, АЦП</b><br/><font point-size="9">ігнорує: BUS_DONE у noimu (немає), SENSOR_TICK під час pending (запит не дублюється)</font>> labelloc=t];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#f5f7fb" color="#44546a"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#44546a"];
+  init  [shape=point width=0.12 fillcolor=black label=""];
+  subgraph cluster_common { label=<<b>common</b><br/><font point-size="8">MODE / mode; PLAY_POS [PLAY] / серво</font><br/><font point-size="8">QUERY / SNAPSHOT → запитувач</font><br/><font point-size="8">CFG rate|angle; BIAS / зсуви гіроскопа</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  noimu [label=<<b>noimu</b><br align="left"/><font point-size="8">SENSOR_TICK / джитер, АЦП, CPU-вікно</font><br align="left"/>>];
+  subgraph cluster_imu { label=<<b>imu</b><br/><font point-size="8">SENSOR_TICK / tick_begin; BUS_REQ → Bus (якщо не pending)</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  tracking [label=<<b>tracking</b><br align="left"/><font point-size="8">BUS_DONE [ok] / фільтр, серво, REC_SAMPLE → Logger</font><br align="left"/>>];
+  degraded [label=<<b>degraded</b><br align="left"/><font point-size="8">entry / EVT imu_err</font><br align="left"/><font point-size="8">exit / EVT imu_ok</font><br align="left"/><font point-size="8">BUS_DONE [помилка] / imu_errors++</font><br align="left"/>>];
+  }
+  }
+  init -> tracking [label=<[imu_ok]>];
+  init -> noimu [label=<[!imu_ok]>];
+  tracking -> degraded [label=<BUS_DONE [st ≠ OK]>];
+  degraded -> tracking [label=<BUS_DONE [st = OK] / обробити відлік>];
+}

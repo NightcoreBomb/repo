@@ -5,7 +5,10 @@ NUCLEO-C031C6 · STM32 HAL · Docker-тулчейн · Wokwi for VS Code · ку
 | ЛР | Що | Документи |
 |---|---|---|
 | 1 | bring-up: build → flash → monitor, PRD, компоненти | `docs/PRD.md`, `docs/hardware-components.md` |
-| 2 | інтеграція сенсорів, pinout, логічний аналізатор, архітектура, тести | `docs/lab2-report.md` ← почати звідси |
+| 2 | інтеграція сенсорів, pinout, логічний аналізатор, архітектура, тести | `docs/lab2-report.md` |
+| 3 | super loop: метрики, базова лінія, реєстр обмежень | `docs/lab3-report.md` (тег `lab3`) |
+| 4 | FreeRTOS: задачі, черги, м'ютекси; порівняння з super loop | `docs/lab4-report.md` (тег `lab4`) |
+| 5 | QP/C на FreeRTOS: активні об'єкти, машини станів; порівняння трьох підходів | `docs/lab5-report.md`, `docs/qp-design.md`, `docs/comparison.md` (тег `lab5`) |
 
 ## Структура
 
@@ -17,7 +20,10 @@ firmware/                  прошивка, шари (docs/architecture.md):
   Interfaces/                контракти: bus_i2c.h, bus_spi.h, plat.h, status.h
   Platform/                  board.h (єдине місце пінів) + реалізації шин над HAL
   Devices/                   mpu6050, ssd1306, sdcard, w25qxx, servo, pot, button
-  App/                       self-test, консоль, сценарії запису для аналізатора
+  App/                       ЛР5: активні об'єкти QP/C (bus, controller, sensor, logger, console,
+                             telem, display, capture), bsp.c, qp_config.h, стенд qptest.c
+  Middlewares/FreeRTOS/      FreeRTOS-Kernel V11.1.0 (MIT), VERSION.md
+  Middlewares/qpc/           QP/C v8.1.6 (GPLv3), VERSION.md
 tests/                     хостові тести (Unity), дублери шин, вектори з записів, сценарії Wokwi (tests/sim)
 tools/                     check_deps, check_pinout, probe, vcdtool, decode_capture, vcd2vectors, parse_selftest
 docs/pinout.md             pinout, адреси, живлення, розрахунок шин, конфлікти, інструкція підключення
@@ -100,3 +106,12 @@ Interfaces/Devices/App переносяться без змін — міняют
 ```bash
 pandoc docs/lab2-report.md -o docs/lab2-report.pdf --pdf-engine=xelatex -V mainfont="DejaVu Serif"
 ```
+
+## Ліцензії сторонніх компонентів
+
+- **QP/C v8.1.6** (`firmware/Middlewares/qpc/`) — Quantum Leaps, **GPL-3.0-or-later** (або комерційна
+  ліцензія Quantum Leaps). Прошивка ЛР5 лінкується з QP/C, тому як ціле поширюється на умовах GPLv3.
+  Подробиці — `firmware/Middlewares/qpc/VERSION.md`, `LICENSE.txt`.
+- **FreeRTOS-Kernel V11.1.0** (`firmware/Middlewares/FreeRTOS/`) — MIT.
+- **STM32CubeC0 HAL/CMSIS** (`firmware/Drivers/`) — BSD-3-Clause / Apache-2.0 (`docs/third_party.md`).
+- **Unity** (`tests/vendor/`) — MIT.

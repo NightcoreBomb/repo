@@ -59,9 +59,9 @@ def main(argv):
     if '--root' in argv:
         root = argv[argv.index('--root') + 1]
     print('# Дані порівняння super loop ↔ FreeRTOS ↔ QP/C (згенеровано tools/lr5_compare.py)\n')
-    print('> Сценарії `tests/sim/lr3_*.yaml`, Wokwi. ЛР5 — 10.12.2026 (tools/run_lab5.sh); ЛР3 і ЛР4 — логи'
-          ' прогону ЛР4 (ті самі сценарії, стенд, частота ядра, тік і UART; інший день — квота Wokwi CI'
-          ' вичерпана, див. docs/comparison.md §«Умови»). Вердикт ЛР5 — відносно ЛР4.\n')
+    print('> Сценарії `tests/sim/lr3_*.yaml` (SEED=3), Wokwi, усі три прошивки — 10.12.2026 одним прогоном'
+          ' `tools/run_lab5.sh all` (§9.1 методички): ЛР3 — тег `lab3`, ЛР4 — тег `lab4`, ЛР5 — коміт `cb622fe`.'
+          ' Вердикт ЛР5 — відносно ЛР4.\n')
     print('| Сценарій | Метрика | ЛР3 | ЛР4 | ЛР5 | Вердикт ЛР5 vs ЛР4 |')
     print('|---|---|---:|---:|---:|---|')
     for r in three(root):

@@ -1,0 +1,22 @@
+digraph controller {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=LR compound=true nodesep=0.45 ranksep=0.5
+         label=<<b>Controller (7) — режим продукту, ієрархічна МС</b><br/><font point-size="9">MODE (прямі події Sensor, Logger, Console, П-44) надсилає enter_mode() в entry live/recording/playing; ігнорує: MODE_REQ(той самий режим)</font>> labelloc=t];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#f5f7fb" color="#44546a"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#44546a"];
+  init  [shape=point width=0.12 fillcolor=black label=""];
+  subgraph cluster_active { label=<<b>active</b><br/><font point-size="8">MODE_REQ(LIVE) → live</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  live [label=<<b>live</b><br align="left"/><font point-size="8">entry / MODE(LIVE) → Sensor, Logger, Console (крім старту); EVT live</font><br align="left"/>>];
+  subgraph cluster_storage { label=<<b>storage</b><br/><font point-size="8">entry / Q_ASSERT(sd_ok)</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  recording [label=<<b>recording</b><br align="left"/><font point-size="8">entry / MODE(REC) → 3 AO; EVT rec_start</font><br align="left"/>>];
+  playing [label=<<b>playing</b><br align="left"/><font point-size="8">entry / MODE(PLAY) → 3 AO; EVT play_start</font><br align="left"/>>];
+  }
+  }
+  init -> live [label=<>];
+  live -> recording [label=<BUTTON [sd_ok] / btn_begin; LAT<br/>MODE_REQ(rec|next) [sd_ok]>];
+  live -> playing [label=<MODE_REQ(play) [sd_ok]> constraint=false];
+  recording -> playing [label=<BUTTON / LAT<br/>MODE_REQ(next)>];
+  playing -> live [label=<BUTTON / LAT<br/>MODE_REQ(next)> constraint=false];
+  recording -> live [label=<MODE_REQ(LIVE) (з storage)> ltail=cluster_storage style=dashed constraint=false];
+  note [shape=note fillcolor="#fff8e1" fontsize=8 label="[!sd_ok]: ERR SD not ready, mode stays X\n(внутрішній перехід у live)"];
+  live -> note [style=dotted arrowhead=none];
+}

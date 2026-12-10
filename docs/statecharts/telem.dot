@@ -1,0 +1,15 @@
+digraph telem {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=TB compound=true nodesep=0.45 ranksep=0.5
+         label=<<b>Telem (2) — телеметрія FR-11</b><br/><font point-size="9">ігнорує: TELEM_TICK і SNAPSHOT в off (запізнілі)</font>> labelloc=t];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#f5f7fb" color="#44546a"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#44546a"];
+  init  [shape=point width=0.12 fillcolor=black label=""];
+  subgraph cluster_top { label=<<b>top</b><br/><font point-size="8">CFG(telem)</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  on [label=<<b>on</b><br align="left"/><font point-size="8">entry / arm TELEM_TICK (одноразова, ao_arm_next, П-35)</font><br align="left"/><font point-size="8">exit / disarm</font><br align="left"/><font point-size="8">TELEM_TICK / перевзвести; QUERY → Sensor</font><br align="left"/><font point-size="8">SNAPSHOT / рядок t,pitch,roll,… → Console</font><br align="left"/>>];
+  off [label=<<b>off</b><br align="left"/>>];
+  }
+  init -> on [label=<>];
+  on -> on [label=<CFG [ms &gt; 0] / новий період>];
+  on -> off [label=<CFG [ms = 0]>];
+  off -> on [label=<CFG [ms &gt; 0]>];
+}

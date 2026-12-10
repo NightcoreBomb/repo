@@ -1,0 +1,14 @@
+digraph bus {
+  graph [fontname="DejaVu Sans" fontsize=11 rankdir=TB compound=true nodesep=0.45 ranksep=0.5
+         label=<<b>Bus (пріоритет 8) — власник I²C</b><br/><font point-size="9">ignored: — (усі сигнали Bus обробляє суперстан bus)</font>> labelloc=t];
+  node  [fontname="DejaVu Sans" fontsize=10 shape=box style="rounded,filled" fillcolor="#f5f7fb" color="#44546a"];
+  edge  [fontname="DejaVu Sans" fontsize=9 color="#44546a"];
+  init  [shape=point width=0.12 fillcolor=black label=""];
+  subgraph cluster_bus { label=<<b>bus</b><br/><font point-size="8">CFG [key = FAULT] / plat_i2c_fault(a)</font>>; style="rounded"; color="#8a99b0"; fontsize=10; labeljust=l;
+  serving [label=<<b>serving</b><br align="left"/><font point-size="8">entry / fails = 0</font><br align="left"/><font point-size="8">BUS_REQ [ok або fails &lt; 3] / обмін; BUS_DONE(st) клієнту</font><br align="left"/>>];
+  fault [label=<<b>fault</b><br align="left"/><font point-size="8">entry / arm recover 100 мс (період); EVT bus_fault</font><br align="left"/><font point-size="8">exit / disarm; EVT bus_ok</font><br align="left"/><font point-size="8">BUS_REQ / BUS_DONE(EBUSY) одразу (bus_fail_fast++)</font><br align="left"/><font point-size="8">BUS_RECOVER [проба IMU невдала] / —</font><br align="left"/>>];
+  }
+  init -> serving [label=<>];
+  serving -> fault [label=<BUS_REQ [3-й збій поспіль] / BUS_DONE(помилка)>];
+  fault -> serving [label=<BUS_RECOVER [проба IMU ok]>];
+}
