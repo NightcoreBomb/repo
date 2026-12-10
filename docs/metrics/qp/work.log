@@ -1,0 +1,155 @@
+EVT t_us=2090 name=boot
+
+==== LR5 QP/C 8.1.6 + FreeRTOS | fw=acdd4d4e-cb622fe | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
+DIR NONE blocks=0 records=0 duration_ms=0
+READY (type 'help')
+OK evt
+STATS reset
+310,0,0,1500,1500,LIVE
+EVT t_us=612680 name=rec_start
+MODE REC
+EVT t_us=613409 name=btn lat_db_us=194 lat_edge_us=51908
+834,0,0,1500,1500,LIVE
+845,0,0,1500,1500,REC
+945,0,0,1500,1500,REC
+EVT t_us=1190745 name=play_start
+MODE PLAY
+EVT t_us=1191534 name=btn lat_db_us=236 lat_edge_us=50840
+REC stop records=29 blocks=1 duration_ms=580 gaps=0 max_int_ms=24
+EVT t_us=1255187 name=rec_stop
+1380,0,0,501,500,PLAY
+EVT t_us=1626939 name=live
+MODE LIVE
+EVT t_us=1627632 name=btn lat_db_us=456 lat_edge_us=52213
+1750,0,0,2500,2500,LIVE
+2015,0,0,2500,2500,LIVE
+EVT t_us=2049783 name=rec_start
+MODE REC
+EVT t_us=2050537 name=btn lat_db_us=248 lat_edge_us=53937
+2115,0,0,2500,2500,REC
+2439,0,0,2324,2500,REC
+EVT t_us=2469743 name=play_start
+MODE PLAY
+EVT t_us=2470515 name=btn lat_db_us=248 lat_edge_us=52343
+REC stop records=20 blocks=1 duration_ms=400 gaps=0 max_int_ms=23
+EVT t_us=2534477 name=rec_stop
+2849,0,0,2500,2500,PLAY
+EVT t_us=2924939 name=live
+MODE LIVE
+EVT t_us=2925641 name=btn lat_db_us=339 lat_edge_us=53486
+NOTE WORK_0;STAT BEGIN fw=acdd4d4e-cb622fe t_ms=2974 mode=LIVE oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
+STAT name=cmd n=2 min_us=4776 avg_us=4918 max_us=5060
+STAT name=btn n=6 min_us=1973 avg_us=2033 max_us=2090
+STAT name=imu n=565 min_us=662 avg_us=2905 max_us=5666
+STAT name=pot n=57 min_us=24 avg_us=24 max_us=24
+STAT name=rec n=49 min_us=21 avg_us=29 max_us=30
+STAT name=play n=33 min_us=488 avg_us=1584 max_us=3837
+STAT name=oled n=6 min_us=207997 avg_us=298841 max_us=424223
+STAT name=telem n=10 min_us=9626 avg_us=54453 max_us=438403
+STAT name=i2c_burst n=586 min_us=1713 avg_us=1726 max_us=2939
+STAT name=ctrl n=412 min_us=27 avg_us=163 max_us=2819
+STAT name=sd_write n=4 min_us=10605 avg_us=12286 max_us=14003
+STAT name=sd_read n=2 min_us=10382 avg_us=12012 max_us=13642
+STAT name=oled_txn n=255 min_us=999 avg_us=1261 max_us=1645
+STAT name=uart_line n=32 min_us=899 avg_us=10513 max_us=24373
+STAT name=bus_wait n=609 min_us=2311 avg_us=2345 max_us=3865
+LAT name=btn_db n=6 min_us=194 avg_us=286 max_us=456
+LAT name=btn_edge n=6 min_us=50840 avg_us=52454 max_us=53937
+LAT name=cmd n=2 min_us=3318 avg_us=10242 max_us=17167
+LAT name=imu2pwm n=250 min_us=594 avg_us=2977 max_us=5460
+JIT name=imu period_us=5000 n=628 min_us=-2225 max_us=2483 p99_us=2000 missed=0
+LOAD last_pct=97 min_pct=88 max_pct=97 windows=3
+RX bytes=38 dropped=0 ore=0
+I2C recov=0 timeouts=0 imu_err=0 imu_samples=638 last_to=0x0
+REC records=20 blocks=1 gaps=0 max_int_ms=23
+OLED frames=6 fps_x10=21
+MEM stack_used=600 stack_size=704 ram_static=11080 heap=0 first_imu_us=213790
+QREC drops=0
+STAT ENDQP work 30 t_us=3480400
+STATS reset
+3758,0,0,1904,2500,LIVE
+3860,0,0,1604,2500,LIVE
+EVT t_us=3917856 name=rec_start
+MODE REC
+EVT t_us=3918661 name=btn lat_db_us=207 lat_edge_us=51422
+4262,0,0,1500,2500,REC
+EVT t_us=4348794 name=play_start
+MODE PLAY
+EVT t_us=4349579 name=btn lat_db_us=1345 lat_edge_us=52351
+REC stop records=15 blocks=1 duration_ms=300 gaps=4 max_int_ms=55
+EVT t_us=4450383 name=rec_stop
+EVT t_us=4868920 name=live
+MODE LIVE
+EVT t_us=4869668 name=btn lat_db_us=1331 lat_edge_us=55489
+5052,0,0,981,500,LIVE
+EVT t_us=5418826 name=rec_start
+MODE REC
+EVT t_us=5419593 name=btn lat_db_us=1337 lat_edge_us=51370
+5617,0,0,1500,1500,REC
+EVT t_us=5958882 name=play_start
+MODE PLAY
+EVT t_us=5959660 name=btn lat_db_us=1434 lat_edge_us=51784
+REC stop records=19 blocks=1 duration_ms=380 gaps=5 max_int_ms=55
+EVT t_us=6047053 name=rec_stop
+EVT t_us=6407796 name=live
+MODE LIVE
+EVT t_us=6408535 name=btn lat_db_us=16320 lat_edge_us=68365
+NOTE WORK_30;STAT BEGIN fw=acdd4d4e-cb622fe t_ms=6462 mode=LIVE oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
+STAT name=cmd n=2 min_us=4919 avg_us=4961 max_us=5004
+STAT name=btn n=6 min_us=2041 avg_us=2058 max_us=2092
+STAT name=imu n=431 min_us=407 avg_us=3418 max_us=33655
+STAT name=pot n=44 min_us=24 avg_us=24 max_us=24
+STAT name=rec n=34 min_us=21 avg_us=31 max_us=85
+STAT name=play n=24 min_us=463 avg_us=1295 max_us=3750
+STAT name=oled n=4 min_us=263301 avg_us=472885 max_us=736057
+STAT name=telem n=5 min_us=10039 avg_us=244595 max_us=784925
+STAT name=i2c_burst n=454 min_us=1713 avg_us=1724 max_us=1885
+STAT name=ctrl n=324 min_us=27 avg_us=379 max_us=30714
+STAT name=sd_write n=4 min_us=10664 avg_us=10687 max_us=10708
+STAT name=sd_read n=2 min_us=10487 avg_us=12150 max_us=13814
+STAT name=oled_txn n=221 min_us=1000 avg_us=1270 max_us=1579
+STAT name=uart_line n=27 min_us=1013 avg_us=15491 max_us=44037
+STAT name=bus_wait n=475 min_us=2310 avg_us=2413 max_us=32831
+LAT name=btn_db n=6 min_us=207 avg_us=3662 max_us=16320
+LAT name=btn_edge n=6 min_us=51370 avg_us=55130 max_us=68365
+LAT name=cmd n=2 min_us=3490 avg_us=18824 max_us=34159
+LAT name=imu2pwm n=262 min_us=509 avg_us=3523 max_us=33356
+JIT name=imu period_us=5000 n=495 min_us=-2327 max_us=32435 p99_us=50000 missed=35
+LOAD last_pct=98 min_pct=98 max_pct=99 windows=3
+RX bytes=81 dropped=0 ore=0
+I2C recov=0 timeouts=0 imu_err=0 imu_samples=1157 last_to=0x0
+REC records=19 blocks=1 gaps=5 max_int_ms=55
+OLED frames=4 fps_x10=13
+MEM stack_used=600 stack_size=704 ram_static=11080 heap=0 first_imu_us=213790
+QREC drops=0
+STAT ENDTASKS BEGIN total_us=3684572 tick_hz=1000
+TASK name=Capture prio=1 base=1 state=B run_us=0 cpu_x10=0 stack=528 stack_free_min=412
+TASK name=Display prio=3 base=3 state=r run_us=88917 cpu_x10=24 stack=512 stack_free_min=76
+TASK name=Telem prio=2 base=2 state=r run_us=6654 cpu_x10=1 stack=464 stack_free_min=84
+TASK name=Console prio=4 base=4 state=R run_us=288713 cpu_x10=78 stack=608 stack_free_min=76
+TASK name=Logger prio=5 base=5 state=B run_us=103535 cpu_x10=28 stack=464 stack_free_min=68
+TASK name=Sensor prio=6 base=6 state=B run_us=591845 cpu_x10=160 stack=416 stack_free_min=128
+TASK name=Controller prio=7 base=7 state=B run_us=1103040 cpu_x10=299 stack=464 stack_free_min=56
+TASK name=Bus prio=8 base=8 state=B run_us=1466236 cpu_x10=398 stack=592 stack_free_min=96
+TASK name=IDLE prio=0 base=0 state=r run_us=35820 cpu_x10=9 stack=192 stack_free_min=108
+HEAP total=0 free=0 min_ever_free=0 used_max=0 malloc_fail=0
+OSTICK n=3682 min_ns=28500 avg_ns=47791 max_ns=437145
+CTXSW n=2669 per_s=889
+MSP stack_used=600 stack_size=704
+TASKS ENDQUEUE Capture max_used=0/6
+QUEUE Display max_used=2/4
+QUEUE Telem max_used=1/3
+QUEUE Console max_used=7/20
+QUEUE Logger max_used=2/8
+QUEUE Sensor max_used=3/8
+QUEUE Controller max_used=1/4
+QUEUE Bus max_used=1/8
+DEFER Capture min_free=5/5
+POOL 1 min_free=12/16
+POOL 2 min_free=3/4
+POOL 3 min_free=5/10
+POOL 4 min_free=2/7
+LOST lines=0 lines_isr=0 rx_bytes=0 bus_fail_fast=0
+QP work 0 t_us=7811629
+7991,0,0,1500,1500,LIVE

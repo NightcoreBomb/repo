@@ -1,0 +1,49 @@
+EVT t_us=2089 name=boot
+
+==== LR5 QP/C 8.1.6 + FreeRTOS | fw=7eb49375-cb622fe | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+CHK imu=NACK who=0x00 oled=OK sd=OK type=SDHC adc=OK
+ERR IMU not found: servo centered, LIVE disabled
+DIR NONE blocks=0 records=0 duration_ms=0
+READY (type 'help')
+311,0,0,1500,1500,LIVE
+409,0,0,1500,1500,LIVE
+563,0,0,1500,1500,LIVE
+611,0,0,1500,1500,LIVE
+709,0,0,1500,1500,LIVE
+811,0,0,1500,1500,LIVE
+909,0,0,1500,1500,LIVE
+1048,0,0,1500,1500,LIVE
+1109,0,0,1500,1500,LIVE
+1212,0,0,1500,1500,LIVE
+1310,0,0,1500,1500,LIVE
+1411,0,0,1500,1500,LIVE
+1509,0,0,1500,1500,LIVE
+1611,0,0,1500,1500,LIVE
+1709,0,0,1500,1500,LIVE
+1811,0,0,1500,1500,LIVE
+1909,0,0,1500,1500,LIVE
+2048,0,0,1500,1500,LIVE
+2109,0,0,1500,1500,LIVE
+STATUS mode=LIVE pitch_cd=0 roll_cd=0 pan_us=1500 tilt_us=1500 dz_cd=0 imu=NACK sd=1 dir=0 t=2213
+NOTE NOIMU;STAT BEGIN fw=7eb49375-cb622fe t_ms=2227 mode=LIVE oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
+STAT name=cmd n=2 min_us=626 avg_us=1000 max_us=1375
+STAT name=imu n=406 min_us=98 avg_us=140 max_us=235
+STAT name=pot n=40 min_us=24 avg_us=24 max_us=24
+STAT name=oled n=10 min_us=1767 avg_us=23631 max_us=147670
+STAT name=telem n=19 min_us=3370 avg_us=11613 max_us=152493
+STAT name=oled_txn n=102 min_us=1004 avg_us=1230 max_us=1413
+STAT name=uart_line n=19 min_us=2220 avg_us=2557 max_us=2876
+LAT name=cmd n=3 min_us=223 avg_us=2959 max_us=8378
+JIT name=imu period_us=5000 n=414 min_us=-1285 max_us=1417 p99_us=2000 missed=0
+LOAD last_pct=16 min_pct=16 max_pct=29 windows=2
+RX bytes=25 dropped=0 ore=0
+I2C recov=1 timeouts=0 imu_err=0 imu_samples=0 last_to=0x0
+REC records=0 blocks=0 gaps=0 max_int_ms=0
+OLED frames=10 fps_x10=49
+MEM stack_used=584 stack_size=704 ram_static=11532 heap=0 first_imu_us=0
+QREC drops=0
+STAT END2212,0,0,1500,1500,LIVE
+2334,0,0,1500,1500,LIVE
+2411,0,0,1500,1500,LIVE
+2509,0,0,1500,1500,LIVE
+2611,0,0,1500,1500,LIVE

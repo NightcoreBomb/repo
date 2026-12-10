@@ -1,6 +1,6 @@
 EVT t_us=2450 name=boot
 
-==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
 CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
 DIR NONE blocks=0 records=0 duration_ms=0
 READY (type 'help')
@@ -95,7 +95,7 @@ STATUS mode=LIVE pitch_cd=2472 roll_cd=0 pan_us=1500 tilt_us=1775 dz_cd=0 imu=OK
 STATUS mode=LIVE pitch_cd=2472 roll_cd=0 pan_us=1500 tilt_us=1775 dz_cd=0 imu=OK sd=1 dir=2 t=6657
 STATUS mode=LIVE pitch_cd=2472 roll_cd=0 pan_us=1500 tilt_us=1775 dz_cd=0 imu=OK sd=1 dir=2 t=6678
 ERR unknown 's'
-NOTE FLOOD_idle;STAT BEGIN fw=fd9e8eb3-827d8d5 t_ms=6809 mode=LIVE oled_mode=0 telem_ms=0 imu_hz=200 load_us=0
+NOTE FLOOD_idle;STAT BEGIN fw=a4dda2c7-a9fc0f4 t_ms=6809 mode=LIVE oled_mode=0 telem_ms=0 imu_hz=200 load_us=0
 STAT name=cmd n=22 min_us=1651 avg_us=18015 max_us=22806
 STAT name=imu n=107 min_us=1183 avg_us=2499 max_us=5631
 STAT name=pot n=11 min_us=22 avg_us=22 max_us=22
@@ -290,7 +290,7 @@ D 1 448 0000000000000000000000000000000000000000000000000000000000000000
 D 1 480 0000000000000000000000000000000000000000000000000000000000000000
 DUMP endEVT t_us=19974593 name=dump_done dur_us=3373717
 ERR unknown 's'
-NOTE FLOOD_longop;STAT BEGIN fw=fd9e8eb3-827d8d5 t_ms=20781 mode=LIVE oled_mode=0 telem_ms=0 imu_hz=200 load_us=0
+NOTE FLOOD_longop;STAT BEGIN fw=a4dda2c7-a9fc0f4 t_ms=20781 mode=LIVE oled_mode=0 telem_ms=0 imu_hz=200 load_us=0
 STAT name=cmd n=65 min_us=141 avg_us=18907 max_us=29210
 STAT name=imu n=2666 min_us=1182 avg_us=3293 max_us=45526
 STAT name=pot n=261 min_us=22 avg_us=22 max_us=61

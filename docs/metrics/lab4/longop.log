@@ -1,6 +1,6 @@
 EVT t_us=2450 name=boot
 
-==== LR4 FreeRTOS | fw=fd9e8eb3-827d8d5 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+==== LR4 FreeRTOS | fw=a4dda2c7-a9fc0f4 | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
 CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
 DIR NONE blocks=0 records=0 duration_ms=0
 READY (type 'help')
@@ -1244,7 +1244,7 @@ EVT t_us=78642263 name=imu_ok
 EVT t_us=88970595 name=calib_done dur_us=33809070
 CALIB n=90 bias_mdps=0,0,0
 NOTE LONGOP;OK calib
-STAT BEGIN fw=fd9e8eb3-827d8d5 t_ms=88991 mode=LIVE oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
+STAT BEGIN fw=a4dda2c7-a9fc0f4 t_ms=88991 mode=LIVE oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
 STAT name=cmd n=6 min_us=147 avg_us=29827448 max_us=89477637
 STAT name=imu n=11496 min_us=1174 avg_us=3661 max_us=39494
 STAT name=pot n=1077 min_us=22 avg_us=23 max_us=61

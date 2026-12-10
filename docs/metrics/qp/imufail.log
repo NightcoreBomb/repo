@@ -1,0 +1,93 @@
+EVT t_us=2090 name=boot
+
+==== LR5 QP/C 8.1.6 + FreeRTOS | fw=acdd4d4e-cb622fe | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
+DIR NONE blocks=0 records=0 duration_ms=0
+READY (type 'help')
+OK evt
+OK mode
+EVT t_us=210711 name=rec_start
+MODE RECSTATS reset
+310,282,0,1500,1531,REC
+405,517,0,1500,1557,REC
+880,944,0,1500,1605,REC
+975,969,0,1500,1608,REC
+1234,1001,0,1500,1611,REC
+1325,1007,0,1500,1612,REC
+QP imufail 1 t_us=1734851
+EVT t_us=1737143 name=imu_err1729,1017,0,1500,1613,REC
+EVT t_us=1746758 name=bus_fault
+1869,1017,0,1500,1613,REC
+1929,1017,0,1500,1613,REC
+2071,1017,0,1500,1613,REC
+2129,1017,0,1500,1613,REC
+2271,1017,0,1500,1613,REC
+2329,1017,0,1500,1613,REC
+2469,1017,0,1500,1613,REC
+2529,1017,0,1500,1613,REC
+2671,1017,0,1500,1613,REC
+2729,1017,0,1500,1613,REC
+QP imufail 0 t_us=2745230
+EVT t_us=2747912 name=bus_ok
+EVT t_us=2751842 name=imu_ok3231,1017,0,1500,1613,REC
+3331,1017,0,1500,1613,REC
+3521,1017,0,1500,1613,REC
+3535,1017,0,1500,1613,REC
+3631,1017,0,1500,1613,REC
+3731,1017,0,1500,1613,REC
+3831,1017,0,1500,1613,REC
+3931,1017,0,1500,1613,REC
+4031,1017,0,1500,1613,REC
+4131,1017,0,1500,1613,REC
+4231,1017,0,1500,1613,REC
+NOTE IMUFAIL;STAT BEGIN fw=acdd4d4e-cb622fe t_ms=4291 mode=REC oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
+STAT name=cmd n=4 min_us=4682 avg_us=7800 max_us=16445
+STAT name=imu n=819 min_us=756 avg_us=2491 max_us=3375
+STAT name=pot n=82 min_us=24 avg_us=24 max_us=78
+STAT name=rec n=156 min_us=30 avg_us=30 max_us=31
+STAT name=oled n=14 min_us=4548 avg_us=133695 max_us=454571
+STAT name=telem n=28 min_us=4675 avg_us=26914 max_us=470355
+STAT name=i2c_burst n=651 min_us=12 avg_us=1702 max_us=1867
+STAT name=ctrl n=642 min_us=27 avg_us=137 max_us=349
+STAT name=oled_txn n=238 min_us=1003 avg_us=1266 max_us=1529
+STAT name=uart_line n=32 min_us=3720 avg_us=7128 max_us=10055
+STAT name=bus_wait n=853 min_us=540 avg_us=1929 max_us=2516
+LAT name=cmd n=4 min_us=231 avg_us=1591 max_us=3082
+LAT name=imu2pwm n=196 min_us=2861 avg_us=3000 max_us=3088
+JIT name=imu period_us=5000 n=863 min_us=-3122 max_us=6460 p99_us=5000 missed=1
+LOAD last_pct=76 min_pct=72 max_pct=92 windows=4
+RX bytes=74 dropped=0 ore=0
+I2C recov=0 timeouts=0 imu_err=200 imu_samples=679 last_to=0x0
+REC records=170 blocks=0 gaps=1 max_int_ms=1031
+OLED frames=14 fps_x10=34
+MEM stack_used=600 stack_size=704 ram_static=11080 heap=0 first_imu_us=214534
+QREC drops=0
+STAT ENDTASKS BEGIN total_us=4471070 tick_hz=1000
+TASK name=Capture prio=1 base=1 state=B run_us=163 cpu_x10=0 stack=528 stack_free_min=412
+TASK name=Display prio=3 base=3 state=r run_us=234392 cpu_x10=52 stack=512 stack_free_min=76
+TASK name=Telem prio=2 base=2 state=r run_us=38773 cpu_x10=8 stack=464 stack_free_min=84
+TASK name=Console prio=4 base=4 state=R run_us=243250 cpu_x10=54 stack=608 stack_free_min=76
+TASK name=Logger prio=5 base=5 state=B run_us=55321 cpu_x10=12 stack=464 stack_free_min=208
+TASK name=Sensor prio=6 base=6 state=B run_us=999224 cpu_x10=223 stack=416 stack_free_min=96
+TASK name=Controller prio=7 base=7 state=B run_us=0 cpu_x10=0 stack=464 stack_free_min=96
+TASK name=Bus prio=8 base=8 state=B run_us=2071175 cpu_x10=463 stack=592 stack_free_min=96
+TASK name=IDLE prio=0 base=0 state=r run_us=837059 cpu_x10=187 stack=192 stack_free_min=108
+HEAP total=0 free=0 min_ever_free=0 used_max=0 malloc_fail=0
+OSTICK n=4471 min_ns=25750 avg_ns=50645 max_ns=170229
+CTXSW n=5067 per_s=1266
+MSP stack_used=600 stack_size=704
+TASKS ENDQUEUE Capture max_used=0/6
+QUEUE Display max_used=2/4
+QUEUE Telem max_used=1/3
+QUEUE Console max_used=3/20
+QUEUE Logger max_used=1/8
+QUEUE Sensor max_used=2/8
+QUEUE Controller max_used=1/4
+QUEUE Bus max_used=2/8
+DEFER Capture min_free=5/5
+POOL 1 min_free=12/16
+POOL 2 min_free=4/4
+POOL 3 min_free=5/10
+POOL 4 min_free=4/7
+LOST lines=0 lines_isr=0 rx_bytes=0 bus_fail_fast=537
+5281,1017,0,1500,1613,REC

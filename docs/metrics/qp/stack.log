@@ -1,0 +1,7 @@
+EVT t_us=2089 name=boot
+
+==== LR5 QP/C 8.1.6 + FreeRTOS | fw=cbe914ec-cb622fe | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
+DIR NONE blocks=0 records=0 duration_ms=0
+READY (type 'help')
+FATAL stack overflow task=Telem

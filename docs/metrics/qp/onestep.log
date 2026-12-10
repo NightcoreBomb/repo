@@ -1,0 +1,81 @@
+EVT t_us=2090 name=boot
+
+==== LR5 QP/C 8.1.6 + FreeRTOS | fw=acdd4d4e-cb622fe | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
+DIR NONE blocks=0 records=0 duration_ms=0
+READY (type 'help')
+OK evt
+QP calibto 300 t_us=210246
+QP onestep 1 t_us=220109
+EVT t_us=230429 name=calib_start
+309,0,0,1500,1500,LIVE
+405,0,0,1500,1500,LIVE
+789,0,0,1500,1500,LIVE
+885,0,0,1500,1500,LIVE
+985,0,0,1500,1500,LIVE
+1105,0,0,1500,1500,LIVE
+1189,0,0,1500,1500,LIVE
+CALIB timeout n=0 late_us=706039
+EVT t_us=1264513 name=calib_done dur_us=1034121
+EVT t_us=1280426 name=late_bus_done ignored
+1299,0,0,1500,1500,LIVE
+1389,0,0,1500,1500,LIVE
+1489,0,0,1500,1500,LIVE
+1589,0,0,1500,1500,LIVE
+1689,0,0,1500,1500,LIVE
+QP onestep 0 t_us=1759800
+QP calibto 0 t_us=1769485
+EVT t_us=1779653 name=calib_start
+1794,0,0,1500,1500,LIVE
+1890,0,0,1500,1500,LIVE
+1990,0,0,1500,1500,LIVE
+2105,0,0,1500,1500,LIVE
+2190,0,0,1500,1500,LIVE
+2290,0,0,1500,1500,LIVE
+2390,0,0,1500,1500,LIVE
+2485,0,0,1500,1500,LIVE
+2589,0,0,1500,1500,LIVE
+2686,0,0,1500,1500,LIVE
+2790,0,0,1500,1500,LIVE
+2886,0,0,1500,1500,LIVE
+2990,0,0,1500,1500,LIVE
+3100,0,0,1500,1500,LIVE
+3190,0,0,1500,1500,LIVE
+3286,0,0,1500,1500,LIVE
+3389,0,0,1500,1500,LIVE
+3490,0,0,1500,1500,LIVE
+3589,0,0,1500,1500,LIVE
+3686,0,0,1500,1500,LIVE
+3790,0,0,1500,1500,LIVE
+3886,0,0,1500,1500,LIVE
+3990,0,0,1500,1500,LIVE
+4100,0,0,1500,1500,LIVE
+4190,0,0,1500,1500,LIVE
+4286,0,0,1500,1500,LIVE
+4390,0,0,1500,1500,LIVE
+CALIB n=200 bias_mdps=0,0,0
+EVT t_us=4470944 name=calib_done dur_us=2691330
+4490,0,0,1500,1500,LIVE
+OK calibNOTE ONESTEP;STAT BEGIN fw=acdd4d4e-cb622fe t_ms=4514 mode=LIVE oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
+STAT name=cmd n=8 min_us=199 avg_us=5197 max_us=9746
+STAT name=imu n=869 min_us=2670 avg_us=2835 max_us=3089
+STAT name=pot n=87 min_us=23 avg_us=23 max_us=24
+STAT name=oled n=20 min_us=1140 avg_us=40273 max_us=365395
+STAT name=telem n=40 min_us=6466 avg_us=19621 max_us=379623
+STAT name=i2c_burst n=1083 min_us=1713 avg_us=1725 max_us=1966
+STAT name=ctrl n=886 min_us=27 avg_us=28 max_us=262
+STAT name=oled_txn n=136 min_us=1000 avg_us=1243 max_us=1512
+STAT name=uart_line n=48 min_us=903 avg_us=8362 max_us=14264
+STAT name=long_op n=2 min_us=1034044 avg_us=1862647 max_us=2691250
+STAT name=bus_wait n=900 min_us=2310 avg_us=2326 max_us=2655
+LAT name=cmd n=9 min_us=752 avg_us=2936 max_us=4263
+JIT name=imu period_us=5000 n=906 min_us=-1947 max_us=3197 p99_us=5000 missed=0
+LOAD last_pct=93 min_pct=83 max_pct=100 windows=4
+RX bytes=93 dropped=0 ore=0
+I2C recov=0 timeouts=0 imu_err=0 imu_samples=915 last_to=0x0
+REC records=0 blocks=0 gaps=0 max_int_ms=0
+OLED frames=20 fps_x10=46
+MEM stack_used=600 stack_size=704 ram_static=11080 heap=0 first_imu_us=213788
+QREC drops=0
+STAT END4859,0,0,1500,1500,LIVE
+4960,0,0,1500,1500,LIVE

@@ -1,0 +1,74 @@
+EVT t_us=2089 name=boot
+
+==== LR5 QP/C 8.1.6 + FreeRTOS | fw=7eb49375-cb622fe | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
+DIR NONE blocks=0 records=0 duration_ms=0
+READY (type 'help')
+OK evt
+OK telem
+OK mode
+EVT t_us=215167 name=rec_start
+MODE RECOK mode
+EVT t_us=3240896 name=live
+MODE LIVEREC stop records=151 blocks=1 duration_ms=3020 gaps=0 max_int_ms=24
+EVT t_us=3305854 name=rec_stop
+EVT t_us=3950781 name=imu_err
+EVT t_us=3954633 name=imu_ok
+EVT t_us=3998718 name=rec_start
+MODE REC
+EVT t_us=3999483 name=btn lat_db_us=222 lat_edge_us=49259
+EVT t_us=4614745 name=play_start
+MODE PLAY
+EVT t_us=4615533 name=btn lat_db_us=285 lat_edge_us=53331
+REC stop records=30 blocks=1 duration_ms=600 gaps=0 max_int_ms=23
+EVT t_us=4684506 name=rec_stop
+PLAY done records=30 duration_ms=660 rec_ms=600
+EVT t_us=5345856 name=play_done
+EVT t_us=5359752 name=live
+MODE LIVE
+EVT t_us=5360500 name=btn lat_db_us=238 lat_edge_us=53281
+EVT t_us=6390370 name=calib_start
+EVT t_us=6798842 name=rec_start
+MODE REC
+EVT t_us=6799623 name=btn lat_db_us=241 lat_edge_us=52264
+EVT t_us=8774693 name=play_start
+MODE PLAY
+EVT t_us=8775491 name=btn lat_db_us=192 lat_edge_us=51151
+REC stop records=98 blocks=1 duration_ms=1960 gaps=1 max_int_ms=29
+EVT t_us=8844588 name=rec_stop
+CALIB n=200 bias_mdps=0,0,0
+EVT t_us=10184672 name=calib_done dur_us=3794340
+OK calib
+EVT t_us=10220104 name=calib_start
+EVT t_us=10416748 name=live
+MODE LIVE
+EVT t_us=10417521 name=btn lat_db_us=258 lat_edge_us=52255
+NOTE VCD;STAT BEGIN fw=7eb49375-cb622fe t_ms=12459 mode=LIVE oled_mode=0 telem_ms=0 imu_hz=200 load_us=0
+STAT name=cmd n=8 min_us=195 avg_us=11367 max_us=74205
+STAT name=btn n=6 min_us=2050 avg_us=2083 max_us=2134
+STAT name=imu n=2457 min_us=521 avg_us=3018 max_us=5488
+STAT name=pot n=246 min_us=24 avg_us=24 max_us=77
+STAT name=rec n=279 min_us=21 avg_us=41 max_us=3559
+STAT name=play n=107 min_us=479 avg_us=1223 max_us=4444
+STAT name=oled n=45 min_us=1142 avg_us=126676 max_us=395452
+STAT name=i2c_burst n=2793 min_us=1712 avg_us=1744 max_us=2706
+STAT name=ctrl n=2002 min_us=26 avg_us=147 max_us=2677
+STAT name=sd_write n=6 min_us=10733 avg_us=12523 max_us=14409
+STAT name=sd_read n=2 min_us=10470 avg_us=10497 max_us=10524
+STAT name=oled_txn n=874 min_us=1003 avg_us=1266 max_us=1611
+STAT name=uart_line n=37 min_us=901 avg_us=11920 max_us=28689
+STAT name=long_op n=1 min_us=3794258 avg_us=3794258 max_us=3794258
+STAT name=bus_wait n=2501 min_us=2310 avg_us=2365 max_us=4204
+LAT name=btn_db n=6 min_us=192 avg_us=239 max_us=285
+LAT name=btn_edge n=6 min_us=49259 avg_us=51923 max_us=53331
+LAT name=cmd n=9 min_us=744 avg_us=3150 max_us=8692
+LAT name=imu2pwm n=1149 min_us=621 avg_us=3022 max_us=4081
+JIT name=imu period_us=5000 n=2522 min_us=-2358 max_us=4603 p99_us=5000 missed=0
+LOAD last_pct=95 min_pct=81 max_pct=97 windows=12
+RX bytes=68 dropped=0 ore=0
+I2C recov=1 timeouts=1 imu_err=1 imu_samples=2527 last_to=0x8d
+REC records=98 blocks=1 gaps=1 max_int_ms=29
+OLED frames=45 fps_x10=36
+MEM stack_used=584 stack_size=704 ram_static=11532 heap=0 first_imu_us=213788
+QREC drops=0
+STAT END

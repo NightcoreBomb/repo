@@ -1,0 +1,542 @@
+EVT t_us=2090 name=boot
+
+==== LR5 QP/C 8.1.6 + FreeRTOS | fw=acdd4d4e-cb622fe | NUCLEO-C031C6 | SYSCLK=48000000 | tick=1000 | reset=0x00 ====
+CHK imu=OK who=0x68 oled=OK sd=OK type=SDHC adc=OK
+DIR NONE blocks=0 records=0 duration_ms=0
+READY (type 'help')
+OK evt
+OK mode
+EVT t_us=210711 name=rec_start
+MODE REC309,0,0,1500,1500,REC
+405,0,0,1500,1500,REC
+820,0,0,1500,1500,REC
+920,0,0,1500,1500,REC
+1020,0,0,1500,1500,REC
+1120,0,0,1500,1500,REC
+1220,0,0,1500,1500,REC
+1320,254,0,1500,1528,REC
+1754,733,0,1500,1581,REC
+2035,802,0,1500,1589,REC
+2135,813,0,1500,1590,REC
+2439,1235,0,1500,1637,REC
+2535,1342,0,1500,1649,REC
+2950,1516,0,1500,1668,REC
+3230,1543,0,1500,1671,REC
+3325,1721,0,1500,1691,REC
+3745,2029,0,1500,1725,REC
+4034,2077,0,1500,1731,REC
+4134,2084,0,1500,1732,REC
+4440,2275,0,1500,1753,REC
+4539,2321,0,1500,1758,REC
+4940,2396,0,1500,1766,REC
+5279,2419,0,1500,1769,REC
+5375,2438,0,1500,1771,REC
+5739,2466,0,1500,1774,REC
+6020,2472,0,1500,1775,REC
+6120,2472,0,1500,1775,REC
+6425,2359,0,1500,1762,REC
+6524,2327,0,1500,1759,REC
+6940,2274,0,1500,1753,REC
+7225,2266,0,1500,1752,REC
+7320,2126,0,1500,1736,REC
+7755,1863,0,1500,1707,REC
+8029,1825,0,1500,1703,REC
+8130,1819,0,1500,1702,REC
+8439,1445,0,1500,1661,REC
+8535,1349,0,1500,1650,REC
+8935,1196,0,1500,1633,REC
+9224,1170,0,1500,1630,REC
+9324,914,0,1500,1602,REC
+9750,466,0,1500,1552,REC
+10035,399,0,1500,1544,REC
+10134,388,0,1500,1543,REC
+10565,-267,0,1500,1470,REC
+10835,-415,0,1500,1454,REC
+10935,-440,0,1500,1451,REC
+11219,-474,0,1500,1447,REC11319,-716,0,1500,1420,REC
+11750,-1171,0,1500,1370,REC
+12039,-1237,0,1500,1363,REC
+12135,-1247,0,1500,1361,REC
+12425,-1594,0,1500,1323,REC
+12525,-1692,0,1500,1312,REC
+12955,-1855,0,1500,1294,REC
+13220,-1878,0,1500,1291,REC
+13320,-2009,0,1500,1277,REC
+13750,-2256,0,1500,1249,REC
+14024,-2291,0,1500,1245,REC
+14125,-2297,0,1500,1245,REC
+14435,-2402,0,1500,1233,REC
+14535,-2428,0,1500,1230,REC
+14940,-2469,0,1500,1226,REC
+OK mode
+EVT t_us=15235288 name=live
+MODE LIVEREC stop records=749 blocks=4 duration_ms=14980 gaps=3 max_int_ms=28
+EVT t_us=15299962 name=rec_stop
+OK oled
+OK telem
+STATUS mode=LIVE pitch_cd=-2371 roll_cd=0 pan_us=1500 tilt_us=1237 dz_cd=0 imu=OK sd=1 dir=4 t=15365
+STATUS mode=LIVE pitch_cd=-2371 roll_cd=0 pan_us=1500 tilt_us=1237 dz_cd=0 imu=OK sd=1 dir=4 t=15400
+15539,-2095,0,1500,1267,LIVE
+15560,-2075,0,1500,1269,LIVE
+15579,-2057,0,1500,1271,LIVE
+15599,-2040,0,1500,1273,LIVE
+15619,-2024,0,1500,1275,LIVE
+15639,-2009,0,1500,1277,LIVE
+15659,-1996,0,1500,1278,LIVE
+15679,-1984,0,1500,1280,LIVE
+15699,-1972,0,1500,1281,LIVE
+15719,-1962,0,1500,1282,LIVE
+15739,-1952,0,1500,1283,LIVE
+15759,-1943,0,1500,1284,LIVE
+15779,-1935,0,1500,1285,LIVE
+15799,-1928,0,1500,1286,LIVE
+15819,-1921,0,1500,1287,LIVE
+EVT t_us=15962909 name=rec_start
+MODE REC
+EVT t_us=15963697 name=btn lat_db_us=418 lat_edge_us=49676
+16315,-1849,0,1500,1295,REC
+16335,-1848,0,1500,1295,REC
+16355,-1847,0,1500,1295,REC
+STATUS mode=REC pitch_cd=-1752 roll_cd=0 pan_us=1500 tilt_us=1305 dz_cd=0 imu=OK sd=1 dir=4 t=16375
+STATUS mode=REC pitch_cd=-1752 roll_cd=0 pan_us=1500 tilt_us=1305 dz_cd=0 imu=OK sd=1 dir=4 t=16415
+STATUS mode=REC pitch_cd=-1752 roll_cd=0 pan_us=1500 tilt_us=1305 dz_cd=0 imu=OK sd=1 dir=4 t=16450
+EVT t_us=16949732 name=play_start
+MODE PLAY
+EVT t_us=16950539 name=btn lat_db_us=282 lat_edge_us=54475
+REC stop records=49 blocks=1 duration_ms=980 gaps=0 max_int_ms=23
+EVT t_us=17019930 name=rec_stop
+STATUS mode=PLAY pitch_cd=2722 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=17499
+EVT t_us=17596973 name=live
+MODE LIVE
+EVT t_us=17597745 name=btn lat_db_us=1490 lat_edge_us=51064
+17649,175,0,2500,2500,LIVE
+17670,-132,0,2500,2500,LIVE
+17685,-302,0,2500,2500,LIVE
+17705,-513,0,2500,2500,LIVE
+17725,-707,0,2500,2500,LIVE
+17745,-887,0,2500,2500,LIVE
+17765,-1052,0,2500,2500,LIVE
+17785,-1205,0,2500,2500,LIVE
+17805,-1345,0,2500,2500,LIVE
+17825,-1475,0,2500,2500,LIVE
+18280,-2772,0,2362,2500,LIVE
+STATUS mode=LIVE pitch_cd=-2731 roll_cd=0 pan_us=2302 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=18300
+STATUS mode=LIVE pitch_cd=-2731 roll_cd=0 pan_us=2302 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=18335
+STATUS mode=LIVE pitch_cd=-2731 roll_cd=0 pan_us=2302 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=18369
+18404,-1832,0,1862,2500,LIVE
+18425,-1707,0,1782,2500,LIVE
+EVT t_us=18625820 name=rec_start
+MODE REC
+EVT t_us=18626652 name=btn lat_db_us=330 lat_edge_us=54358
+18830,-513,0,1500,2500,REC
+STATUS mode=REC pitch_cd=-285 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=19219
+STATUS mode=REC pitch_cd=-285 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=19254
+19379,-251,0,1500,2500,REC
+19395,-248,0,1500,2500,REC
+19415,-245,0,1500,2500,REC
+19435,-243,0,1500,2427,REC
+19685,-225,0,1500,1475,REC
+19700,-224,0,1500,1475,REC
+19720,-223,0,1500,1475,REC
+19740,-222,0,1500,1475,REC
+19765,-221,0,1500,1475,REC
+19780,-221,0,1500,1475,REC
+EVT t_us=19789724 name=play_start
+MODE PLAY
+EVT t_us=19790536 name=btn lat_db_us=248 lat_edge_us=53476
+REC stop records=58 blocks=1 duration_ms=1160 gaps=0 max_int_ms=24
+EVT t_us=19859637 name=rec_stop
+STATUS mode=PLAY pitch_cd=-216 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=20354
+STATUS mode=PLAY pitch_cd=-216 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=20389
+20469,832,0,2500,2500,PLAY
+20490,963,0,2500,2500,PLAY
+20510,1083,0,2500,2500,PLAY
+20530,1194,0,2500,2500,PLAY
+20550,1296,0,2500,2500,PLAY
+20570,1391,0,2500,2500,PLAY
+20590,1478,0,2500,2500,PLAY
+20610,1558,0,2500,2500,PLAY
+20634,1632,0,2500,2500,PLAY
+EVT t_us=20680541 name=live
+MODE LIVE
+EVT t_us=20681355 name=btn lat_db_us=2061 lat_edge_us=54097
+20920,2239,0,2500,2500,LIVE
+20939,2260,0,2500,2500,LIVE
+20960,2280,0,2500,2500,LIVE
+20979,2298,0,2500,2500,LIVE
+20999,2314,0,2500,2500,LIVE
+STATUS mode=LIVE pitch_cd=2329 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=21014
+STATUS mode=LIVE pitch_cd=2329 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=21054
+21414,2514,0,2500,2500,LIVE
+21434,2518,0,2500,2500,LIVE
+EVT t_us=21627670 name=rec_start
+MODE REC
+EVT t_us=21628464 name=btn lat_db_us=186 lat_edge_us=49705
+21715,2547,0,1500,2500,REC
+21735,2548,0,1500,2500,REC
+21755,2549,0,1500,2500,REC
+21775,2550,0,1500,2500,REC
+21795,2551,0,1500,2500,REC
+21815,2551,0,1500,2500,REC
+STATUS mode=REC pitch_cd=2323 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=22254
+STATUS mode=REC pitch_cd=2323 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=22290
+STATUS mode=REC pitch_cd=2323 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=22325
+EVT t_us=22399730 name=play_start
+MODE PLAY
+EVT t_us=22400547 name=btn lat_db_us=282 lat_edge_us=53333
+REC stop records=38 blocks=1 duration_ms=760 gaps=0 max_int_ms=23
+EVT t_us=22464996 name=rec_stop
+21835,2552,0,1500,2500,REC
+22614,-2039,0,500,500,PLAY
+22634,-2142,0,2500,2500,PLAY
+STATUS mode=PLAY pitch_cd=-3087 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=23005
+STATUS mode=PLAY pitch_cd=-3087 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=23044
+STATUS mode=PLAY pitch_cd=-3087 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=23080
+EVT t_us=23139876 name=live
+MODE LIVE
+EVT t_us=23140657 name=btn lat_db_us=397 lat_edge_us=53477
+23230,655,0,2500,2500,LIVE
+23570,2537,0,2500,2500,LIVE
+23590,2587,0,2500,2500,LIVE
+23610,2633,0,2500,2500,LIVE
+23630,2675,0,2500,2500,LIVE
+STATUS mode=LIVE pitch_cd=2885 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=23764
+STATUS mode=LIVE pitch_cd=1968 roll_cd=0 pan_us=2422 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=23805
+STATUS mode=LIVE pitch_cd=1968 roll_cd=0 pan_us=2422 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=23840
+23760,2879,0,2500,2500,LIVE
+24105,-1704,0,1500,2500,LIVE
+24125,-1825,0,1500,2500,LIVE
+EVT t_us=24131766 name=rec_start
+MODE REC
+EVT t_us=24132569 name=btn lat_db_us=252 lat_edge_us=52371
+24195,-2178,0,1500,2500,REC
+24215,-2262,0,1500,2500,REC
+24234,-2339,0,1500,2500,REC
+STATUS mode=REC pitch_cd=-3103 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=24674
+STATUS mode=REC pitch_cd=-3103 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=24715
+STATUS mode=REC pitch_cd=-3103 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=24754
+24834,-940,0,1500,2282,REC
+25079,638,0,1500,1571,REC
+25099,708,0,1500,1579,REC
+25119,773,0,1500,1586,REC
+25139,833,0,1500,1593,REC
+25159,888,0,1500,1599,REC
+EVT t_us=25161763 name=play_start
+MODE PLAY
+EVT t_us=25162576 name=btn lat_db_us=256 lat_edge_us=53298
+REC stop records=51 blocks=1 duration_ms=1020 gaps=0 max_int_ms=24
+EVT t_us=25224686 name=rec_stop
+25784,1487,0,2500,2500,PLAY
+25809,1491,0,2500,2500,PLAY
+STATUS mode=PLAY pitch_cd=1497 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=25824
+STATUS mode=PLAY pitch_cd=1497 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=25859
+26114,2473,0,2500,2500,PLAY
+26130,2508,0,2500,2500,PLAY
+26150,2540,0,2500,2500,PLAY
+26170,2570,0,2500,2500,PLAY
+26190,2597,0,2500,2500,PLAY
+26209,2623,0,2500,2500,PLAY
+26230,2646,0,2500,2500,PLAY
+PLAY done records=51 duration_ms=1084 rec_ms=1020
+EVT t_us=26310516 name=play_done
+EVT t_us=26315745 name=live
+MODE LIVE
+EVT t_us=26316559 name=btn lat_db_us=282 lat_edge_us=54329
+26425,2795,0,2500,2500,LIVE
+26770,2892,0,2500,2500,LIVE
+26789,2894,0,2500,2500,LIVE
+26809,2896,0,2500,2500,LIVE
+26830,2898,0,2500,2500,LIVE
+26955,2908,0,2500,2500,LIVE
+STATUS mode=LIVE pitch_cd=2903 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=26984
+STATUS mode=LIVE pitch_cd=2903 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=27019
+EVT t_us=27208725 name=rec_start
+MODE REC
+EVT t_us=27209562 name=btn lat_db_us=1085 lat_edge_us=53838
+26975,2910,0,2500,2500,LIVE
+27330,1137,0,1504,2500,REC
+27350,1092,0,1500,2500,REC
+27375,1040,0,1500,2500,REC
+27390,1012,0,1500,2500,REC
+27410,976,0,1500,2500,REC
+27430,944,0,1500,2500,REC
+STATUS mode=REC pitch_cd=572 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=27665
+STATUS mode=REC pitch_cd=572 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=27700
+STATUS mode=REC pitch_cd=572 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=27739
+EVT t_us=27887637 name=play_start
+MODE PLAY
+EVT t_us=27888455 name=btn lat_db_us=194 lat_edge_us=50246
+REC stop records=33 blocks=1 duration_ms=660 gaps=0 max_int_ms=22
+EVT t_us=27955554 name=rec_stop
+28185,-2376,0,500,500,PLAY
+28205,-2409,0,2500,2500,PLAY
+28225,-2432,0,2500,2500,PLAY
+STATUS mode=PLAY pitch_cd=-2423 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=28244
+PLAY done records=33 duration_ms=725 rec_ms=660
+EVT t_us=28685316 name=play_done
+28724,-1807,0,2500,2500,PLAY
+28745,-1798,0,2500,2500,PLAY
+28765,-1790,0,2500,2500,PLAY
+EVT t_us=28775668 name=live
+MODE LIVE
+EVT t_us=28776490 name=btn lat_db_us=196 lat_edge_us=50792
+28820,-1771,0,2500,2500,LIVE
+29165,-1714,0,2500,2500,LIVE
+29185,-1713,0,2500,2500,LIVE
+29205,-1712,0,2500,2500,LIVE
+29225,-1710,0,2500,2500,LIVE
+STATUS mode=LIVE pitch_cd=-1704 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=29360
+STATUS mode=LIVE pitch_cd=-1704 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=29395
+STATUS mode=LIVE pitch_cd=-1704 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=29430
+29575,755,0,2344,2500,LIVE
+29595,888,0,2264,2500,LIVE
+29614,1011,0,2184,2500,LIVE
+29634,1124,0,2104,2500,LIVE
+EVT t_us=29874730 name=rec_start
+MODE REC
+EVT t_us=29875543 name=btn lat_db_us=244 lat_edge_us=50236
+29865,1938,0,1500,2500,LIVE
+29935,2069,0,1500,2500,REC
+29955,2100,0,1500,2500,REC
+29975,2129,0,1500,2500,REC
+29995,2155,0,1500,2500,REC
+30015,2180,0,1500,2500,REC
+30035,2202,0,1500,2500,REC
+30514,2430,0,1500,1770,REC
+30530,2433,0,1500,1770,REC
+STATUS mode=REC pitch_cd=2432 roll_cd=0 pan_us=1500 tilt_us=1770 dz_cd=0 imu=OK sd=1 dir=1 t=30549
+STATUS mode=REC pitch_cd=2432 roll_cd=0 pan_us=1500 tilt_us=1770 dz_cd=0 imu=OK sd=1 dir=1 t=30585
+STATUS mode=REC pitch_cd=2432 roll_cd=0 pan_us=1500 tilt_us=1770 dz_cd=0 imu=OK sd=1 dir=1 t=30624
+30895,-31,0,1500,1497,REC
+30915,-92,0,1500,1490,REC
+30935,-148,0,1500,1484,REC
+30955,-200,0,1500,1478,REC
+30975,-248,0,1500,1472,REC
+EVT t_us=30994748 name=play_start
+MODE PLAY
+EVT t_us=30995625 name=btn lat_db_us=298 lat_edge_us=53231
+REC stop records=55 blocks=1 duration_ms=1100 gaps=0 max_int_ms=23
+EVT t_us=31065116 name=rec_stop
+STATUS mode=PLAY pitch_cd=-752 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=31539
+STATUS mode=PLAY pitch_cd=-752 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=31579
+STATUS mode=PLAY pitch_cd=-752 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=31614
+31700,-711,0,2500,2500,PLAY
+31720,-707,0,2500,2500,PLAY
+31740,-704,0,2500,2500,PLAY
+31760,-701,0,2500,2500,PLAY
+31780,-698,0,2500,2500,PLAY
+31800,-696,0,2500,2500,PLAY
+31820,-693,0,2500,2500,PLAY
+EVT t_us=31862995 name=live
+MODE LIVE
+EVT t_us=31863780 name=btn lat_db_us=517 lat_edge_us=51441
+32104,-674,0,2500,2500,LIVE
+32124,-674,0,2500,2500,LIVE
+32144,-673,0,2500,2500,LIVE
+32164,-673,0,2500,2500,LIVE
+32184,-672,0,2500,2500,LIVE
+32205,-672,0,2500,2500,LIVE
+32225,-671,0,2500,2500,LIVE
+STATUS mode=LIVE pitch_cd=-592 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=32314
+STATUS mode=LIVE pitch_cd=-592 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=32345
+STATUS mode=LIVE pitch_cd=-592 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=32384
+EVT t_us=32425838 name=rec_start
+MODE REC
+EVT t_us=32426679 name=btn lat_db_us=331 lat_edge_us=56377
+EVT t_us=32485621 name=imu_err
+EVT t_us=32489708 name=imu_ok
+32780,1003,0,1884,2500,REC
+32799,1026,0,1804,2500,REC
+32819,1046,0,1724,2500,REC
+STATUS mode=REC pitch_cd=1145 roll_cd=0 pan_us=1664 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=32839
+STATUS mode=REC pitch_cd=1145 roll_cd=0 pan_us=1664 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=32875
+EVT t_us=33085790 name=play_start
+MODE PLAY
+EVT t_us=33086639 name=btn lat_db_us=197 lat_edge_us=51374
+REC stop records=32 blocks=1 duration_ms=640 gaps=0 max_int_ms=23
+EVT t_us=33150602 name=rec_stop
+33510,3259,0,500,500,PLAY
+33530,3271,0,2500,2500,PLAY
+33550,3282,0,2500,2500,PLAY
+33570,3293,0,2500,2500,PLAY
+33590,3302,0,2500,2500,PLAY
+33610,3311,0,2500,2500,PLAY
+33630,3319,0,2500,2500,PLAY
+STATUS mode=PLAY pitch_cd=3180 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=33785
+STATUS mode=PLAY pitch_cd=3180 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=33820
+PLAY done records=32 duration_ms=706 rec_ms=640
+EVT t_us=33860813 name=play_done
+34145,-184,0,2500,2500,PLAY
+34164,-266,0,2500,2500,PLAY
+34180,-341,0,2500,2500,PLAY
+34200,-410,0,2500,2500,PLAY
+34220,-474,0,2500,2500,PLAY
+34335,-756,0,2500,2500,PLAY
+34355,-793,0,2500,2500,PLAY
+34375,-827,0,2500,2500,PLAY
+34395,-858,0,2500,2500,PLAY
+34415,-887,0,2500,2500,PLAY
+EVT t_us=34424762 name=live
+MODE LIVE
+EVT t_us=34425549 name=btn lat_db_us=298 lat_edge_us=52350
+34804,-1160,0,2500,2500,LIVE
+34820,-1165,0,2500,2500,LIVE
+34954,-1193,0,2500,2500,LIVE
+34970,-1196,0,2500,2500,LIVE
+STATUS mode=LIVE pitch_cd=-1163 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=34989
+STATUS mode=LIVE pitch_cd=-1163 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=35024
+35279,-4,0,1662,2500,LIVE
+EVT t_us=35289771 name=rec_start
+MODE REC
+EVT t_us=35290578 name=btn lat_db_us=299 lat_edge_us=52885
+35340,104,0,1500,2500,REC
+35360,134,0,1500,2500,REC
+35380,162,0,1500,2500,REC
+35400,188,0,1500,2500,REC
+35420,212,0,1500,2500,REC
+35884,452,0,1500,2500,REC
+35904,456,0,1500,2500,REC
+35924,459,0,1500,2500,REC
+35944,462,0,1500,2500,REC
+STATUS mode=REC pitch_cd=523 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=35964
+STATUS mode=REC pitch_cd=523 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=36004
+36152,2062,0,1500,2462,REC
+36179,2166,0,1500,2382,REC
+36195,2261,0,1500,2302,REC
+36215,2349,0,1500,2222,REC
+EVT t_us=36327528 name=play_start
+MODE PLAY
+EVT t_us=36328340 name=btn lat_db_us=1080 lat_edge_us=52772
+EVT t_us=36354899 name=imu_err
+EVT t_us=36359238 name=imu_ok
+STATUS mode=PLAY pitch_cd=2937 roll_cd=0 pan_us=501 tilt_us=500 dz_cd=0 imu=OK sd=1 dir=1 t=36629
+STATUS mode=PLAY pitch_cd=2937 roll_cd=0 pan_us=501 tilt_us=500 dz_cd=0 imu=OK sd=1 dir=1 t=36664
+STATUS mode=PLAY pitch_cd=2937 roll_cd=0 pan_us=501 tilt_us=500 dz_cd=0 imu=OK sd=1 dir=1 t=36695
+36235,2430,0,1500,2142,REC
+36755,497,0,2500,2500,PLAY
+36775,223,0,2500,2500,PLAY
+36795,-30,0,2500,2500,PLAY
+36815,-263,0,2500,2500,PLAY
+EVT t_us=37204745 name=live
+MODE LIVE
+EVT t_us=37205526 name=btn lat_db_us=282 lat_edge_us=53306
+36835,-478,0,2500,2500,PLAY
+37345,-2706,0,2500,2500,LIVE
+37369,-2737,0,2500,2500,LIVE
+37385,-2754,0,2500,2500,LIVE
+37405,-2775,0,2500,2500,LIVE
+37425,-2795,0,2500,2500,LIVE
+STATUS mode=LIVE pitch_cd=-2809 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=37595
+STATUS mode=LIVE pitch_cd=-2809 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=37634
+37845,313,0,2500,2500,LIVE
+37865,452,0,2500,2500,LIVE
+37885,580,0,2500,2500,LIVE
+37905,698,0,2500,2500,LIVE
+37925,807,0,2500,2500,LIVE
+37945,907,0,2500,2500,LIVE
+37965,999,0,2500,2500,LIVE
+37985,1085,0,2424,2500,LIVE
+38005,1163,0,2344,2500,LIVE
+38025,1236,0,2264,2500,LIVE
+EVT t_us=38105917 name=rec_start
+MODE REC
+EVT t_us=38106757 name=btn lat_db_us=380 lat_edge_us=54204
+38444,1937,0,1500,2500,REC
+STATUS mode=REC pitch_cd=1630 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=38459
+STATUS mode=REC pitch_cd=1630 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=38499
+STATUS mode=REC pitch_cd=1630 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=38535
+38570,-153,0,1500,2500,REC
+38590,-400,0,1500,2500,REC
+38610,-627,0,1500,2500,REC
+38630,-837,0,1500,2462,REC
+EVT t_us=38974709 name=play_start
+MODE PLAY
+EVT t_us=38975530 name=btn lat_db_us=237 lat_edge_us=51172
+REC stop records=43 blocks=1 duration_ms=860 gaps=1 max_int_ms=27
+EVT t_us=39040195 name=rec_stop
+39269,-3134,0,500,500,PLAY
+39289,-3149,0,2500,2500,PLAY
+39309,-3163,0,2500,2500,PLAY
+39329,-3177,0,2500,2500,PLAY
+39349,-3189,0,2500,2500,PLAY
+39365,-3200,0,2500,2500,PLAY
+39389,-3210,0,2500,2500,PLAY
+39409,-3220,0,2500,2500,PLAY
+39429,-3229,0,2500,2500,PLAY
+STATUS mode=PLAY pitch_cd=-3120 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=39449
+STATUS mode=PLAY pitch_cd=-3120 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=39485
+STATUS mode=PLAY pitch_cd=-3120 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=39520
+EVT t_us=39580722 name=live
+MODE LIVE
+EVT t_us=39581544 name=btn lat_db_us=247 lat_edge_us=50692
+40044,2067,0,2500,2500,LIVE
+40060,2107,0,2500,2500,LIVE
+40080,2145,0,2500,2500,LIVE
+40100,2180,0,2500,2500,LIVE
+40120,2212,0,2500,2500,LIVE
+STATUS mode=LIVE pitch_cd=2233 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=40149
+STATUS mode=LIVE pitch_cd=2233 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=40180
+STATUS mode=LIVE pitch_cd=2233 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=40215
+EVT t_us=40619771 name=rec_start
+MODE REC
+EVT t_us=40620580 name=btn lat_db_us=282 lat_edge_us=52329
+40734,2241,0,2500,2500,LIVE
+40750,1866,0,1500,2500,REC
+40769,1864,0,1500,2500,REC
+40789,1861,0,1500,2500,REC
+40809,1859,0,1500,2500,REC
+40829,1857,0,1500,2500,REC
+STATUS mode=REC pitch_cd=1718 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=41184
+STATUS mode=REC pitch_cd=1718 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=41220
+STATUS mode=REC pitch_cd=1718 roll_cd=0 pan_us=1500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=41255
+41420,-95,0,1500,1762,REC
+EVT t_us=41550776 name=play_start
+MODE PLAY
+EVT t_us=41551632 name=btn lat_db_us=241 lat_edge_us=53238
+REC stop records=46 blocks=1 duration_ms=920 gaps=0 max_int_ms=22
+EVT t_us=41620264 name=rec_stop
+41846,-1004,0,501,500,PLAY
+41870,-1019,0,2500,2500,PLAY
+41890,-1033,0,2500,2500,PLAY
+STATUS mode=PLAY pitch_cd=-1045 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=41909
+STATUS mode=PLAY pitch_cd=-372 roll_cd=0 pan_us=2500 tilt_us=2500 dz_cd=0 imu=OK sd=1 dir=1 t=41950
+41985,135,0,2500,2500,PLAY
+42009,394,0,2500,2500,PLAY
+42025,632,0,2500,2500,PLAY
+EVT t_us=42318201 name=live
+MODE LIVE
+EVT t_us=42318940 name=btn lat_db_us=705 lat_edge_us=51121
+42515,3066,0,2500,2500,LIVE
+42535,3097,0,2500,2500,LIVE
+42555,3126,0,2500,2500,LIVE
+OK telem
+NOTE S3;42580,3159,0,2500,2500,LIVE
+STAT BEGIN fw=acdd4d4e-cb622fe t_ms=42595 mode=LIVE oled_mode=0 telem_ms=100 imu_hz=200 load_us=0
+STAT name=cmd n=87 min_us=103 avg_us=2007 max_us=70459
+STAT name=btn n=30 min_us=2046 avg_us=2131 max_us=2202
+STAT name=imu n=8462 min_us=464 avg_us=3050 max_us=5915
+STAT name=pot n=849 min_us=24 avg_us=24 max_us=81
+STAT name=rec n=1205 min_us=21 avg_us=156 max_us=48828
+STAT name=play n=345 min_us=447 avg_us=905 max_us=4444
+STAT name=oled n=91 min_us=4472 avg_us=335282 max_us=755287
+STAT name=telem n=305 min_us=9780 avg_us=70856 max_us=770095
+STAT name=i2c_burst n=8485 min_us=1713 avg_us=1740 max_us=3257
+STAT name=ctrl n=6751 min_us=27 avg_us=191 max_us=2932
+STAT name=sd_write n=25 min_us=10732 avg_us=13564 max_us=19262
+STAT name=sd_read n=10 min_us=10442 avg_us=12193 max_us=13875
+STAT name=oled_txn n=4108 min_us=999 avg_us=1261 max_us=2052
+STAT name=uart_line n=430 min_us=907 avg_us=10870 max_us=123987
+STAT name=bus_wait n=8510 min_us=2312 avg_us=2364 max_us=5034
+LAT name=btn_db n=30 min_us=186 avg_us=453 max_us=2061
+LAT name=btn_edge n=30 min_us=49676 avg_us=52508 max_us=56377
+LAT name=cmd n=88 min_us=283 avg_us=9140 max_us=45832
+LAT name=imu2pwm n=5788 min_us=608 avg_us=3019 max_us=5650
+JIT name=imu period_us=5000 n=8558 min_us=-2348 max_us=3318 p99_us=2000 missed=0
+LOAD last_pct=99 min_pct=83 max_pct=99 windows=42
+RX bytes=759 dropped=144 ore=0
+I2C recov=2 timeouts=2 imu_err=2 imu_samples=8538 last_to=0x8c
+REC records=46 blocks=1 gaps=0 max_int_ms=22
+OLED frames=90 fps_x10=21
+MEM stack_used=600 stack_size=704 ram_static=11080 heap=0 first_imu_us=214534
+QREC drops=0
+STAT ENDHIST name=imu lt50=2823 lt100=316 lt200=476 lt500=2426 lt1000=1069 lt2000=1396 lt5000=80 lt10000=0 lt20000=0 lt50000=0 lt100000=0 lt4294967295=0
