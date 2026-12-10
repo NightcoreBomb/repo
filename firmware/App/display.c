@@ -21,7 +21,11 @@
 Q_DEFINE_THIS_MODULE("display")
 
 #define OLED_LINES 4u
-#define OLED_PARTS 5u                    /* вікно + 4 шматки даних по 32 Б */
+/* П-39: обмін Bus — один RTC-крок пріоритету 8, і поки він триває, тік Sensor (6) чекає. 32 Б
+   даних OLED @100 кГц ≈ 3.3 мс → джитер Sensor до 4.5 мс (S1–S2 першого прогону). Шматок 8 Б
+   ≈ 1 мс: довгий обмін поділено на короткі кроки, як вимагає модель AO */
+#define OLED_CHUNK 8u
+#define OLED_PARTS (1u + (SSD1306_LINE_BYTES + OLED_CHUNK - 1u) / OLED_CHUNK)   /* вікно + 16 шматків ≤ 8 Б */
 
 typedef struct {
   QActive super;
@@ -107,7 +111,7 @@ static void next_txn(Display *me)
     r->op = BUS_OLED_WIN;
     r->d[0] = (uint8_t)line;
   } else {
-    size_t off = (part - 1u) * 32u, k = SSD1306_LINE_BYTES - off < 32u ? SSD1306_LINE_BYTES - off : 32u;
+    size_t off = (part - 1u) * OLED_CHUNK, k = SSD1306_LINE_BYTES - off < OLED_CHUNK ? SSD1306_LINE_BYTES - off : OLED_CHUNK;
     r->op = BUS_OLED_DATA;
     r->n = (uint8_t)k;
     memcpy(r->d, me->buf + off, k);

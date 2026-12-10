@@ -127,6 +127,7 @@ static QState Capture_top(Capture *me, QEvt const *e)
     case LOAD_TICK_SIG: {                       /* `load N`: N мкс роботи CPU кожен тік (точка зламу) */
       uint32_t t0 = plat_cycles(), need = me->busy_us * plat_cyc_per_us();
       while (plat_cycles() - t0 < need) { }
+      (void)QTimeEvt_disarm(&me->load_tick);       /* П-38: могли перевзвести командою load */
       QTimeEvt_armX(&me->load_tick, 1U, 0U);       /* П-35: одноразова, не накопичується */
       return Q_HANDLED();
     }

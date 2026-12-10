@@ -160,7 +160,8 @@ int main(void)
   int raw = plat_pot_read_raw();                  /* dead-zone — до першого періоду IMU (П-15) */
   int32_t dz = raw >= 0 ? pot_raw_to_deadzone_cdeg((uint32_t)raw) : 0;
   meas_reset();
-  plat_log("READY (type 'help')\r\n");
+  /* READY друкує Console у першому кроці (вже після старту планувальника): до QF_run переривання
+     вимкнені (П-22), і команда, надіслана одразу після READY, губилася (П-37) */
   /* далі HAL-час веде хук тіку FreeRTOS: HAL_IncTick додає uwTickFreq мс на тік ядра */
   uwTickFreq = (HAL_TickFreqTypeDef)(1000u / configTICK_RATE_HZ);
 

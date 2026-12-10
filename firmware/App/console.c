@@ -49,6 +49,7 @@ static QState Console_initial(Console *me, void const *par)
 {
   Q_UNUSED_PAR(par);
   QActive_subscribe(&me->super, MODE_SIG);
+  plat_log("READY (type 'help')\r\n");          /* П-37: лише тепер RX ISR приймає команди */
   return Q_TRAN(&Console_serving);
 }
 

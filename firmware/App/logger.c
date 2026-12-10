@@ -259,6 +259,7 @@ static QState Logger_ready(Logger *me, QEvt const *e)
     case QPT_TICK_SIG:                       /* §9.2: CPU зайнятий mid_us кожен тік */
       if (!g_qpt.mid_us) return Q_HANDLED();
       if (e->sig == QPT_TICK_SIG) qpt_spin_us(g_qpt.mid_us);
+      (void)QTimeEvt_disarm(&me->qpt);
       QTimeEvt_armX(&me->qpt, 1U, 0U);
       return Q_HANDLED();
 #endif

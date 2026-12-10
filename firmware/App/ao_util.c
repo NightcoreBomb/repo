@@ -64,5 +64,8 @@ void ao_arm_next(QTimeEvt *te, uint32_t *next_ms, uint32_t period_ms)
   *next_ms += period_ms;
   int32_t d = (int32_t)(*next_ms - now);
   if (d <= 0) { *next_ms = now + period_ms; d = (int32_t)period_ms; }   /* пропущено — ресинхронізація */
+  /* П-38: подію могли перевзвести (CFG: rate/telem/oled), поки стара вже стояла в черзі —
+     QTimeEvt_armX на зведену подію порушує контракт (qf_time). Тому спершу зняти */
+  (void)QTimeEvt_disarm(te);
   QTimeEvt_armX(te, MS(d), 0U);
 }
