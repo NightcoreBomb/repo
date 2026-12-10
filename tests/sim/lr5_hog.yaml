@@ -11,7 +11,6 @@ steps:
   - write-serial: "qstat\n"
   - wait-serial: 'LOST lines='
   - write-serial: "qp hog 9\n"
-  - wait-serial: 'QP hog 9'
   - wait-serial: 'FATAL'
   - wait-serial: 'READY'
   - delay: 300ms

@@ -199,6 +199,7 @@ uint32_t plat_ram_static(void) { return (uint32_t)&_ebss - (uint32_t)&_sdata; }
 /* ================= система ================= */
 void plat_reset(void)
 {
+  __disable_irq();                                /* П-41: як у Q_onError — без витіснення до скиду */
   while (!(BOARD_UART->ISR & USART_ISR_TC)) { }   /* договорити рядок */
   NVIC_SystemReset();
 }

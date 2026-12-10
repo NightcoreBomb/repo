@@ -114,9 +114,7 @@ static void command(Console *me, char *line)
     if (!strcmp(arg, "reset")) { meas_reset(); plat_log("STATS reset\r\n"); }
     else meas_print_stats(app_mode_str(me->mode), me->oled_mode, me->telem_ms, me->busy_us);
   }
-#ifndef LR5_QPTEST                                  /* стенд: без hist/rate/angle/help/trace (Flash) */
   else if (!strcmp(line, "hist"))  meas_print_hist();
-#endif
   else if (!strcmp(line, "evt"))   me->evt = !strcmp(arg, "on");
   else if (!strcmp(line, "telem")) {
     me->telem_ms = (uint16_t)(v > 0 ? v : 0);

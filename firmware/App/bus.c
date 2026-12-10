@@ -161,9 +161,18 @@ void bus_direct(BusReqEvt *r)
 {
   Bus *me = &l_bus;
   BusDoneEvt *d = Q_NEW(BusDoneEvt, BUS_DONE_SIG);
-  if (r->op != BUS_OLED_DATA) bsp_bus_lock();          /* IMU або початок рядка OLED */
+  static bool oled_held;                               /* Display уже тримає м'ютекс (рядок не дописано) */
+  bool oled = r->op != BUS_IMU_READ;
+  /* Команда `oled N` посеред рядка починає новий рядок з BUS_OLED_WIN, поки м'ютекс ще в Display:
+     повторний xSemaphoreTake того самого власника = самоблокування (перший прогін S3 на м'ютексі:
+     Sensor і Display зупинились назавжди, П-42) */
+  if (!oled || !oled_held) bsp_bus_lock();
+  if (oled) oled_held = true;
   int s = bus_xfer(me, r, d);
-  if (r->op != BUS_OLED_WIN && r->op != BUS_OLED_DATA) bsp_bus_unlock();   /* IMU або останній шматок */
+  if (r->op != BUS_OLED_WIN && r->op != BUS_OLED_DATA) {   /* IMU або останній шматок рядка */
+    if (oled) oled_held = false;
+    bsp_bus_unlock();
+  }
   d->op = r->op;
   d->st = (int8_t)s;
   QACTIVE_POST(r->reply, &d->super, r->reply);

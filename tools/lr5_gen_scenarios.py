@@ -150,7 +150,7 @@ def build():
 
     s = Sc('hog', 'Вичерпання пулу (§9.3.5): утримати 9 з 10 блоків пулу 3 → Q_NEW без запасу')
     s.boot(); s.delay(500); s.qstat()
-    s.qp('hog 9')
+    s.cmd('qp hog 9')                        # Q_NEW у Console або іншому AO падає раніше за відлуння
     s.wait('FATAL'); s.wait('READY')
     out.append(s.write())
 

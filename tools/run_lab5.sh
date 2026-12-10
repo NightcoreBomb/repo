@@ -76,6 +76,8 @@ qp_suite() {
     run lab5-qptest tests/sim/lr5_$sc.yaml $Q/$sc.log
   done
   run lab5-mutex   tests/sim/lr5_inversion.yaml  $Q/inversion_mutex.log
+  # м'ютекс проти AO-власника — на однаковій основі (обидва стенди без dump, Flash)
+  run lab5-qptest  tests/sim/lr3_s3_worst.yaml   $Q/s3_qptest.log
   run lab5-mutex   tests/sim/lr3_s3_worst.yaml   $Q/s3_mutex.log
   run lab5-stk     tests/sim/lr5_stack.yaml      $Q/stack.log
   run lab5-tick200 tests/sim/lr3_s3_worst.yaml   $Q/s3_tick200.log
@@ -85,7 +87,12 @@ case "$WHAT" in
   all)  baseline lab5; qp_suite; baseline lab4; baseline lab3 ;;
   lab3|lab4|lab5) baseline "$WHAT" ;;
   qp)   qp_suite ;;
-  *)    echo "використання: $0 [all|lab3|lab4|lab5|qp] [сценарії…]"; exit 2 ;;
+  qpre) Q=docs/metrics/qp                         # повтор після виправлень П-40…П-42
+        run lab5-qptest tests/sim/lr5_hog.yaml      $Q/hog.log
+        run lab5-mutex  tests/sim/lr5_inversion.yaml $Q/inversion_mutex.log
+        run lab5-qptest tests/sim/lr3_s3_worst.yaml $Q/s3_qptest.log
+        run lab5-mutex  tests/sim/lr3_s3_worst.yaml $Q/s3_mutex.log ;;
+  *)    echo "використання: $0 [all|lab3|lab4|lab5|qp|qpre] [сценарії…]"; exit 2 ;;
 esac
 
 for d in lab3 lab4 lab5; do
