@@ -118,7 +118,7 @@ FreeRTOS-Kernel **V11.1.0**, порт `GCC/ARM_CM0`, `heap_4`
 | `configMAX_PRIORITIES` | 7 | 0…6, кожен рівень використано; більше — зайва RAM на списки готовності |
 | `configUSE_PORT_OPTIMISED_TASK_SELECTION` | 0 | на M0+ немає `CLZ` |
 | `configMINIMAL_STACK_SIZE` | 64 слова | лише для idle (хуку idle немає) |
-| `configTOTAL_HEAP_SIZE` | **5888 Б** (`OSTEST=1`: 6912) | 7 стеків (3 952 Б) + 8 TCB + 2 черги + 3 м'ютекси + стек idle (256 Б) ≈ 5 470 Б; решта — запас (`HEAP min_ever_free`) |
+| `configTOTAL_HEAP_SIZE` | **5888 Б** (`OSTEST=1`: 7168) | 7 стеків (4 080 Б) + стек idle (256 Б) + 8 TCB + 2 черги + 3 м'ютекси; виміряно `used_max` 5 672 Б, решта (216 Б) — запас (`HEAP min_ever_free`) |
 | алокатор | `heap_4` | об'єднує вільні блоки; потрібен для `vTaskDelete` у тестах ОС (7.2.1–7.2.5) |
 | `configUSE_MINI_LIST_ITEM` | 0 | П-27/П-29: повні елементи кінця списків (+96 Б RAM), ядро без strict aliasing |
 | `configCHECK_FOR_STACK_OVERFLOW` | **2** (варіант `STACK_CHECK=0`) | перевірка шаблону в кінці стека при кожному перемиканні; хук друкує `FATAL stack overflow task=…` і зупиняє систему |
