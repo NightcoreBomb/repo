@@ -30,7 +30,7 @@
 #define configUSE_PORT_OPTIMISED_TASK_SELECTION 0       /* на ARMv6-M немає CLZ */
 #define configUSE_TICKLESS_IDLE                 0
 #define configMAX_PRIORITIES                    9       /* 0 idle, 1..8 — AO (App/ao.h) */
-#define configMINIMAL_STACK_SIZE                ( ( uint16_t ) 64 )   /* слів: лише для idle */
+#define configMINIMAL_STACK_SIZE                ( ( uint16_t ) 48 )   /* слів: лише для idle */
 #define configMAX_TASK_NAME_LEN                 11      /* "Controller" */
 #define configTICK_TYPE_WIDTH_IN_BITS           TICK_TYPE_WIDTH_32_BITS
 #define configIDLE_SHOULD_YIELD                 1

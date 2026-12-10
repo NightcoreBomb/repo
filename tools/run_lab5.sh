@@ -89,6 +89,17 @@ case "$WHAT" in
   all)  baseline lab5; qp_suite; baseline lab4; baseline lab3 ;;
   lab3|lab4|lab5) baseline "$WHAT" ;;
   qp)   qp_suite ;;
+  qps3) run lab5 tests/sim/lr5_s3_qp.yaml docs/metrics/qp/s3_qp.log ;;
+  qprest) Q=docs/metrics/qp                       # набір QP без s3_qp (його вже виміряно qps3)
+        run lab5         tests/sim/lr4_vcd_trace.yaml $Q/vcd_trace.log tests/sim/diagram_vcd.json docs/captures/lr5_aos.vcd
+        for sc in inversion starve busblock logblock onestep work flood hog calibto imufail; do
+          run lab5-qptest tests/sim/lr5_$sc.yaml $Q/$sc.log
+        done
+        run lab5-mutex   tests/sim/lr5_inversion.yaml $Q/inversion_mutex.log
+        run lab5-qptest  tests/sim/lr3_s3_worst.yaml  $Q/s3_qptest.log
+        run lab5-mutex   tests/sim/lr3_s3_worst.yaml  $Q/s3_mutex.log
+        run lab5-stk     tests/sim/lr5_stack.yaml     $Q/stack.log
+        run lab5-tick200 tests/sim/lr3_s3_worst.yaml  $Q/s3_tick200.log ;;
   qpre) Q=docs/metrics/qp                         # повтор після виправлень П-40…П-42
         run lab5-qptest tests/sim/lr5_hog.yaml      $Q/hog.log
         run lab5-mutex  tests/sim/lr5_inversion.yaml $Q/inversion_mutex.log

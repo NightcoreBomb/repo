@@ -57,7 +57,10 @@ AO_DEF(sensor, 8, 152);
 AO_DEF(sensor, 8, 104);
 #endif
 AO_DEF(logger, 8, 116);
-AO_DEF(console, 10, 152);
+/* П-45: черга Console — LINE+LOG ≤ 7 (усі в пулі 4) + SNAPSHOT ≤ 10 (пул 3) + MODE/DIR_INFO/READY
+   (одиниці: режим змінюється не частіше за debounce 50 мс) ≈ 20. З 10 місцями S3 з `status` і telem 20 мс
+   переповнив її: SNAPSHOT від Sensor (POST без запасу) → Q_onError qf_port 130 (qp/s3_qp.log) */
+AO_DEF(console, 20, 152);
 #ifdef LR5_STKTEST
 AO_DEF(telem, 3, 64);      /* §9.2 «переповнення стека»: менше за виміряний залишок (432 − 88 = 344 Б) */
 #else
