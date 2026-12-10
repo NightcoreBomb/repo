@@ -45,6 +45,8 @@ run() {
   cp "$diag" "$p/diagram.json"
   local t
   t=$(python3 -c "import re;print(sum(int(x) for x in re.findall(r'delay: (\d+)ms',open('$y').read()))*2+40000)")
+  # breakpoint навмисно доводить до перевантаження: якщо CPU для Console скінчився, далі чекати марно
+  case "$y" in *breakpoint*) t=$(python3 -c "import re;print(sum(int(x) for x in re.findall(r'delay: (\d+)ms',open('$y').read()))*6//5+20000)") ;; esac
   local extra=()
   [ -n "$vcd" ] && extra+=(--vcd-file "$ROOT/$vcd")
   echo "== $fw  $(basename "$y")  → $log  $(date +%H:%M:%S)"
