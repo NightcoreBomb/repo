@@ -1,11 +1,10 @@
-# Прошивка ЛР4 (FreeRTOS) — NUCLEO-C031C6 (Wokwi). Викликається з кореневого Makefile в Docker.
-# Прошивка ЛР3 (super loop) — git-тег lab3 (`git worktree add ../lab3 lab3 && make -C ../lab3/firmware`).
+# Прошивка ЛР5 (QP/C 8.1.6 поверх FreeRTOS V11.1.0) — NUCLEO-C031C6 (Wokwi).
+# Прошивки ЛР3 (super loop) і ЛР4 (FreeRTOS) — git-теги lab3 і lab4 (tools/fw_snapshot.sh).
 #
-#  Варіанти для сценаріїв ЛР4 §7.2 (окремий каталог збірки):
-#    make TICK_HZ=100    BUILD_DIR=build-tick100   — вплив частоти тіку (7.2.6)
-#    make HEAP_BYTES=3000 BUILD_DIR=build-heapsmall — вичерпання heap при створенні задач (7.2.5)
-#    make STACK_CHECK=0  BUILD_DIR=build-nocheck   — переповнення стека без контролю (7.2.2)
-#    make OSTEST=1       BUILD_DIR=build-ostest    — стенд сценаріїв ОС 7.2.1–7.2.5 + вартість перемикання
+#  Варіанти для сценаріїв ЛР5 §9.2–9.3 (окремий каталог збірки):
+#    make TICK_HZ=200    BUILD_DIR=build-tick200   — вплив частоти тіку (§9.2)
+#    make STACK_CHECK=0  BUILD_DIR=build-nocheck   — переповнення стека без контролю (§9.2)
+#    make QPTEST=1       BUILD_DIR=build-qptest    — стенд сценаріїв QP/C (§9.3, команди `qp …`)
 #
 #  Шари (див. docs/architecture.md):
 #    Core/        код у стилі CubeMX (init периферії, IRQ, main)
@@ -18,10 +17,8 @@
 TARGET    = firmware
 BUILD_DIR ?= build
 TICK_HZ     ?= 1000
-HEAP_BYTES  ?= 5888
 STACK_CHECK ?= 2
-OSTEST      ?= 0
-DIAG        ?= 0
+QPTEST      ?= 0
 DEBUG    ?= 1
 # -Os: з -Og прошивка ЛР2 не вміщується у 32 КБ Flash C031C6 (журнал проблем, П-3)
 OPT      ?= -Os
@@ -42,9 +39,17 @@ VENDOR_SOURCES = \
 # ---------- FreeRTOS-Kernel V11.1.0 (Middlewares/FreeRTOS/VERSION.md) ----------
 RTOS = Middlewares/FreeRTOS/Source
 RTOS_SOURCES = $(RTOS)/tasks.c $(RTOS)/queue.c $(RTOS)/list.c \
-               $(RTOS)/portable/GCC/ARM_CM0/port.c $(RTOS)/portable/GCC/ARM_CM0/portasm.c \
-               $(RTOS)/portable/MemMang/heap_4.c
+               $(RTOS)/portable/GCC/ARM_CM0/port.c $(RTOS)/portable/GCC/ARM_CM0/portasm.c
+# ЛР5: heap_4 прибрано — задачі й черги AO статичні (configSUPPORT_DYNAMIC_ALLOCATION 0)
 VENDOR_SOURCES += $(RTOS_SOURCES)
+
+# ---------- QP/C 8.1.6 (Middlewares/qpc/VERSION.md), порт до FreeRTOS ----------
+# qf_actq.c не потрібен: черги AO в цьому порті — черги FreeRTOS; QV/QK/QXK — не використовуються;
+# qep_msm.c і qf_qmact.c — лише для QMsm (генерований QM код), тут — QHsm
+QPC = Middlewares/qpc
+QP_SOURCES = $(addprefix $(QPC)/src/qf/,qep_hsm.c qf_act.c qf_defer.c qf_dyn.c qf_mem.c qf_ps.c \
+             qf_qact.c qf_qeq.c qf_time.c) $(QPC)/ports/freertos/qf_port.c
+VENDOR_SOURCES += $(QP_SOURCES)
 
 # ---------- власний код ----------
 CORE_SOURCES     = Core/Src/main.c Core/Src/stm32c0xx_it.c Core/Src/stm32c0xx_hal_msp.c Core/Src/os_simfix.c
@@ -69,24 +74,14 @@ SZ  = $(PREFIX)size
 MCU = -mcpu=cortex-m0plus -mthumb
 
 C_DEFS = -DUSE_HAL_DRIVER -DSTM32C031xx \
-         -DLR4_TICK_HZ=$(TICK_HZ) -DLR4_HEAP_BYTES=$(HEAP_BYTES) -DLR4_STACK_CHECK=$(STACK_CHECK)
-ifeq ($(DIAG), 1)
-C_DEFS += -DLR4_DIAG -DLR4_NO_SELFTEST
-# діагностиці П-27 не потрібен self-test ЛР2 — без цього не вміщується у Flash
-APP_SOURCES := $(filter-out App/selftest.c,$(APP_SOURCES))
-endif
-ifeq ($(OSTEST), 1)
-C_DEFS += -DLR4_OSTEST -DLR4_NO_SELFTEST
-# тестові задачі сценаріїв 7.2 створюються під час роботи — потрібен запас heap
-ifeq ($(origin HEAP_BYTES), file)
-C_DEFS := $(subst -DLR4_HEAP_BYTES=$(HEAP_BYTES),-DLR4_HEAP_BYTES=7168,$(C_DEFS))
-endif
-# стенду ОС не потрібен self-test ЛР2 (2.6 КБ) — без цього тести ОС не вміщуються
-APP_SOURCES := $(filter-out App/selftest.c,$(APP_SOURCES))
+         -DLR4_TICK_HZ=$(TICK_HZ) -DLR4_STACK_CHECK=$(STACK_CHECK)
+ifeq ($(QPTEST), 1)
+C_DEFS += -DLR5_QPTEST
 endif
 C_INCLUDES = \
   -ICore/Inc -IPlatform -IInterfaces -IDevices -IApp \
   -I$(RTOS)/include -I$(RTOS)/portable/GCC/ARM_CM0 \
+  -I$(QPC)/include -I$(QPC)/ports/freertos \
   -IDrivers/STM32C0xx_HAL_Driver/Inc \
   -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy \
   -IDrivers/CMSIS/Device/ST/STM32C0xx/Include \
@@ -105,9 +100,12 @@ BASE_CFLAGS += '-ffile-prefix-map=$(CURDIR)=.'   # лапки: шлях репо
 # Власний код: усі попередження, і вони — помилки (WERROR=0 щоб тимчасово вимкнути)
 WERROR     ?= 1
 OWN_WARN    = -Wall -Wextra -Wshadow -Wundef -Wstrict-prototypes -Wstack-usage=256
+# ЛР5: макроси QP/C без QS (QP Spy) відкидають аргумент sender (кома-вираз), а
+# Q_DEFINE_THIS_MODULE не використовується у файлах без перевірок — це не наші помилки
+OWN_WARN   += -Wno-unused-value -Wno-unused-const-variable
 # Ідентифікатор збірки в банері й логах (ЛР3 §6: «та сама збірка»): хеш вихідних кодів
 # власного шару — однаковий і в Docker, і поза ним; плюс git-хеш, якщо є
-FW_SRC_HASH := $(shell (cat $(sort $(wildcard Core/Src/*.c Core/Inc/FreeRTOSConfig.h App/*.[ch] Devices/*.[ch] Platform/*.[ch] Interfaces/*.h)); echo $(TICK_HZ) $(HEAP_BYTES) $(STACK_CHECK) $(OSTEST)) 2>/dev/null | sha1sum | cut -c1-8)
+FW_SRC_HASH := $(shell (cat $(sort $(wildcard Core/Src/*.c Core/Inc/FreeRTOSConfig.h App/*.[ch] Devices/*.[ch] Platform/*.[ch] Interfaces/*.h)); echo $(TICK_HZ) $(STACK_CHECK) $(QPTEST)) 2>/dev/null | sha1sum | cut -c1-8)
 FW_GIT      := $(shell git rev-parse --short HEAD 2>/dev/null || echo nogit)
 C_DEFS     += -DFW_ID=\"$(FW_SRC_HASH)-$(FW_GIT)\"
 # ЛР3 П-20: FW_ID «вшивається» лише в app.o — без цієї залежності зміна main.c не оновлювала
@@ -129,7 +127,7 @@ ASFLAGS = $(MCU) $(OPT) -Wall -fdata-sections -ffunction-sections
 LIBS    = -lc -lm -lnosys
 # --no-warn-rwx-segments є лише в binutils >= 2.39 (Ubuntu 22.04 має 2.38)
 LD_RWX := $(shell $(CC) -Wl,--help 2>/dev/null | grep -q no-warn-rwx-segments && echo -Wl,--no-warn-rwx-segments)
-LDFLAGS = $(MCU) $(OPT) $(LTO) -specs=nano.specs -T$(LDSCRIPT) $(LIBS) \
+LDFLAGS = $(MCU) $(OPT) $(LTO) -specs=nano.specs -nostartfiles -T$(LDSCRIPT) $(LIBS) \
           -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections -Wl,--print-memory-usage $(LD_RWX)
 
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
@@ -189,5 +187,5 @@ clean:
 .PHONY: all clean
 -include $(wildcard $(BUILD_DIR)/*.d)
 
-# FW_ID (див. вище): app.o перекомпільовується, коли змінився ідентифікатор збірки
-$(BUILD_DIR)/app.o: $(FW_ID_STAMP)
+# FW_ID (див. вище): ao_util.o перекомпільовується, коли змінився ідентифікатор збірки
+$(BUILD_DIR)/ao_util.o: $(FW_ID_STAMP)

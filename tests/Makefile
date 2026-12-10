@@ -4,7 +4,7 @@ CC     ?= gcc
 BUILD   = build
 UNITY   = vendor/unity
 CFLAGS  = -std=gnu11 -O0 -g -Wall -Wextra -Werror -Wshadow -Wundef \
-          -I$(FW)/Interfaces -I$(FW)/Devices -I$(FW)/App -I. -Idoubles -I$(UNITY) \
+          -I$(FW)/Interfaces -I$(FW)/Devices -I$(FW)/App -Ilr4_app -I. -Idoubles -I$(UNITY) \
           -DUNITY_INCLUDE_DOUBLE -DUNITY_OUTPUT_COLOR -DAPP_COOP
 # Покриття вимірюється лише для коду, що тестується (Devices/, App/)
 COVFLAGS = --coverage -fprofile-update=atomic
@@ -20,7 +20,7 @@ SRC_sdcard   = $(DEV)/sdcard.c $(DBL)/spi_log.c $(DBL)/fake_sd.c
 SRC_w25qxx   = $(DEV)/w25qxx.c $(DBL)/spi_log.c $(DBL)/fake_w25q.c
 SRC_conv     = $(DEV)/servo.c $(DEV)/pot.c
 SRC_button   = $(DEV)/button.c
-SRC_app      = $(APP)/app.c $(APP)/selftest.c $(APP)/motion.c $(APP)/perf.c $(APP)/traj.c \
+SRC_app      = lr4_app/app.c lr4_app/selftest.c $(APP)/motion.c $(APP)/perf.c $(APP)/traj.c \
                $(FW)/Platform/fmt.c \
                $(DEV)/mpu6050.c $(DEV)/ssd1306.c $(DEV)/font5x7.c $(DEV)/sdcard.c \
                $(DEV)/servo.c $(DEV)/pot.c $(DEV)/button.c \

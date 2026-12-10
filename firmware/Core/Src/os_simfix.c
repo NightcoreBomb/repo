@@ -17,23 +17,20 @@
 #include "main.h"
 #include "FreeRTOS.h"
 #include "task.h"
-#include "app.h"
 
 extern volatile uint32_t ulCriticalNesting;          /* port.c */
 void xPortSysTickHandler(void);                      /* port.c, перейменований SysTick_Handler */
 void xPortPendSVHandler(void);                       /* portasm.c, перейменований PendSV_Handler */
 void os_tick_account(uint32_t v0);
-void plat_console_tick(void);
 
 volatile uint32_t os_pendsv_deferred;
-static volatile uint32_t ticks_owed;
+volatile uint32_t ticks_owed;                         /* ЛР5: читає tick_pair (plat_stm32.c) */
 volatile uint32_t os_sim_deferred_ticks, os_sim_deferred_switches;   /* статистика для `tasks` */
 
 void SysTick_Handler(void)
 {
   if (xTaskGetSchedulerState() == taskSCHEDULER_NOT_STARTED) {   /* час HAL до старту ОС */
     HAL_IncTick();
-    app_tick_1ms();
     return;
   }
   if (SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk) ticks_owed++;  /* справжній тік, не PENDSTSET */

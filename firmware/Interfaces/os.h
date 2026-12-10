@@ -93,4 +93,12 @@ bool      os_trace_get(unsigned i, uint32_t *t_us, const char **name);
 /* Призначити задачі службовий пін для режиму `trace pins` (0..3 = PROBE_*, -1 — без піна) */
 void      os_trace_pin(os_task_t t, int probe);
 
+/* ---------- ЛР5 (QP/C): реєстр задач AO для вимірювань ---------- */
+void      os_task_register(void *task, void const *queue, unsigned q_len, unsigned stack_bytes, int probe);
+int       os_queue_info(unsigned i, const char **name, unsigned *len, unsigned *max_used);
+void      os_trace_pins(bool on);
+/* Коротка критична секція ядра для драйвера (П-36). До старту планувальника — нічого не робить
+   (і повертає 0): taskENTER_CRITICAL там залишив би переривання вимкненими (П-22) */
+int       os_crit_enter(void);
+void      os_crit_exit(void);
 #endif

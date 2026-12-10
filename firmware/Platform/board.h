@@ -108,7 +108,7 @@ extern const bus_i2c_t board_i2c1;
 extern const bus_spi_t board_sd_spi;
 
 /* Обробники, що викликаються з Core/Src/stm32c0xx_it.c */
-void board_uart_rx_irq(void);   /* USART2_IRQHandler */
+int  board_uart_rx_byte(int *ore);   /* RX USART2: байт або -1; *ore += апаратні ORE (ЛР5: ISR у App/bsp.c) */
 void board_btn_exti(void);      /* EXTI4_15_IRQHandler */
 int  board_adc_calibrate(void); /* ADCAL; 0 — OK */
 

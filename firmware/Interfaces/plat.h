@@ -60,6 +60,7 @@ int      plat_pot_read_raw(void);         /* 0..4095 або -1 */
 /* ---------- I²C: діагностика та інжекція відмов (сценарій 6.2.4) ---------- */
 uint32_t plat_i2c_recoveries(void);
 uint32_t plat_i2c_timeouts(void);
+unsigned plat_i2c_last_to(void);       /* фаза·32 + байт: 1 stuck, 2 STOPF, 3 TXIS, 4 RXNE */
 /* 0 — норма; 1 — «SDA затиснута»: кожна транзакція чекає повний таймаут і
    повертає TIMEOUT (у Wokwi лінію фізично не затиснути — емуляція в драйвері) */
 void     plat_i2c_fault(int mode);

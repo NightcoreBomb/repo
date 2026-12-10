@@ -1,12 +1,18 @@
 /**
- * FreeRTOSConfig.h — конфігурація ядра ЛР4 (FreeRTOS-Kernel V11.1.0, порт GCC/ARM_CM0).
+ * FreeRTOSConfig.h — конфігурація ядра ЛР5 (FreeRTOS-Kernel V11.1.0, порт GCC/ARM_CM0) під QP/C.
  *
- * Обладнання те саме, що в ЛР3: STM32C031C6 (Cortex-M0+, 48 МГц, 32 КБ Flash, 12 КБ RAM).
- * Кожне відхилення від типового значення пояснене поруч; зведення — docs/rtos-design.md §2.
+ * Ядро й частота тіку ті самі, що в ЛР4 (методичка ЛР5 §1: порівняння з ЛР4 має показати ефект
+ * моделі AO, а не заміни ядра). Змінено лише те, що вимагає порт QP/C до FreeRTOS (§5.5, §7.5),
+ * і те, що стало непотрібним без синхронізації в прикладному коді:
+ *   configSUPPORT_STATIC_ALLOCATION 1 — задачі й черги AO створює QActive_start() статично;
+ *   configSUPPORT_DYNAMIC_ALLOCATION 0 — heap для AO не потрібен (heap_4 прибрано);
+ *   configMAX_PRIORITIES 9 ≥ QF_MAX_ACTIVE (8 AO + idle);
+ *   configUSE_MUTEXES 0, configUSE_TASK_NOTIFICATIONS 0 — у прикладному коді їх немає;
+ *   configSTACK_DEPTH_TYPE uint32_t — сигнатура vApplicationGetIdleTaskMemory у qp_port.h.
+ * Решта — як у ЛР4 (docs/rtos-design.md §2), зокрема пріоритет ядра і тік 1 кГц.
  *
- * Варіанти збірки (make):  TICK_HZ=100   — сценарій 7.2.6 «вплив частоти тіку»
- *                          HEAP_BYTES=N  — сценарій 7.2.5 «вичерпання heap ОС»
- *                          STACK_CHECK=0 — сценарій 7.2.2 без контролю переповнення
+ * Варіанти збірки (make):  TICK_HZ=200   — сценарій «вплив частоти тіку» (методичка ЛР5 §9.2)
+ *                          STACK_CHECK=0 — переповнення стека без контролю
  */
 #ifndef FREERTOS_CONFIG_H
 #define FREERTOS_CONFIG_H
@@ -18,91 +24,69 @@
 #ifndef LR4_TICK_HZ
 #define LR4_TICK_HZ                             1000
 #endif
-/* 1 кГц: період IMU 5 мс = 5 тіків; той самий 1 мс, що був у HAL (uwTick) в ЛР3 */
 #define configTICK_RATE_HZ                      ( ( TickType_t ) LR4_TICK_HZ )
 #define configUSE_PREEMPTION                    1
-#define configUSE_TIME_SLICING                  1       /* telem і oled мають рівний пріоритет */
+#define configUSE_TIME_SLICING                  0       /* пріоритети AO унікальні */
 #define configUSE_PORT_OPTIMISED_TASK_SELECTION 0       /* на ARMv6-M немає CLZ */
 #define configUSE_TICKLESS_IDLE                 0
-/* 7 рівнів: 0 idle, 1 long_op, 2 telem/oled, 3 cmd, 4 journal, 5 imu, 6 btn (rtos-design.md §1) */
-#define configMAX_PRIORITIES                    7
-#ifdef LR4_DIAG
-#define configMINIMAL_STACK_SIZE                ( ( uint16_t ) 112 )
-#else
-#define configMINIMAL_STACK_SIZE                ( ( uint16_t ) 64 )
-#endif   /* слів: лише для idle */
-#define configMAX_TASK_NAME_LEN                 8
+#define configMAX_PRIORITIES                    9       /* 0 idle, 1..8 — AO (App/ao.h) */
+#define configMINIMAL_STACK_SIZE                ( ( uint16_t ) 64 )   /* слів: лише для idle */
+#define configMAX_TASK_NAME_LEN                 11      /* "Controller" */
 #define configTICK_TYPE_WIDTH_IN_BITS           TICK_TYPE_WIDTH_32_BITS
 #define configIDLE_SHOULD_YIELD                 1
-#define configUSE_TASK_NOTIFICATIONS            1
-#define configTASK_NOTIFICATION_ARRAY_ENTRIES   1
-#define configUSE_MUTEXES                       1
+#define configUSE_TASK_NOTIFICATIONS            0
+#define configUSE_MUTEXES                       0
 #define configUSE_RECURSIVE_MUTEXES             0
 #define configUSE_COUNTING_SEMAPHORES           0
 #define configQUEUE_REGISTRY_SIZE               0
 #define configUSE_QUEUE_SETS                    0
-#define configUSE_NEWLIB_REENTRANT              0       /* malloc/printf newlib не використовуються */
+#define configUSE_NEWLIB_REENTRANT              0
 #define configENABLE_BACKWARD_COMPATIBILITY     0
-#define configUSE_MINI_LIST_ITEM                0       /* П-29: MiniListItem_t + strict aliasing + LTO → пошкодження списків */
-#define configSTACK_DEPTH_TYPE                  uint16_t
+#define configUSE_MINI_LIST_ITEM                0       /* П-27/П-29 (ЛР4) */
+#define configSTACK_DEPTH_TYPE                  uint32_t
 #define configMESSAGE_BUFFER_LENGTH_TYPE        size_t
-#define configHEAP_CLEAR_MEMORY_ON_FREE         0
 
-/* ---------- пам'ять: лише динамічна, heap_4 ---------- */
-#define configSUPPORT_STATIC_ALLOCATION         0
-#define configSUPPORT_DYNAMIC_ALLOCATION        1
-#ifndef LR4_HEAP_BYTES
-#define LR4_HEAP_BYTES                          5888
-#endif
-/* Стеки задач + TCB + черги + м'ютекси; виміряне використання — команда `heap` */
-#define configTOTAL_HEAP_SIZE                   ( ( size_t ) LR4_HEAP_BYTES )
-#define configAPPLICATION_ALLOCATED_HEAP        0
+/* ---------- пам'ять ---------- */
+#define configSUPPORT_STATIC_ALLOCATION         1
+#define configSUPPORT_DYNAMIC_ALLOCATION        0
+#define configKERNEL_PROVIDED_STATIC_MEMORY     0       /* idle — vApplicationGetIdleTaskMemory */
 
-/* ---------- хуки і діагностика (методичка §4.11) ---------- */
-#ifdef LR4_DIAG                                 /* П-27: перевірка цілісності ядра в idle */
-#define configUSE_IDLE_HOOK                     1
-#define configINCLUDE_FREERTOS_TASK_C_ADDITIONS_H 1
-#else
+/* ---------- хуки ---------- */
 #define configUSE_IDLE_HOOK                     0
-#endif
-#define configUSE_TICK_HOOK                     1       /* HAL_IncTick + debounce кнопки */
 #ifndef LR4_STACK_CHECK
 #define LR4_STACK_CHECK                         2
 #endif
 #define configCHECK_FOR_STACK_OVERFLOW          LR4_STACK_CHECK
-#define configUSE_MALLOC_FAILED_HOOK            1
+#define configUSE_TICK_HOOK                     1       /* часові події QP, HAL-час, кнопка */
+#define configUSE_MALLOC_FAILED_HOOK            0
 #define configUSE_DAEMON_TASK_STARTUP_HOOK      0
-#define configUSE_TRACE_FACILITY                0       /* `tasks` — через API одного дескриптора (Flash) */
-#define configUSE_STATS_FORMATTING_FUNCTIONS    0       /* друкуємо самі, у форматі key=value */
+#define configUSE_TRACE_FACILITY                0
+#define configUSE_STATS_FORMATTING_FUNCTIONS    0
 #define configGENERATE_RUN_TIME_STATS           1
 #define configRUN_TIME_COUNTER_TYPE             uint32_t
-/* Лічильник run-time stats: мікросекунди (plat_us, 32 біти → переповнення через 71.6 хв).
-   DWT CYCCNT на Cortex-M0+ немає; такти (plat_cycles) переповнились би за 89.5 с. */
 uint32_t plat_us(void);
 #define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS()
 #define portGET_RUN_TIME_COUNTER_VALUE()        plat_us()
 
-/* ---------- службові задачі ядра: не потрібні ---------- */
-#define configUSE_TIMERS                        0
+/* ---------- таймери, співпрограми ---------- */
+#define configUSE_TIMERS                        0       /* час відміряють часові події QP */
 #define configUSE_CO_ROUTINES                   0
 
-/* ---------- порт ARMv6-M ---------- */
+/* ---------- порт ---------- */
 #define configENABLE_MPU                        0
 #define configENABLE_FPU                        0
 #define configENABLE_TRUSTZONE                  0
 #define configRUN_FREERTOS_SECURE_ONLY          0
-#define configCHECK_HANDLER_INSTALLATION        1
-/* Cortex-M0+ має 2 біти пріоритету (0x00, 0x40, 0x80, 0xC0). Порт CM0 не використовує
-   BASEPRI: критична секція вимикає ВСІ переривання (PRIMASK), тож обмеження
-   configMAX_SYSCALL_INTERRUPT_PRIORITY тут немає — API FromISR можна викликати з будь-якого
-   ISR. Ядро (SysTick, PendSV) — найнижчий пріоритет. */
+#define configCHECK_HANDLER_INSTALLATION        0       /* потребує configASSERT (П-33) */
+/* Cortex-M0+: 2 біти пріоритету, BASEPRI немає — критична секція вимикає всі переривання
+   (PRIMASK). Ядро (SysTick, PendSV) і переривання з FromISR-викликами (USART2) — 0xC0. */
 #define configKERNEL_INTERRUPT_PRIORITY         0xC0
 
 /* ---------- INCLUDE_ ---------- */
-#define INCLUDE_vTaskDelay                      1
-#define INCLUDE_xTaskDelayUntil                 1
-#define INCLUDE_vTaskDelete                     1       /* лише тестові задачі сценаріїв 7.2 */
-#define INCLUDE_vTaskSuspend                    1       /* portMAX_DELAY = безстрокове очікування */
+#define INCLUDE_vTaskDelay                      0
+#define INCLUDE_xTaskDelayUntil                 0
+#define INCLUDE_vTaskDelete                     1       /* порт QP: вихід із циклу задачі AO */
+#define INCLUDE_vTaskSuspend                    1
 #define INCLUDE_vTaskPrioritySet                0
 #define INCLUDE_uxTaskPriorityGet               1
 #define INCLUDE_uxTaskGetStackHighWaterMark     1
@@ -117,12 +101,19 @@ uint32_t plat_us(void);
 #define INCLUDE_xTaskResumeFromISR              0
 
 /* ---------- assert і trace ---------- */
+/* ЛР5 П-33: configASSERT ядра вимкнено (−524 Б Flash; з ним прошивка не вміщувалась у 32 КБ).
+   Ядро й порт перевірені в ЛР4 (діагностична збірка П-27/П-29); подієвий шар захищають
+   контракти QP/C (Q_onError), які лишено ввімкненими. LR5_KASSERT=1 — повернути для налагодження. */
+#if defined(LR5_KASSERT) && LR5_KASSERT
 void os_assert_failed(const char *file, int line);
 #define configASSERT( x )    do { if( ( x ) == 0 ) os_assert_failed( __FILE__, __LINE__ ); } while( 0 )
+#endif
 
-/* Хронологія задач (методичка §6.5): кожне перемикання — у кільцевий буфер з міткою часу,
-   опційно — службові піни (команда `trace pins`). Platform/os_freertos.c */
+/* Перемикання: лічильник і службові піни (`trace pins`) — Platform/os_freertos.c */
 void os_trace_switched_in(void);
 #define traceTASK_SWITCHED_IN()    os_trace_switched_in()
+/* §8.4: заповненість черги AO в момент, коли задача забирає подію */
+void os_trace_queue_rx(void const *q, unsigned waiting);
+#define traceQUEUE_RECEIVE( pxQueue )    os_trace_queue_rx( ( pxQueue ), ( unsigned ) ( pxQueue )->uxMessagesWaiting )
 
 #endif /* FREERTOS_CONFIG_H */

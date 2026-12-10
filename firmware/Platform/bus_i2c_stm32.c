@@ -19,14 +19,29 @@
  */
 #include "board.h"
 #include "plat.h"
+#include "os.h"
+
+/* П-36 (ЛР5): у Wokwi приймач I²C не розтягує SCL, коли RXDR не прочитано: якщо CPU забрало
+   переривання довше за байт (~90 мкс @100 кГц), наступний байт перезаписує непрочитаний, дані
+   зсуваються і цикл чекає RXNE «останнього» байта до таймауту (last_to = 0x8d: фаза RXNE,
+   байт 13 із 14). У ЛР5 тік несе часові події QP (QTimeEvt_tick → post) і триває до ~200 мкс.
+   Тому фаза даних читання йде в критичній секції ОС (тіки лише відкладаються й потім
+   відпрацьовуються, П-29), а час там рахується за SysTick->VAL — HAL_GetTick у секції стоїть. */
+static uint32_t st_step(uint32_t *v)               /* такти від попереднього виклику (< 1 мс) */
+{
+  uint32_t n = SysTick->VAL, d = *v >= n ? *v - n : *v + SysTick->LOAD + 1u - n;
+  *v = n;
+  return d;
+}
 
 typedef struct {
   I2C_TypeDef *I;
   uint32_t recoveries, timeouts;
+  uint8_t last_to;                        /* ЛР5: фаза·32 + байт останнього таймауту (діагностика) */
   volatile int fault;
 } i2c_ctx_t;
 
-static i2c_ctx_t i2c1_ctx = { BOARD_I2C, 0, 0, 0 };
+static i2c_ctx_t i2c1_ctx = { BOARD_I2C, 0, 0, 0, 0 };
 
 /* Таймаут транзакції, мс: 20 + ~90 мкс/байт @100 кГц (як у ЛР2) */
 static uint32_t to_ms(size_t n) { return 20u + (uint32_t)n; }
@@ -52,14 +67,14 @@ static void recover(i2c_ctx_t *x)
   x->recoveries++;
 }
 
-static int fail_timeout(i2c_ctx_t *x) { x->timeouts++; recover(x); return ST_ETIMEOUT; }
+static int fail_timeout(i2c_ctx_t *x, unsigned w) { x->timeouts++; x->last_to = (uint8_t)w; recover(x); return ST_ETIMEOUT; }
 
 /* «SDA затиснута»: BUSY не знімається до кінця таймауту */
 static int fault_stuck(i2c_ctx_t *x, size_t n)
 {
   uint32_t t0 = HAL_GetTick();
   while (HAL_GetTick() - t0 <= to_ms(n)) { }
-  return fail_timeout(x);
+  return fail_timeout(x, 1u << 5);
 }
 
 static void start(I2C_TypeDef *I, uint8_t a, size_t n, uint32_t rd)
@@ -98,7 +113,7 @@ static int finish(i2c_ctx_t *x, uint32_t t0, uint32_t to)
     uint32_t isr = I->ISR;
     if (isr & I2C_ISR_STOPF) break;
     if (isr & I2C_ISR_NACKF) return on_nack(x);
-    if (HAL_GetTick() - t0 > to) return fail_timeout(x);
+    if (HAL_GetTick() - t0 > to) return fail_timeout(x, 2u << 5);
   }
   I->ICR = I2C_ICR_STOPCF;
   CLEAR_BIT(I->CR2, I2C_CR2_SADD | I2C_CR2_NBYTES | I2C_CR2_RELOAD | I2C_CR2_RD_WRN);
@@ -132,7 +147,7 @@ static int w(void *c, uint8_t a, const uint8_t *d, size_t n)
       if (isr & I2C_ISR_TXIS) break;
       if (isr & I2C_ISR_NACKF) return on_nack(x);
       if (isr & (I2C_ISR_BERR | I2C_ISR_ARLO)) { recover(x); return ST_EIO; }
-      if (HAL_GetTick() - t0 > to) return fail_timeout(x);
+      if (HAL_GetTick() - t0 > to) return fail_timeout(x, (3u << 5) | (i & 31u));
     }
     I->TXDR = d[i];
     if (i + 1 < n) wait_clear_us(&I->ISR, I2C_ISR_TXIS, BOARD_I2C_GUARD_US);
@@ -151,16 +166,24 @@ static int r(void *c, uint8_t a, uint8_t *d, size_t n)
   if (s != ST_OK) return s;
   while (I->ISR & I2C_ISR_RXNE) (void)I->RXDR;  /* злити залишки */
   start(I, a, n, I2C_CR2_RD_WRN);
+  int held = os_crit_enter();
+  uint32_t v = SysTick->VAL, acc = 0, lim = ((uint32_t)n * 100u + 1000u) * 48u;
   for (size_t i = 0; i < n; i++) {
     for (;;) {
       uint32_t isr = I->ISR;
       if (isr & I2C_ISR_RXNE) break;
-      if (isr & I2C_ISR_NACKF) return on_nack(x);
-      if (HAL_GetTick() - t0 > to) return fail_timeout(x);
+      if (isr & I2C_ISR_NACKF) { if (held) os_crit_exit(); return on_nack(x); }
+      acc += st_step(&v);
+      if (held ? acc > lim : HAL_GetTick() - t0 > to) {
+        if (held) os_crit_exit();
+        return fail_timeout(x, (4u << 5) | (i & 31u));
+      }
     }
     d[i] = (uint8_t)I->RXDR;
-    if (i + 1 < n) wait_clear_us(&I->ISR, I2C_ISR_RXNE, BOARD_I2C_GUARD_US);
+    uint32_t g = acc;                              /* П-11: дочекатися скидання RXNE */
+    while (i + 1 < n && (I->ISR & I2C_ISR_RXNE) && acc - g < BOARD_I2C_GUARD_US * 48u) acc += st_step(&v);
   }
+  if (held) os_crit_exit();
   return finish(x, t0, to);
 }
 
@@ -189,5 +212,6 @@ const bus_i2c_t board_i2c1 = { &i2c1_ctx, w, r, wr, probe };
 
 uint32_t plat_i2c_recoveries(void) { return i2c1_ctx.recoveries; }
 uint32_t plat_i2c_timeouts(void)   { return i2c1_ctx.timeouts; }
+unsigned plat_i2c_last_to(void)    { return i2c1_ctx.last_to; }
 void     plat_i2c_fault(int m)     { i2c1_ctx.fault = m; }
 int      plat_i2c_fault_get(void)  { return i2c1_ctx.fault; }

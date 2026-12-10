@@ -86,7 +86,7 @@ LoopFillZerobss:
 
 
 /* Call static constructors */
-  bl __libc_init_array
+/* ЛР5 (П-33): конструкторів немає (лише C) — __libc_init_array і crtbegin/crti не лінкуються (-nostartfiles), −0.2 КБ Flash */
 /* Call the application's entry point.*/
   bl main
 

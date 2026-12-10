@@ -1,0 +1,174 @@
+/**
+ * display.c — AO Display: OLED 4 рядки (FR-10). Замінює задачу oled ЛР4: дані — знімок від
+ * Sensor (а не читання чужих змінних), кожна транзакція I²C — запит до Bus (а не м'ютекс).
+ *
+ * Режими `oled 0|1|2` ті самі, що в ЛР3–ЛР4: 0 — увесь кадр (20 транзакцій) за період 200 мс,
+ * 1 — рядок (5 транзакцій) кожні 50 мс, 2 — одна транзакція кожні 10 мс.
+ *
+ * Машина станів (docs/statecharts/display.puml):
+ *   idle      — OLED_TICK → QUERY до Sensor → drawing
+ *   drawing   — SNAPSHOT/BUS_DONE → наступна транзакція; останню виконано → idle;
+ *               OLED_TICK під час кадру — пропущений період (кадр ще не намальовано)
+ *   absent    — OLED не знайдено при старті (FR-12): нічого не робить
+ */
+#include <stdlib.h>
+#include <string.h>
+#include "ao.h"
+#include "meas.h"
+#include "plat.h"
+#include "status.h"
+
+Q_DEFINE_THIS_MODULE("display")
+
+#define OLED_LINES 4u
+#define OLED_PARTS 5u                    /* вікно + 4 шматки даних по 32 Б */
+
+typedef struct {
+  QActive super;
+  QTimeEvt tick;
+  bool oled_ok;
+  uint8_t mode, step, left;
+  uint32_t t0, next;
+  SnapEvt snap;                          /* копія знімка (подія дійсна лише до кінця кроку) */
+  uint8_t buf[SSD1306_LINE_BYTES];
+} Display;
+
+static Display l_display;
+QActive * const AO_Display = &l_display.super;
+
+static QState Display_initial(Display *me, void const *par);
+static QState Display_absent(Display *me, QEvt const *e);
+static QState Display_active(Display *me, QEvt const *e);
+static QState Display_idle(Display *me, QEvt const *e);
+static QState Display_drawing(Display *me, QEvt const *e);
+
+void Display_ctor(bool oled_ok)
+{
+  Display *me = &l_display;
+  QActive_ctor(&me->super, Q_STATE_CAST(&Display_initial));
+  QTimeEvt_ctorX(&me->tick, &me->super, OLED_TICK_SIG, 0U);
+  me->oled_ok = oled_ok;
+}
+
+static uint32_t period_ms(Display *me)
+{
+  uint32_t steps = me->mode == 0 ? 1u : (me->mode == 1 ? OLED_LINES : OLED_LINES * OLED_PARTS);
+  return OLED_PERIOD_MS / steps;
+}
+
+static void arm(Display *me)
+{
+  (void)QTimeEvt_disarm(&me->tick);
+  me->next = plat_millis();
+  ao_arm_next(&me->tick, &me->next, period_ms(me));
+}
+
+static QState Display_initial(Display *me, void const *par)
+{
+  Q_UNUSED_PAR(par);
+  if (!me->oled_ok) return Q_TRAN(&Display_absent);
+  arm(me);
+  return Q_TRAN(&Display_idle);
+}
+
+static QState Display_absent(Display *me, QEvt const *e)
+{
+  (void)me; (void)e;
+  return Q_SUPER(&QHsm_top);
+}
+
+static void line_text(Display *me, unsigned line, char *s, size_t n)
+{
+  SnapEvt const *a = &me->snap;
+  int32_t p = a->pitch_cd, r = a->roll_cd;
+  switch (line) {
+    case 0: plat_fmt(s, n, "%-4s DZ %ld.%ld %s", app_mode_str(a->mode), (long)(a->dz_cd / 100),
+                     (long)(a->dz_cd % 100 / 10), a->imu_st == ST_OK ? "" : "IMU!"); break;
+    case 1: plat_fmt(s, n, "P%c%ld.%02ld R%c%ld.%02ld", p < 0 ? '-' : '+', (long)(abs(p) / 100),
+                     (long)(abs(p) % 100), r < 0 ? '-' : '+', (long)(abs(r) / 100), (long)(abs(r) % 100)); break;
+    case 2: plat_fmt(s, n, "PAN %u TLT %u", a->pan_us, a->tilt_us); break;
+    default:
+      if (a->mode == MODE_REC) plat_fmt(s, n, "REC %u S", a->rec_s);
+      else if (a->mode == MODE_PLAY) plat_fmt(s, n, "PLAY %u/%u", a->play_s, a->play_total_s);
+      else plat_fmt(s, n, "T %lu S", (unsigned long)(plat_millis() / 1000u));
+  }
+}
+
+/* Наступна транзакція кадру → Bus. Частина 0 рядка — вікно (рендер тексту тут же). */
+static void next_txn(Display *me)
+{
+  unsigned line = me->step / OLED_PARTS, part = me->step % OLED_PARTS;
+  BusReqEvt *r = Q_NEW(BusReqEvt, BUS_REQ_SIG);
+  r->reply = &me->super;
+  if (part == 0) {
+    char s[24];
+    line_text(me, line, s, sizeof s);
+    ssd1306_render_line(s, me->buf);
+    r->op = BUS_OLED_WIN;
+    r->d[0] = (uint8_t)line;
+  } else {
+    size_t off = (part - 1u) * 32u, k = SSD1306_LINE_BYTES - off < 32u ? SSD1306_LINE_BYTES - off : 32u;
+    r->op = BUS_OLED_DATA;
+    r->n = (uint8_t)k;
+    memcpy(r->d, me->buf + off, k);
+  }
+  QACTIVE_POST(AO_Bus, &r->super, &me->super);
+}
+
+static QState Display_active(Display *me, QEvt const *e)
+{
+  switch (e->sig) {
+    case CFG_SIG:
+      if (Q_EVT_CAST(CfgEvt)->key != CFG_OLED) return Q_HANDLED();
+      me->mode = (uint8_t)Q_EVT_CAST(CfgEvt)->a;
+      me->step = 0;
+      arm(me);
+      return Q_HANDLED();
+    default:
+      return Q_SUPER(&QHsm_top);
+  }
+}
+
+static QState Display_idle(Display *me, QEvt const *e)
+{
+  switch (e->sig) {
+    case OLED_TICK_SIG: {
+      ao_arm_next(&me->tick, &me->next, period_ms(me));
+      QueryEvt *q = Q_NEW(QueryEvt, QUERY_SIG);
+      q->reply = &me->super;
+      q->kind = Q_OLED;
+      QACTIVE_POST(AO_Sensor, &q->super, &me->super);
+      return Q_TRAN(&Display_drawing);
+    }
+    default:
+      return Q_SUPER(&Display_active);
+  }
+}
+
+static QState Display_drawing(Display *me, QEvt const *e)
+{
+  switch (e->sig) {
+    case Q_ENTRY_SIG:
+      me->t0 = plat_cycles();
+      me->left = (uint8_t)(me->mode == 0 ? OLED_LINES * OLED_PARTS : (me->mode == 1 ? OLED_PARTS : 1u));
+      return Q_HANDLED();
+    case Q_EXIT_SIG:
+      meas_done(T_OLED, me->t0);
+      return Q_HANDLED();
+    case SNAPSHOT_SIG:
+      me->snap = *Q_EVT_CAST(SnapEvt);
+      next_txn(me);
+      return Q_HANDLED();
+    case BUS_DONE_SIG:                             /* помилку I²C рахує Bus; кадр продовжуємо */
+      me->step = (uint8_t)((me->step + 1u) % (OLED_LINES * OLED_PARTS));
+      if (me->step == 0) g_meas.oled_frames++;
+      if (--me->left == 0) return Q_TRAN(&Display_idle);
+      next_txn(me);
+      return Q_HANDLED();
+    case OLED_TICK_SIG:                            /* кадр ще малюється — період пропущено */
+      ao_arm_next(&me->tick, &me->next, period_ms(me));
+      return Q_HANDLED();
+    default:
+      return Q_SUPER(&Display_active);
+  }
+}
