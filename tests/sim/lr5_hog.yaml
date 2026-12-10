@@ -1,0 +1,17 @@
+# Вичерпання пулу (§9.3.5): утримати 9 з 10 блоків пулу 3 → Q_NEW без запасу
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 hog'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - delay: 500ms
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - write-serial: "qp hog 9\n"
+  - wait-serial: 'QP hog 9'
+  - wait-serial: 'FATAL'
+  - wait-serial: 'READY'
+  - delay: 300ms

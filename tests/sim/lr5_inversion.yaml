@@ -1,0 +1,68 @@
+# Інверсія (§9.2/§9.3.1): Logger пише й займає CPU 0.8 мс кожен тік; очікування Sensor на шину
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 inversion'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "oled 0\n"
+  - write-serial: "mode rec\n"
+  - wait-serial: 'MODE REC'
+  - write-serial: "stats reset\n"
+  - delay: 3000ms
+  - write-serial: "note INV_base;\n"
+  - wait-serial: 'NOTE INV_base;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "qp mid 800\n"
+  - wait-serial: 'QP mid 800'
+  - write-serial: "stats reset\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.0
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 1.0
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.29
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.957
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.312
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.95
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.049
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.999
+  - delay: 1000ms
+  - write-serial: "note INV_mid800;\n"
+  - wait-serial: 'NOTE INV_mid800;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "tasks\n"
+  - wait-serial: 'TASKS END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - write-serial: "qp mid 0\n"
+  - wait-serial: 'QP mid 0'
+  - delay: 300ms

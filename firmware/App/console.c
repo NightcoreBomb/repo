@@ -68,11 +68,13 @@ static void post_u32(Console *me, QActive *to, enum_t sig, uint32_t v)
   QACTIVE_POST(to, &e->super, &me->super);
 }
 
+#ifndef LR5_QPTEST
 static void help(void)
 {
   plat_log("cmds: status mode calib dump stats hist evt telem oled rate load angle fault note "
            "reset tasks qstat trace\r\n");
 }
+#endif
 
 /* Ціле зі знаком (замість strtol newlib). *end — куди дочитали. */
 static long parse_long(const char *p, const char **end)
@@ -112,7 +114,9 @@ static void command(Console *me, char *line)
     if (!strcmp(arg, "reset")) { meas_reset(); plat_log("STATS reset\r\n"); }
     else meas_print_stats(app_mode_str(me->mode), me->oled_mode, me->telem_ms, me->busy_us);
   }
+#ifndef LR5_QPTEST                                  /* стенд: без hist/rate/angle/help/trace (Flash) */
   else if (!strcmp(line, "hist"))  meas_print_hist();
+#endif
   else if (!strcmp(line, "evt"))   me->evt = !strcmp(arg, "on");
   else if (!strcmp(line, "telem")) {
     me->telem_ms = (uint16_t)(v > 0 ? v : 0);
@@ -122,6 +126,7 @@ static void command(Console *me, char *line)
     me->oled_mode = (uint8_t)(v > 2 ? 2 : (v < 0 ? 0 : v));
     post_cfg(me, AO_Display, CFG_OLED, me->oled_mode, 0, 0);
   }
+#ifndef LR5_QPTEST
   else if (!strcmp(line, "rate")) {
     if (v >= 10 && v <= 2000) {
       /* період — ціле число тіків (часова подія), як у ЛР4: 400 Гц при 1 кГц → 2 мс… 3 мс */
@@ -134,16 +139,19 @@ static void command(Console *me, char *line)
       plat_log("RATE period_us=%lu hz=%lu\r\n", (unsigned long)us, (unsigned long)(1000000u / us));
     }
   }
+#endif
   else if (!strcmp(line, "load")) {
     me->busy_us = (uint32_t)(v > 0 ? v : 0);
     post_cfg(me, AO_Capture, CFG_LOAD, (int32_t)me->busy_us, 0, 0);
   }
+#ifndef LR5_QPTEST
   else if (!strcmp(line, "angle")) {
     const char *end;
     int on = strcmp(arg, "off") != 0;
     long p = parse_long(arg, &end), r = parse_long(end, NULL);
     post_cfg(me, AO_Sensor, CFG_ANGLE, on, (int32_t)p, (int32_t)r);
   }
+#endif
   else if (!strcmp(line, "fault")) {
     me->fault = strstr(arg, "1") != NULL;
     post_cfg(me, AO_Bus, CFG_FAULT, me->fault, 0, 0);
@@ -151,10 +159,16 @@ static void command(Console *me, char *line)
   }
   else if (!strcmp(line, "note"))  { plat_log("NOTE %s\r\n", arg); return; }
   else if (!strcmp(line, "reset")) plat_reset();
+#ifndef LR5_QPTEST
   else if (!strcmp(line, "help"))  help();
+#else
+  else if (!strcmp(line, "qp"))    { qpt_command(&me->super, arg); return; }
+#endif
   else if (!strcmp(line, "tasks")) { bsp_tasks_report(); return; }
   else if (!strcmp(line, "qstat")) { bsp_qstat_report(); return; }
+#ifndef LR5_QPTEST
   else if (!strcmp(line, "trace")) bsp_trace_pins(!strcmp(arg, "pins"));
+#endif
   else { plat_log("ERR unknown '%s'\r\n", line); return; }
   if (strcmp(line, "stats") && strcmp(line, "hist")) plat_log("OK %s\r\n", line);
 }

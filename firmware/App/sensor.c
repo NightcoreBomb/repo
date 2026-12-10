@@ -128,7 +128,11 @@ static void request_imu(Sensor *me)
   r->op = BUS_IMU_READ;
   me->pending = true;
   me->t_req = plat_cycles();
+#ifdef LR5_MUTEX
+  bus_direct(r);                                /* §9.3.1: м'ютекс замість AO-власника */
+#else
   QACTIVE_POST(AO_Bus, &r->super, &me->super);
+#endif
 }
 
 /* Відлік прийнято: фільтр, керування (FR-03..05), запис (FR-07) */

@@ -33,8 +33,14 @@ typedef struct {
   uint16_t blocks, blk, off;
   int32_t sum[3];
   int n, i;
+#ifndef LR5_QPTEST
   char line[LOG_LEN];               /* рядок dump, що чекає місця в черзі Console */
   bool line_pending;
+#endif
+#ifdef LR5_QPTEST
+  QTimeEvt qto;                     /* стенд §9.3.6: таймаут calib */
+  uint32_t to_us;                   /* мить, коли таймаут мав спрацювати */
+#endif
 } Capture;
 
 static Capture l_capture;
@@ -44,7 +50,9 @@ static QState Capture_initial(Capture *me, void const *par);
 static QState Capture_top(Capture *me, QEvt const *e);
 static QState Capture_idle(Capture *me, QEvt const *e);
 static QState Capture_busy(Capture *me, QEvt const *e);
+#ifndef LR5_QPTEST
 static QState Capture_dumping(Capture *me, QEvt const *e);
+#endif
 static QState Capture_calibrating(Capture *me, QEvt const *e);
 
 void Capture_ctor(bool imu_ok)
@@ -53,6 +61,9 @@ void Capture_ctor(bool imu_ok)
   QActive_ctor(&me->super, Q_STATE_CAST(&Capture_initial));
   QTimeEvt_ctorX(&me->tick, &me->super, CAPTURE_TICK_SIG, 0U);
   QTimeEvt_ctorX(&me->load_tick, &me->super, LOAD_TICK_SIG, 0U);
+#ifdef LR5_QPTEST
+  QTimeEvt_ctorX(&me->qto, &me->super, QPT_TICK_SIG, 0U);
+#endif
   QEQueue_init(&me->deferQ, me->deferSto, Q_DIM(me->deferSto));
   me->imu_ok = imu_ok;
 }
@@ -81,6 +92,7 @@ static void op_end(Capture *me, const char *name)
          (unsigned long)meas_cyc_us(plat_cycles() - me->t0));
 }
 
+#ifndef LR5_QPTEST
 static void dump_request(Capture *me, uint16_t blk, uint16_t off)
 {
   DumpReqEvt *q = Q_NEW(DumpReqEvt, DUMP_REQ_SIG);
@@ -101,6 +113,7 @@ static bool flush_line(Capture *me)
   me->line_pending = false;
   return true;
 }
+#endif
 
 static QState Capture_top(Capture *me, QEvt const *e)
 {
@@ -117,6 +130,11 @@ static QState Capture_top(Capture *me, QEvt const *e)
       QTimeEvt_armX(&me->load_tick, 1U, 0U);       /* П-35: одноразова, не накопичується */
       return Q_HANDLED();
     }
+#ifdef LR5_QPTEST
+    case BUS_DONE_SIG:                          /* §9.3.6: запізніла відповідь після таймауту */
+      ao_log(&me->super, "EVT t_us=%lu name=late_bus_done ignored\r\n", (unsigned long)plat_us());
+      return Q_HANDLED();
+#endif
     default:
       return Q_SUPER(&QHsm_top);
   }
@@ -129,7 +147,11 @@ static QState Capture_idle(Capture *me, QEvt const *e)
       (void)QActive_recall(&me->super, &me->deferQ);   /* відкладена операція — наступною */
       return Q_HANDLED();
     case CAPTURE_REQ_SIG:
+#ifndef LR5_QPTEST
       if (Q_EVT_CAST(U32Evt)->v == CAP_DUMP) return Q_TRAN(&Capture_dumping);
+#else
+      if (Q_EVT_CAST(U32Evt)->v == CAP_DUMP) return Q_HANDLED();   /* стенд: dump немає */
+#endif
       if (me->imu_ok) return Q_TRAN(&Capture_calibrating);
       op_begin(me, "calib");                       /* без IMU (FR-12): 0 відліків, як у ЛР3–ЛР4 */
       op_end(me, "calib");
@@ -155,6 +177,7 @@ static QState Capture_busy(Capture *me, QEvt const *e)
   }
 }
 
+#ifndef LR5_QPTEST
 static void dump_end(Capture *me)
 {
   ao_log(&me->super, "DUMP end\r\n");
@@ -201,6 +224,7 @@ static QState Capture_dumping(Capture *me, QEvt const *e)
       return Q_SUPER(&Capture_busy);
   }
 }
+#endif
 
 static QState Capture_calibrating(Capture *me, QEvt const *e)
 {
@@ -210,7 +234,23 @@ static QState Capture_calibrating(Capture *me, QEvt const *e)
       me->sum[0] = me->sum[1] = me->sum[2] = 0;
       me->n = me->i = 0;
       QTimeEvt_armX(&me->tick, MS(5), 0U);          /* П-35: наступне читання — після відповіді */
+#ifdef LR5_QPTEST
+      if (g_qpt.calib_to_ms) {                      /* §9.3.6: таймаут операції */
+        me->to_us = plat_us() + g_qpt.calib_to_ms * 1000u;
+        QTimeEvt_armX(&me->qto, MS(g_qpt.calib_to_ms), 0U);
+      }
+      if (g_qpt.onestep) qpt_spin_us(1000000u);     /* §9.3.3: уся операція (200 × 5 мс) одним кроком */
+#endif
       return Q_HANDLED();
+#ifdef LR5_QPTEST
+    case Q_EXIT_SIG:
+      (void)QTimeEvt_disarm(&me->qto);
+      return Q_HANDLED();
+    case QPT_TICK_SIG:                              /* таймаут: від дедлайну до фактичної зупинки */
+      ao_log(&me->super, "CALIB timeout n=%d late_us=%ld\r\n", me->n, (long)(plat_us() - me->to_us));
+      op_end(me, "calib");
+      return Q_TRAN(&Capture_idle);
+#endif
     case CAPTURE_TICK_SIG: {
       BusReqEvt *r = Q_NEW(BusReqEvt, BUS_REQ_SIG);
       r->reply = &me->super;

@@ -1,0 +1,25 @@
+# Переповнення черги (§9.3.4): 50 рядків без пауз — із запасом, потім без запасу
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 flood'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "telem 0\n"
+  - write-serial: "stats reset\n"
+  - write-serial: "status\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\n"
+  - delay: 2000ms
+  - write-serial: "note FLOOD_margin;\n"
+  - wait-serial: 'NOTE FLOOD_margin;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - write-serial: "qp nomargin 1\n"
+  - wait-serial: 'QP nomargin 1'
+  - write-serial: "status\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\nstatus\n"
+  - wait-serial: 'FATAL'
+  - wait-serial: 'READY'
+  - delay: 300ms

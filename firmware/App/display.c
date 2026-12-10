@@ -112,7 +112,12 @@ static void next_txn(Display *me)
     r->n = (uint8_t)k;
     memcpy(r->d, me->buf + off, k);
   }
+#ifdef LR5_MUTEX
+  if (part == OLED_PARTS - 1u) r->op |= 0x80u;    /* останній шматок рядка — звільнити м'ютекс */
+  bus_direct(r);                                  /* §9.3.1: м'ютекс тримається весь рядок */
+#else
   QACTIVE_POST(AO_Bus, &r->super, &me->super);
+#endif
 }
 
 static QState Display_active(Display *me, QEvt const *e)

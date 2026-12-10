@@ -1,0 +1,10 @@
+# Переповнення стека (§9.2): стек Telem 256 Б < виміряних 344 Б
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 stack'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - wait-serial: 'FATAL stack overflow'
+  - delay: 300ms

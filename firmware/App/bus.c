@@ -61,6 +61,9 @@ static int bus_xfer(Bus *me, BusReqEvt const *r, BusDoneEvt *d)
   int s = ST_EPARAM;
   if (r->op == BUS_IMU_READ) {
     mpu6050_raw_t raw;
+#ifdef LR5_QPTEST
+    if (g_qpt.imu_fail) { meas_done(B_I2C_BURST, t0); return ST_ENACK; }   /* §9.3.7: сенсор «від'єднано» */
+#endif
     s = mpu6050_read_raw(me->imu, &raw);
     if (s == ST_OK && d) mpu6050_convert(me->imu, &raw, &d->data);
     meas_done(B_I2C_BURST, t0);
@@ -102,7 +105,16 @@ static QState Bus_serving(Bus *me, QEvt const *e)
     case BUS_REQ_SIG: {
       BusReqEvt const *r = Q_EVT_CAST(BusReqEvt);
       BusDoneEvt *d = Q_NEW(BusDoneEvt, BUS_DONE_SIG);
+#ifdef LR5_MUTEX
+      bsp_bus_lock();                                  /* §9.3.1: шину ділять ще й клієнти напряму */
+#endif
       int s = bus_xfer(me, r, d);
+#ifdef LR5_MUTEX
+      bsp_bus_unlock();
+#endif
+#ifdef LR5_QPTEST
+      if (g_qpt.bus_block_ms) qpt_block_ms(g_qpt.bus_block_ms);   /* §9.3.2: блокування в обробнику */
+#endif
       reply(me, r, s, d);
       if (s == ST_OK) { me->fails = 0U; return Q_HANDLED(); }
       if (++me->fails >= BUS_FAIL_LIMIT) return Q_TRAN(&Bus_fault);
@@ -139,3 +151,22 @@ static QState Bus_fault(Bus *me, QEvt const *e)
       return Q_SUPER(&Bus_top);
   }
 }
+
+#ifdef LR5_MUTEX
+/* §9.3.1 (навмисно неправильний варіант): обмін у задачі клієнта під м'ютексом FreeRTOS, як у ЛР4.
+   Рядок OLED (вікно + 4 шматки даних) Display тримає м'ютекс від BUS_OLED_WIN до останнього шматка
+   (op | 0x80) — як утримувач м'ютекса до кінця операції в ЛР4. Відповідь — та сама подія BUS_DONE
+   собі ж, тож решта логіки клієнта не змінюється. */
+void bus_direct(BusReqEvt *r)
+{
+  Bus *me = &l_bus;
+  BusDoneEvt *d = Q_NEW(BusDoneEvt, BUS_DONE_SIG);
+  if (r->op != BUS_OLED_DATA) bsp_bus_lock();          /* IMU або початок рядка OLED */
+  int s = bus_xfer(me, r, d);
+  if (r->op != BUS_OLED_WIN && r->op != BUS_OLED_DATA) bsp_bus_unlock();   /* IMU або останній шматок */
+  d->op = r->op;
+  d->st = (int8_t)s;
+  QACTIVE_POST(r->reply, &d->super, r->reply);
+  QF_gc(&r->super);                                    /* запит не надсилався — повернути в пул */
+}
+#endif

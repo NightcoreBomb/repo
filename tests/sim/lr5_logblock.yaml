@@ -1,0 +1,60 @@
+# Блокування в обробнику (§9.3.2): Logger після кожного блоку SD «чекає» vTaskDelay(1)×20
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 logblock'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "mode rec\n"
+  - wait-serial: 'MODE REC'
+  - write-serial: "stats reset\n"
+  - delay: 3000ms
+  - write-serial: "note LB_0;\n"
+  - wait-serial: 'NOTE LB_0;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - write-serial: "qp logblock 20\n"
+  - wait-serial: 'QP logblock 20'
+  - write-serial: "stats reset\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.0
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 1.0
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.29
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.957
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.312
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.95
+  - delay: 1000ms
+  - write-serial: "note LB_20;\n"
+  - wait-serial: 'NOTE LB_20;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "tasks\n"
+  - wait-serial: 'TASKS END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - write-serial: "qp logblock 0\n"
+  - wait-serial: 'QP logblock 0'
+  - delay: 300ms

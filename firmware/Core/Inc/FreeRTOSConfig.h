@@ -35,7 +35,11 @@
 #define configTICK_TYPE_WIDTH_IN_BITS           TICK_TYPE_WIDTH_32_BITS
 #define configIDLE_SHOULD_YIELD                 1
 #define configUSE_TASK_NOTIFICATIONS            0
+#if defined(LR5_QPTEST) && LR5_QPTEST == 2
+#define configUSE_MUTEXES                       1     /* стенд §9.3.1: м'ютекс шини, як у ЛР4 */
+#else
 #define configUSE_MUTEXES                       0
+#endif
 #define configUSE_RECURSIVE_MUTEXES             0
 #define configUSE_COUNTING_SEMAPHORES           0
 #define configQUEUE_REGISTRY_SIZE               0
@@ -83,7 +87,11 @@ uint32_t plat_us(void);
 #define configKERNEL_INTERRUPT_PRIORITY         0xC0
 
 /* ---------- INCLUDE_ ---------- */
+#ifdef LR5_QPTEST
+#define INCLUDE_vTaskDelay                      1     /* стенд §9.3.2: блокування в обробнику */
+#else
 #define INCLUDE_vTaskDelay                      0
+#endif
 #define INCLUDE_xTaskDelayUntil                 0
 #define INCLUDE_vTaskDelete                     1       /* порт QP: вихід із циклу задачі AO */
 #define INCLUDE_vTaskSuspend                    1

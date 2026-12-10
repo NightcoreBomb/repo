@@ -1,0 +1,27 @@
+# Неочікувана подія (§9.3.6): таймаут calib 100 мс; запізнілий BUS_DONE в idle
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 calibto'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "qp calibto 100\n"
+  - wait-serial: 'QP calibto 100'
+  - write-serial: "calib\n"
+  - wait-serial: 'CALIB timeout'
+  - wait-serial: 'late_bus_done'
+  - delay: 500ms
+  - write-serial: "calib\n"
+  - wait-serial: 'CALIB timeout'
+  - delay: 500ms
+  - write-serial: "qp calibto 0\n"
+  - wait-serial: 'QP calibto 0'
+  - write-serial: "calib\n"
+  - wait-serial: 'OK calib'
+  - write-serial: "note CALIBTO;\n"
+  - wait-serial: 'NOTE CALIBTO;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - delay: 300ms

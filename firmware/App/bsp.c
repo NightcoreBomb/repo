@@ -9,6 +9,7 @@
 #include <string.h>
 #include "FreeRTOS.h"
 #include "task.h"
+#include "semphr.h"
 #include "main.h"
 #include "ao.h"
 #include "bsp.h"
@@ -16,6 +17,11 @@
 #include "button.h"
 #include "plat.h"
 #include "os.h"
+
+#ifdef LR5_MUTEX
+static StaticSemaphore_t s_bus_mtx_sto;
+static SemaphoreHandle_t s_bus_mtx;
+#endif
 
 Q_DEFINE_THIS_MODULE("bsp")
 
@@ -70,11 +76,16 @@ static volatile uint8_t rx_pend_len;
 static void line_post(const char *s, uint8_t len, uint32_t t_eol, BaseType_t *woken)
 {
   LineEvt *e;
-  Q_NEW_X_FROM_ISR(e, LineEvt, 1U, LINE_SIG);       /* запас 1 блок: решту пулу лишити AO */
+#ifdef LR5_QPTEST
+  uint_fast16_t const margin = g_qpt.nomargin ? QF_NO_MARGIN : 1U;   /* §9.3.4: без запасу → Q_onError qf_port */
+#else
+  uint_fast16_t const margin = 1U;                  /* запас 1 блок: решту пулу лишити AO */
+#endif
+  Q_NEW_X_FROM_ISR(e, LineEvt, margin, LINE_SIG);
   if (!e) { g_meas.rx_dropped += len + 1u; g_meas.lost_lines_isr++; return; }
   memcpy(e->s, s, len + 1u);
   e->t_eol_cyc = t_eol;
-  if (!QACTIVE_POST_X_FROM_ISR(AO_Console, &e->super, 1U, woken, (void *)0)) {
+  if (!QACTIVE_POST_X_FROM_ISR(AO_Console, &e->super, margin, woken, (void *)0)) {
     g_meas.rx_dropped += len + 1u;                  /* черга Console заповнена: рядок втрачено */
     g_meas.lost_lines_isr++;
   }
@@ -139,6 +150,9 @@ void vApplicationTickHook(void)
 void bsp_start(void)
 {
   button_init(&s_btn, plat_btn_level(), plat_millis(), BUTTON_DEBOUNCE_MS);
+#ifdef LR5_MUTEX
+  s_bus_mtx = xSemaphoreCreateMutexStatic(&s_bus_mtx_sto);   /* до старту AO: без гонки створення */
+#endif
   s_started = true;
 }
 
@@ -193,3 +207,16 @@ void bsp_qstat_report(void)
            (unsigned long)g_meas.lost_lines, (unsigned long)g_meas.lost_lines_isr,
            (unsigned long)g_meas.rx_dropped, (unsigned long)g_meas.bus_fail_fast);
 }
+
+#ifdef LR5_QPTEST
+/* §9.3.2: НАВМИСНЕ порушення §4.1 п. 2 — задача AO блокується посеред обробника */
+void qpt_block_ms(uint32_t ms) { vTaskDelay(MS(ms) ? MS(ms) : 1u); }
+#endif
+#ifdef LR5_MUTEX
+/* §9.3.1: м'ютекс шини, як у ЛР4 (з успадкуванням пріоритету) */
+void bsp_bus_lock(void)
+{
+  (void)xSemaphoreTake(s_bus_mtx, portMAX_DELAY);
+}
+void bsp_bus_unlock(void) { (void)xSemaphoreGive(s_bus_mtx); }
+#endif

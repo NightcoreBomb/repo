@@ -25,6 +25,10 @@ typedef struct {
   bool btn;                /* поточний крок — реакція на кнопку (MARK і LAT) */
   uint32_t t0;             /* початок реакції, такти */
   uint32_t lat_db, lat_edge;
+#ifdef LR5_QPTEST
+  QTimeEvt qpt;            /* стенд §9.3.3: періодична робота в RTC-кроці */
+  uint32_t starve_until;   /* стенд §9.2: голодування */
+#endif
 } Controller;
 
 static Controller l_ctrl;
@@ -41,6 +45,9 @@ void Controller_ctor(bool sd_ok)
 {
   Controller *me = &l_ctrl;
   QActive_ctor(&me->super, Q_STATE_CAST(&Controller_initial));
+#ifdef LR5_QPTEST
+  QTimeEvt_ctorX(&me->qpt, &me->super, QPT_TICK_SIG, 0U);
+#endif
   me->sd_ok = sd_ok;
 }
 
@@ -96,6 +103,26 @@ static QState Controller_active(Controller *me, QEvt const *e)
     case MODE_REQ_SIG:
       if (Q_EVT_CAST(U32Evt)->v == MODE_LIVE) return Q_TRAN(&Controller_live);
       return Q_HANDLED();
+#ifdef LR5_QPTEST
+    case CFG_SIG: {
+      CfgEvt const *c = Q_EVT_CAST(CfgEvt);
+      static QEvt const starve = QEVT_INITIALIZER(QPT_STARVE_SIG);
+      if (c->key == CFG_QP_WORK) {
+        (void)QTimeEvt_disarm(&me->qpt);
+        if (c->a) QTimeEvt_armX(&me->qpt, MS(100), MS(100));
+      } else if (c->key == CFG_QP_STARVE) {
+        me->starve_until = plat_millis() + (uint32_t)c->a;
+        QACTIVE_POST(&me->super, &starve, &me->super);
+      }
+      return Q_HANDLED();
+    }
+    case QPT_TICK_SIG:                       /* §9.3.3: Controller не блокується, але зайнятий */
+      qpt_spin_us(g_qpt.ctrl_work_ms * 1000u);
+      return Q_HANDLED();
+    case QPT_STARVE_SIG:                     /* §9.2: подія собі ж, доки не мине час */
+      if ((int32_t)(plat_millis() - me->starve_until) < 0) QACTIVE_POST(&me->super, e, &me->super);
+      return Q_HANDLED();
+#endif
     default:
       return Q_SUPER(&QHsm_top);
   }

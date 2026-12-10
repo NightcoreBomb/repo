@@ -32,6 +32,10 @@
 
 #define APP_FW_TAG        "LR5"
 
+#if defined(LR5_QPTEST) && LR5_QPTEST == 2
+#define LR5_MUTEX 1                 /* стенд §9.3.1: I²C під м'ютексом FreeRTOS (make QPTEST=2) */
+#endif
+
 /* Періоди — ті самі, що в ЛР3–ЛР4 (docs/tasks.md) */
 #define IMU_PERIOD_US     5000u     /* FR-01: 200 Гц */
 #define POT_EVERY_TICKS   10u       /* FR-04: потенціометр кожні 50 мс = 10 періодів IMU */
@@ -42,7 +46,10 @@
 #define BUS_FAIL_LIMIT    3u        /* 3 збої поспіль → Bus у стан fault */
 #define BUS_RECOVER_MS    100u      /* fault: спроба відновлення шини (одна транзакція) */
 
-#define BSP_TICKS_PER_SEC 1000u     /* = configTICK_RATE_HZ (main.c перевіряє) */
+#ifndef LR4_TICK_HZ
+#define LR4_TICK_HZ 1000
+#endif
+#define BSP_TICKS_PER_SEC ((uint32_t)LR4_TICK_HZ)   /* = configTICK_RATE_HZ (make TICK_HZ=200, §9.2) */
 /* П-35: періодична подія часу в AO низького пріоритету переповнює його чергу, поки AO
    витіснений (QTimeEvt постить без запасу → Q_onError qf_port 630). Тому для таких AO —
    одноразова подія, перевзведена на наступний дедлайн (без накопичення дрейфу). */
@@ -82,6 +89,10 @@ enum Signals {
   CAPTURE_REQ_SIG,        /* Console → Capture: довга операція (U32Evt: CAP_DUMP/CAP_CALIB) */
   CAPTURE_TICK_SIG,       /* часова подія Capture: крок calib 5 мс / повтор рядка dump */
   LOAD_TICK_SIG,          /* часова подія Capture: штучне навантаження `load N` раз на тік */
+#ifdef LR5_QPTEST
+  QPT_TICK_SIG,           /* стенд §9.3 (make QPTEST=1): часова подія Controller/Logger/Capture */
+  QPT_STARVE_SIG,         /* стенд §9.2 «голодування»: Controller надсилає собі */
+#endif
   MAX_SIG
 };
 
@@ -151,5 +162,9 @@ bool ao_log_str(QActive const *sender, const char *s);
 
 const char *app_mode_str(unsigned m);
 extern const char *const g_fw_id;
+
+#ifdef LR5_QPTEST
+#include "qptest.h"
+#endif
 
 #endif

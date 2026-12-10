@@ -1,0 +1,23 @@
+# Голодування (§9.2): Controller (пріоритет 7) 1 с безперервно надсилає собі подію
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 starve'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "stats reset\n"
+  - delay: 1000ms
+  - write-serial: "qp starve 1000\n"
+  - wait-serial: 'QP starve 1000'
+  - delay: 1500ms
+  - write-serial: "note STARVE;\n"
+  - wait-serial: 'NOTE STARVE;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "tasks\n"
+  - wait-serial: 'TASKS END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - delay: 300ms

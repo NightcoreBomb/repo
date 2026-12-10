@@ -1,0 +1,27 @@
+# Довгий RTC-крок (§9.3.3): calib одним кроком ~1 с і таймаут 300 мс
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 onestep'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "qp calibto 300\n"
+  - wait-serial: 'QP calibto 300'
+  - write-serial: "qp onestep 1\n"
+  - wait-serial: 'QP onestep 1'
+  - write-serial: "calib\n"
+  - wait-serial: 'CALIB timeout'
+  - delay: 500ms
+  - write-serial: "qp onestep 0\n"
+  - wait-serial: 'QP onestep 0'
+  - write-serial: "qp calibto 0\n"
+  - wait-serial: 'QP calibto 0'
+  - write-serial: "calib\n"
+  - wait-serial: 'OK calib'
+  - write-serial: "note ONESTEP;\n"
+  - wait-serial: 'NOTE ONESTEP;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - delay: 300ms

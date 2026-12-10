@@ -1,0 +1,148 @@
+# Довгий RTC-крок (§9.3.3): 30 мс роботи в обробнику Controller кожні 100 мс; реакція на кнопку
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 work'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "stats reset\n"
+  - delay: 353ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 498ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 355ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 342ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 342ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 374ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - write-serial: "note WORK_0;\n"
+  - wait-serial: 'NOTE WORK_0;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "qp work 30\n"
+  - wait-serial: 'QP work 30'
+  - write-serial: "stats reset\n"
+  - delay: 380ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 350ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 438ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 473ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 460ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 352ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - write-serial: "note WORK_30;\n"
+  - wait-serial: 'NOTE WORK_30;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "tasks\n"
+  - wait-serial: 'TASKS END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - write-serial: "qp work 0\n"
+  - wait-serial: 'QP work 0'
+  - delay: 300ms

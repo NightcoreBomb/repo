@@ -24,6 +24,9 @@ typedef struct {
   QActive super;
   QTimeEvt play_tick;
   uint32_t play_next;
+#ifdef LR5_QPTEST
+  QTimeEvt qpt;                       /* стенд §9.2 (інверсія): навантаження CPU кожен тік */
+#endif
   sdcard_t *sd;
   traj_dir_t dir;
   bool dir_ok;
@@ -34,7 +37,9 @@ typedef struct {
   bool play_done;
   int32_t rd_blk_no;                  /* номер блоку в rd_blk (-1 — немає) */
   uint8_t blk[TRAJ_BLOCK];            /* запис / відтворення */
+#ifndef LR5_QPTEST
   uint8_t rd_blk[TRAJ_BLOCK];         /* читання для dump — окремий буфер, як у ЛР4 */
+#endif
 } Logger;
 
 static Logger l_logger;
@@ -70,6 +75,9 @@ void Logger_ctor(void)
   Logger *me = &l_logger;
   QActive_ctor(&me->super, Q_STATE_CAST(&Logger_initial));
   QTimeEvt_ctorX(&me->play_tick, &me->super, PLAY_TICK_SIG, 0U);
+#ifdef LR5_QPTEST
+  QTimeEvt_ctorX(&me->qpt, &me->super, QPT_TICK_SIG, 0U);
+#endif
 }
 
 static QState Logger_initial(Logger *me, void const *par)
@@ -114,6 +122,9 @@ static void rec_flush(Logger *me)
   if (sd_write(me, TRAJ_DIR_LBA + 1u + g_meas.rec_blocks, me->blk) == ST_OK) g_meas.rec_blocks++;
   else ao_log(&me->super, "ERR sd_write blk=%u\r\n", g_meas.rec_blocks);
   me->enc.n = 0;
+#ifdef LR5_QPTEST
+  for (uint32_t k = 0; k < g_qpt.log_block_ms; k++) qpt_block_ms(1);   /* §9.3.2: «while (busy) vTaskDelay(1)» */
+#endif
 }
 
 static void rec_add(Logger *me, RecEvt const *r)
@@ -191,6 +202,7 @@ static void play_step(Logger *me)
 }
 
 /* ---------- dump: читання для Capture ---------- */
+#ifndef LR5_QPTEST
 static void dump_reply(Logger *me, DumpReqEvt const *q, bool sd)
 {
   DumpDataEvt *d = Q_NEW(DumpDataEvt, DUMP_DATA_SIG);
@@ -211,13 +223,16 @@ static void dump_reply(Logger *me, DumpReqEvt const *q, bool sd)
   }
   QACTIVE_POST(q->reply, &d->super, &me->super);
 }
+#endif
 
 static QState Logger_nosd(Logger *me, QEvt const *e)
 {
   switch (e->sig) {
+#ifndef LR5_QPTEST
     case DUMP_REQ_SIG:
       dump_reply(me, Q_EVT_CAST(DumpReqEvt), false);
       return Q_HANDLED();
+#endif
     default:
       return Q_SUPER(&QHsm_top);                 /* MODE, REC_SAMPLE — Controller не пускає без SD */
   }
@@ -231,9 +246,22 @@ static QState Logger_ready(Logger *me, QEvt const *e)
       return m == MODE_REC ? Q_TRAN(&Logger_recording)
            : (m == MODE_PLAY ? Q_TRAN(&Logger_playing) : Q_TRAN(&Logger_idle));
     }
+#ifndef LR5_QPTEST
     case DUMP_REQ_SIG:
       dump_reply(me, Q_EVT_CAST(DumpReqEvt), true);
       return Q_HANDLED();
+#endif
+#ifdef LR5_QPTEST
+    case CFG_SIG:
+      if (Q_EVT_CAST(CfgEvt)->key != CFG_QP_MID) return Q_HANDLED();
+      (void)QTimeEvt_disarm(&me->qpt);
+      /* fall through */
+    case QPT_TICK_SIG:                       /* §9.2: CPU зайнятий mid_us кожен тік */
+      if (!g_qpt.mid_us) return Q_HANDLED();
+      if (e->sig == QPT_TICK_SIG) qpt_spin_us(g_qpt.mid_us);
+      QTimeEvt_armX(&me->qpt, 1U, 0U);
+      return Q_HANDLED();
+#endif
     default:
       return Q_SUPER(&QHsm_top);
   }

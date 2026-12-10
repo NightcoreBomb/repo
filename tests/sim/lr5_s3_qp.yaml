@@ -1,0 +1,404 @@
+# S3 + TASKS (завантаження за AO, стеки) + QSTAT (черги, пули, LOST)
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 s3_qp'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "telem 20\n"
+  - write-serial: "mode rec\n"
+  - wait-serial: 'MODE REC'
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.0
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 1.0
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.142
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.99
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.267
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.964
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.359
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.933
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.411
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.911
+  - delay: 1000ms
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.421
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.907
+  - delay: 1000ms
+  - write-serial: "mode live\n"
+  - wait-serial: 'MODE LIVE'
+  - write-serial: "oled 0\n"
+  - write-serial: "stats reset\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.0
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 1.0
+  - write-serial: "dump\n"
+  - delay: 358ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 430ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.208
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.978
+  - delay: 223ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 571ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.359
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.933
+  - delay: 54ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 538ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.422
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.907
+  - delay: 167ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 326ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.386
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.922
+  - write-serial: "dump\n"
+  - delay: 120ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 357ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.258
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.966
+  - delay: 230ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 540ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.062
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.998
+  - delay: 166ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 494ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.152
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.988
+  - delay: 318ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 352ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.324
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.946
+  - write-serial: "dump\n"
+  - delay: 333ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 427ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.414
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.91
+  - delay: 46ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 410ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.406
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.914
+  - delay: 248ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 443ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.303
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.953
+  - delay: 133ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 499ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: 0.122
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.993
+  - write-serial: "dump\n"
+  - delay: 121ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 336ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.094
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.996
+  - delay: 111ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 527ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.283
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.959
+  - delay: 104ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 367ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.398
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.917
+  - delay: 40ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 1
+  - delay: 80ms
+  - set-control:
+      part-id: btn
+      control: pressed
+      value: 0
+  - delay: 302ms
+  - write-serial: "status\nstatus\nstatus\n"
+  - delay: 1500ms
+  - write-serial: "note S3QP;\n"
+  - wait-serial: 'NOTE S3QP;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "tasks\n"
+  - wait-serial: 'TASKS END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - delay: 300ms

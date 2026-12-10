@@ -1,0 +1,32 @@
+# Блокування в обробнику (§9.3.2): Bus чекає vTaskDelay 5 мс після кожного обміну
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 busblock'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "stats reset\n"
+  - delay: 3000ms
+  - write-serial: "note BB_0;\n"
+  - wait-serial: 'NOTE BB_0;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - write-serial: "qp busblock 5\n"
+  - wait-serial: 'QP busblock 5'
+  - write-serial: "stats reset\n"
+  - delay: 3000ms
+  - write-serial: "note BB_5;\n"
+  - wait-serial: 'NOTE BB_5;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "tasks\n"
+  - wait-serial: 'TASKS END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - write-serial: "qp busblock 0\n"
+  - wait-serial: 'QP busblock 0'
+  - delay: 300ms

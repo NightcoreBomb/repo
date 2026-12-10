@@ -4,7 +4,9 @@
 #  Варіанти для сценаріїв ЛР5 §9.2–9.3 (окремий каталог збірки):
 #    make TICK_HZ=200    BUILD_DIR=build-tick200   — вплив частоти тіку (§9.2)
 #    make STACK_CHECK=0  BUILD_DIR=build-nocheck   — переповнення стека без контролю (§9.2)
-#    make QPTEST=1       BUILD_DIR=build-qptest    — стенд сценаріїв QP/C (§9.3, команди `qp …`)
+#    make QPTEST=1       BUILD_DIR=build-qptest    — стенд сценаріїв QP/C (§9.2–9.3, команди `qp …`)
+#    make QPTEST=2       BUILD_DIR=build-mutex     — стенд + I²C під м'ютексом без Bus (§9.3.1)
+#    make STKTEST=1      BUILD_DIR=build-stk       — стек Telem менший за виміряний (§9.2)
 #
 #  Шари (див. docs/architecture.md):
 #    Core/        код у стилі CubeMX (init периферії, IRQ, main)
@@ -19,6 +21,7 @@ BUILD_DIR ?= build
 TICK_HZ     ?= 1000
 STACK_CHECK ?= 2
 QPTEST      ?= 0
+STKTEST     ?= 0
 DEBUG    ?= 1
 # -Os: з -Og прошивка ЛР2 не вміщується у 32 КБ Flash C031C6 (журнал проблем, П-3)
 OPT      ?= -Os
@@ -75,8 +78,16 @@ MCU = -mcpu=cortex-m0plus -mthumb
 
 C_DEFS = -DUSE_HAL_DRIVER -DSTM32C031xx \
          -DLR4_TICK_HZ=$(TICK_HZ) -DLR4_STACK_CHECK=$(STACK_CHECK)
-ifeq ($(QPTEST), 1)
-C_DEFS += -DLR5_QPTEST
+ifneq ($(QPTEST), 0)
+C_DEFS += -DLR5_QPTEST=$(QPTEST)
+endif
+# Стенд м'ютекса (§9.3.1): +0.9 КБ коду м'ютексів FreeRTOS не вміщується з контрактами QP —
+# у цьому варіанті вони вимкнені (Q_UNSAFE); сценарії Q_onError (§9.3.4–5) — на QPTEST=1
+ifeq ($(QPTEST), 2)
+C_DEFS += -DQ_UNSAFE
+endif
+ifneq ($(STKTEST), 0)
+C_DEFS += -DLR5_STKTEST
 endif
 C_INCLUDES = \
   -ICore/Inc -IPlatform -IInterfaces -IDevices -IApp \
@@ -105,7 +116,7 @@ OWN_WARN    = -Wall -Wextra -Wshadow -Wundef -Wstrict-prototypes -Wstack-usage=2
 OWN_WARN   += -Wno-unused-value -Wno-unused-const-variable
 # Ідентифікатор збірки в банері й логах (ЛР3 §6: «та сама збірка»): хеш вихідних кодів
 # власного шару — однаковий і в Docker, і поза ним; плюс git-хеш, якщо є
-FW_SRC_HASH := $(shell (cat $(sort $(wildcard Core/Src/*.c Core/Inc/FreeRTOSConfig.h App/*.[ch] Devices/*.[ch] Platform/*.[ch] Interfaces/*.h)); echo $(TICK_HZ) $(STACK_CHECK) $(QPTEST)) 2>/dev/null | sha1sum | cut -c1-8)
+FW_SRC_HASH := $(shell (cat $(sort $(wildcard Core/Src/*.c Core/Inc/FreeRTOSConfig.h App/*.[ch] Devices/*.[ch] Platform/*.[ch] Interfaces/*.h)); echo $(TICK_HZ) $(STACK_CHECK) $(QPTEST) $(STKTEST)) 2>/dev/null | sha1sum | cut -c1-8)
 FW_GIT      := $(shell git rev-parse --short HEAD 2>/dev/null || echo nogit)
 C_DEFS     += -DFW_ID=\"$(FW_SRC_HASH)-$(FW_GIT)\"
 # ЛР3 П-20: FW_ID «вшивається» лише в app.o — без цієї залежності зміна main.c не оновлювала

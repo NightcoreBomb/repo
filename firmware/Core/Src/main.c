@@ -43,13 +43,29 @@ _Static_assert(sizeof(BusReqEvt) <= 52 && sizeof(BusDoneEvt) <= 52 && sizeof(Sna
 
 /* Черги (вказівники на події) і стеки задач AO — статично; розміри — за `qstat`/`tasks` після S3 */
 #define AO_DEF(n_, q_, w_) static QEvtPtr n_##_q[q_]; static StackType_t n_##_stk[w_]
+#ifdef LR5_MUTEX           /* §9.3.1: I²C у задачах Sensor/Display; Bus обслуговує лише Capture */
+AO_DEF(bus, 4, 80);
+#else
 AO_DEF(bus, 8, 148);
+#endif
 AO_DEF(ctrl, 4, 116);
+#ifdef LR5_MUTEX
+AO_DEF(sensor, 8, 152);
+#else
 AO_DEF(sensor, 8, 104);
+#endif
 AO_DEF(logger, 8, 116);
 AO_DEF(console, 10, 152);
+#ifdef LR5_STKTEST
+AO_DEF(telem, 3, 64);      /* §9.2 «переповнення стека»: менше за виміряний залишок (432 − 88 = 344 Б) */
+#else
 AO_DEF(telem, 3, 116);
+#endif
+#ifdef LR5_MUTEX
+AO_DEF(display, 4, 168);
+#else
 AO_DEF(display, 4, 128);
+#endif
 AO_DEF(capture, 6, 132);
 /* USER CODE END PV */
 

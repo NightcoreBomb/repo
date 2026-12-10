@@ -1,0 +1,38 @@
+# Відмова сенсора (§9.3.7): S2-подібний режим, IMU «від’єднано» на 1 с
+# Згенеровано tools/lr5_gen_scenarios.py (SEED=5) — не редагувати вручну.
+name: 'LR5 imufail'
+version: 1
+author: 'Paniushkin Vladyslav'
+
+steps:
+  - wait-serial: 'READY'
+  - write-serial: "evt on\n"
+  - write-serial: "mode rec\n"
+  - wait-serial: 'MODE REC'
+  - write-serial: "stats reset\n"
+  - set-control:
+      part-id: imu
+      control: accelX
+      value: -0.174
+  - set-control:
+      part-id: imu
+      control: accelZ
+      value: 0.985
+  - delay: 1500ms
+  - write-serial: "qp imufail 1\n"
+  - wait-serial: 'QP imufail 1'
+  - wait-serial: 'name=imu_err'
+  - delay: 1000ms
+  - write-serial: "qp imufail 0\n"
+  - wait-serial: 'QP imufail 0'
+  - wait-serial: 'name=imu_ok'
+  - delay: 1500ms
+  - write-serial: "note IMUFAIL;\n"
+  - wait-serial: 'NOTE IMUFAIL;'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT END'
+  - write-serial: "tasks\n"
+  - wait-serial: 'TASKS END'
+  - write-serial: "qstat\n"
+  - wait-serial: 'LOST lines='
+  - delay: 300ms
